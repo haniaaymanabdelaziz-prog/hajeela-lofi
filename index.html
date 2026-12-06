@@ -11,7 +11,7 @@
 /* Layout: a wireframe of the site inside a frame. Choosing Sand, Sea, Summit or Snow re-themes the frame (Krillion-style). Brand colours: Rich Brown ink on Warm Sand; category colours in --c-*. Yellow tags map blocks to Hania's ideas; the prototype bar holds the booking-rule toggles. */
 :root{
   /* Brand palette (Hania, 6 Dec 2026) */
-  --rich-brown:#482813; --warm-sand:#ebebdc; --c-summit:#f5eea4; --c-stories:#ed5f5f; --c-sea:#75cfe7; --c-snow:#d7eff3; --c-sand:#ed5f5f;
+  --rich-brown:#482813; --warm-sand:#ebebdc; --c-summit:#ed5f5f; --c-stories:#ed5f5f; --c-sea:#75cfe7; --c-snow:#d7eff3; --c-sand:#f5eea4;
   --paper:#ebebdc; --site:#f4f4ea; --band:#e3e3d0; --soft:#efefe3; --ink:var(--rich-brown); --ink-2:#7a6352; --line:#d6d3bf; --line-2:#e4e2d2;
   --fill:#dedcc8; --fill-2:#cfccb6; --note:#ffd84d; --note-ink:#2a2300; --focus:#2b62d9; --ok:#2f7d4f; --bad:#b03a2e; --warn:#9a6a00;
   --display:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -1183,7 +1183,7 @@ table.t th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-tr
 .foot{display:block;background:#482813;color:#ebebdc;padding:var(--sp5) var(--edge) var(--sp4);--ink:#ebebdc;--ink-2:#c9bfa9;--line:#6a4a33;--line-2:#6a4a33;--site:#482813;font-size:.92rem}
 .foot-hero{display:flex;justify-content:space-between;align-items:end;gap:var(--sp3);flex-wrap:wrap;border:0;padding:0 0 var(--sp5)}
 .foot-hero h2{font-size:clamp(2.4rem,7vw,5.4rem);font-weight:700;letter-spacing:-.04em;line-height:.98;max-width:none;color:#ebebdc}
-.foot-hero h2 em{display:block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;letter-spacing:-.02em;color:#cfcfd2}
+.foot-hero h2 em{display:block;font-family:var(--display);font-style:normal;font-weight:700;letter-spacing:-.04em;color:#cfcfd2}
 .foot .btn.solid{background:#ebebdc;color:#482813;border-color:#ebebdc}
 .foot-main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr) minmax(0,.7fr);gap:var(--sp4);align-items:start}
 .foot-contact{display:grid;gap:var(--sp2);align-content:start}
@@ -2664,6 +2664,7 @@ body{font-weight:400}
 /* World quiz (6 Dec 2026): illustrated quiz in quiz.html, embedded */
 .hq-wrap{max-width:1240px;margin:0 auto;padding:var(--sp4) max(4vw,16px) 0}
 .hq{display:block;width:100%;height:900px;border:0;background:transparent}
+.hq-home .hq{margin-top:var(--sp3)}
 
 /* Category icons + colours in the lo-fi (6 Dec 2026) */
 .wsym-b circle{stroke:none!important}
@@ -3159,7 +3160,7 @@ function heroCopy(){
 function heroCap(){return ''}
 function worldPanel(){
   const w=state.world;
-  if(!w)return `<section class="wp" id="worldPanel" style="display:none"></section>`;
+  if(!w)return `<section class="sec hq-home" id="worldPanel"><div class="sec-head"><div class="stack"><h2>How far would you get?</h2><p class="muted">Pick a world. Five questions. Every right answer takes you further in.</p></div></div><iframe class="hq" src="quiz.html?embed=1&pick=1#sand" title="World quiz: Sand, Sea, Summit and Snow" loading="lazy"></iframe></section>`;
   return `<section class="hq-wrap" id="worldPanel"><iframe class="hq" src="quiz.html?embed=1#${w}" title="${WORLDS[w].name} quiz" loading="lazy"></iframe></section>`;
 }
 function homeFind(){return `<section class="sec" id="findway">
