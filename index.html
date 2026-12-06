@@ -2660,6 +2660,10 @@ html:not(.dev) .proto,html:not(.dev) .hero-lab,html:not(.dev) .tx-ph,html:not(.d
 /* Brand type (6 Dec 2026): Manrope Bold headlines, Manrope Regular body */
 h1,h2,h3,h4{font-weight:700!important;text-transform:uppercase!important;letter-spacing:-.005em}
 body{font-weight:400}
+
+/* World quiz (6 Dec 2026): illustrated quiz in quiz.html, embedded */
+.hq-wrap{max-width:1240px;margin:0 auto;padding:var(--sp4) max(4vw,16px) 0}
+.hq{display:block;width:100%;height:900px;border:0;background:transparent}
 </style>
 </head>
 <body>
@@ -3140,8 +3144,7 @@ function heroCap(){return ''}
 function worldPanel(){
   const w=state.world;
   if(!w)return `<section class="wp" id="worldPanel" style="display:none"></section>`;
-  const list=TRIPS.filter(t=>t.w===w);
-  return stageHTML(w,true);
+  return `<section class="hq-wrap" id="worldPanel"><iframe class="hq" src="quiz.html?embed=1#${w}" title="${WORLDS[w].name} quiz" loading="lazy"></iframe></section>`;
 }
 function homeFind(){return `<section class="sec" id="findway">
   <div class="sec-head"><div class="stack">${N('D','Three ways to discover, one catalogue')}<h2>Find a trip your way.</h2></div><button class="btn ghost sm" data-go="trips">All upcoming trips</button></div>
@@ -4141,7 +4144,7 @@ function triviaCore(w,inline){
 }
 V.play=(w)=>{
   if(!PLAY[w])return V.home();
-  return stageHTML(w,false);
+  return `<section class="hq-wrap" id="worldPanel"><iframe class="hq" src="quiz.html?embed=1#${w}" title="${WORLDS[w].name} quiz" loading="lazy"></iframe></section>`;
 };
 
 V.match=()=>`<section class="sec xmap-sec"><div class="stack" style="justify-items:center;text-align:center;gap:4px">${N(9,'Discover yourself: the mood test, front and centre')}${state.match.i>=CARDS.length?'<h1 class="pg">Here is your kind of trip.</h1>':''}</div>
@@ -4804,6 +4807,9 @@ collect();})();
 /* trip detail: highlight the section you are reading in the sticky switcher */
 (function(){let t=false;function spy(){t=false;const nav=document.querySelector('.tx-nav');if(!nav)return;const secs=[...document.querySelectorAll('.tx-s')];if(!secs.length)return;const y=(document.querySelector('.nav')?.offsetHeight||72)+90;let cur=secs[0];secs.forEach(e=>{if(e.getBoundingClientRect().top<=y)cur=e});nav.querySelectorAll('.tx-nav-in button').forEach(b=>{const on=b.dataset.scroll===cur.id;b.classList.toggle('on',on);if(on&&nav.scrollWidth>0){const r=b.parentElement;if(r.scrollWidth>r.clientWidth){const l=b.offsetLeft-r.clientWidth/2+b.offsetWidth/2;r.scrollTo?.({left:l})}}})}
 addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(spy)}},{passive:true});})();
+
+/* World quiz embed: size the frame, follow its links */
+window.addEventListener('message',e=>{const m=e.data;if(!m||!m.hq)return;const f=[...document.querySelectorAll('iframe.hq')].find(x=>x.contentWindow===e.source);if(!f)return;if(m.h)f.style.height=m.h+'px';if(m.go&&/^trips-(sand|sea|summit|snow)$/.test(m.go)){const b=document.createElement('button');b.hidden=true;b.dataset.go=m.go;document.body.appendChild(b);b.click();b.remove()}});
 </script>
 
 </body>
