@@ -2673,6 +2673,10 @@ body{font-weight:400}
 #moodpick button.on h3{color:#482813!important}
 .dfil button[data-fw]{display:inline-flex;align-items:center}
 .dfil button[data-fw].on{background:var(--wc)!important;color:#482813!important}
+
+/* Real photos inside placeholders */
+.ph.ph-img{position:relative;overflow:hidden;padding:0;background:var(--fill)}
+.ph.ph-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -2736,7 +2740,12 @@ const view=$('#view'), frame=$('#frame');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const N=(n,t)=>`<span class="n"><b>${n}</b>${t}</span>`;
 const NP=t=>`<p class="note-p">${t}</p>`;
-const ph=(t,h)=>`<div class="ph" style="min-height:${h||140}px"><span>${t}</span></div>`;
+const ph=(t,h,src)=>src?`<div class="ph ph-img" style="min-height:${h||140}px"><img src="${src}" alt="${String(t).replace(/^(Hero|Photo|Film)[^·:]*[·:]\s*/,'').replace(/"/g,'&quot;')}" loading="lazy" decoding="async"></div>`:`<div class="ph" style="min-height:${h||140}px"><span>${t}</span></div>`;
+/* Real photos (Hania, 6 Dec 2026). Trip photos in order: hero, moments, gallery. */
+const F_='img/trips/fayoum-day/';
+const PIMG={trip:{'fayoum-day':{hero:F_+'convoy-from-the-hood.jpg',card:F_+'laughing-on-the-roof.jpg',mom:['laughing-on-the-roof','4x4s-on-the-ridge','looking-back-at-the-cars','tea-by-the-fire'].map(x=>F_+x+'.jpg'),gal:['footprints-on-the-ridge','roof-rack-break','dune-ridge','fire-torches','tea-by-the-fire','4x4s-on-the-ridge'].map(x=>F_+x+'.jpg')}},dest:{fayoum:F_+'footprints-on-the-ridge.jpg'}};
+const timg=(id,k,i)=>{const p=PIMG.trip[id];if(!p)return '';const v=p[k];return Array.isArray(v)?(v[i||0]||''):(v||'')};
+const dimg=id=>PIMG.dest[id]||'';
 
 /* ---------- Booking rules (the four open decisions) ---------- */
 const RULES={
@@ -3065,7 +3074,7 @@ const ENVS={desert:{n:'Desert',line:'Dunes, canyons and long quiet roads.',feel:
  oasis:{n:'Oasis',line:'Springs, palms and old mud-brick towns.',feel:'Green in the middle of nowhere, and nobody is in a hurry.',dests:['siwa','fayoum','dakhla-kharga'],trips:['siwa','dakhla-kharga','fayoum-day']},
  nightsky:{n:'Night Sky',line:'Campfires, silence and more stars than you knew.',feel:'Torches off. Look up. Stay a while.',dests:['white-desert','st-catherine','siwa'],trips:['white-desert','sinai-sunrise','st-catherine','siwa']}};
 function lsCard(d){const t=d.t,st=depState(d);return `<article class="ls ${d.x.left===0?'full':''}">
-  <button class="ls-img" data-go="trip-${t.id}" aria-label="View ${esc(t.t)}">${ph('The moment · '+MOMENT[t.id],170)}<span class="ls-date"><small>${d.wd}</small><b>${d.day}</b><small>${d.mon}</small></span><span class="ls-tag">${destOf(t.dest).n.replace(' & Mount Sinai','')}</span></button>
+  <button class="ls-img" data-go="trip-${t.id}" aria-label="View ${esc(t.t)}">${ph('The moment · '+MOMENT[t.id],170,timg(t.id,'card'))}<span class="ls-date"><small>${d.wd}</small><b>${d.day}</b><small>${d.mon}</small></span><span class="ls-tag">${destOf(t.dest).n.replace(' & Mount Sinai','')}</span></button>
   <span class="tcard-moment">“${MOMENT[t.id]}”</span>
   <h3>${esc(t.t)}</h3>
   <div class="ls-meta"><span><small>Duration</small><b>${t.dur===1?'1 day':t.dur+' days'}</b></span><span><small>Difficulty</small><b>${t.lvl} of 5 · ${LEVELS[t.lvl]}</b></span><span><small>From, per person</small><b>${money(t.price)}</b></span></div>
@@ -3288,7 +3297,7 @@ ${homeEnvs()}`
 V.destinations=()=>{const L=state.f.w?DESTS.filter(d=>d.w===state.f.w):mixWorlds(DESTS),v=state.destView||'list';
 return `<section class="sec"><div class="dhead"><div class="stack"><h1 class="pg">Where do you want to go?</h1></div></div>
 <div class="dbar"><div class="dfil" role="group" aria-label="Environment">${ORDER.map(w=>`<button class="${state.f.w===w?'on':''}" data-fw="${w}" aria-pressed="${state.f.w===w}">${WORLDS[w].name}</button>`).join('')}</div><div class="viewsw" role="group" aria-label="View"><button class="${v==='list'?'on':''}" data-dview="list" aria-pressed="${v==='list'}">List</button><button class="${v==='map'?'on':''}" data-dview="map" aria-pressed="${v==='map'}">Map</button></div></div>
-${v==='map'?mapBlock(true):`<div class="alist" data-a="0"><div class="al-img" aria-hidden="true">${L.map(d=>`<div class="al-pane">${ph(d.n,420)}</div>`).join('')}</div><div class="al-rows">${L.map((d,i)=>`<button class="al-row${i===0?' on':''}" data-i="${i}" data-go="dest-${d.id}"><span class="al-t">${d.n.replace(' & Mount Sinai','')}</span><span class="al-c">${TRIPS.filter(t=>t.dest===d.id).length} trips · ${WORLDS[d.w].name}</span></button>`).join('')}</div></div>`}</section>`};
+${v==='map'?mapBlock(true):`<div class="alist" data-a="0"><div class="al-img" aria-hidden="true">${L.map(d=>`<div class="al-pane">${ph(d.n,420,dimg(d.id))}</div>`).join('')}</div><div class="al-rows">${L.map((d,i)=>`<button class="al-row${i===0?' on':''}" data-i="${i}" data-go="dest-${d.id}"><span class="al-t">${d.n.replace(' & Mount Sinai','')}</span><span class="al-c">${TRIPS.filter(t=>t.dest===d.id).length} trips · ${WORLDS[d.w].name}</span></button>`).join('')}</div></div>`}</section>`};
 
 V.experiences=()=>`<section class="sec"><div class="stack"><h1 class="pg">What do you want to do?</h1></div>
 <div class="alist" data-a="0"><div class="al-img" aria-hidden="true">${EXPS.map(e=>`<div class="al-pane">${ph(e[1],420)}</div>`).join('')}</div><div class="al-rows">${EXPS.map((e,i)=>`<button class="al-row${i===0?' on':''}" data-i="${i}" data-go="exp-${e[0]}"><span class="al-t">${e[1]}</span><span class="al-c">${TRIPS.filter(t=>t.exps.includes(e[0])).length} trips</span></button>`).join('')}</div></div></section>`;
@@ -3359,7 +3368,7 @@ ${txNav(SEC,list.length?`<button class="btn solid sm" data-scroll="t-trips">View
   <div><span class="eyebrow">Never tried it?</span><p class="tx-lede" style="font-size:1.3rem">${I[3]}</p></div></div>
 </section>
 <section class="tx-s" id="t-where">${txSh(null,'Where you can do it')}
-  ${places.length?`<div class="alist" data-a="0"><div class="al-img" aria-hidden="true">${places.map(d=>`<div class="al-pane">${ph('Photo · '+d.n,420)}</div>`).join('')}</div><div class="al-rows">${places.map((d,i)=>`<button class="al-row${i===0?' on':''}" data-i="${i}" data-go="dest-${d.id}"><span class="al-t">${d.n.replace(' & Mount Sinai','')}</span><span class="al-c">${TRIPS.filter(t=>t.dest===d.id&&t.exps.includes(id)).length} trip${TRIPS.filter(t=>t.dest===d.id&&t.exps.includes(id)).length===1?'':'s'} · ${WORLDS[d.w].name}</span></button>`).join('')}</div></div>`:'<p class="muted">No trips include this yet.</p>'}
+  ${places.length?`<div class="alist" data-a="0"><div class="al-img" aria-hidden="true">${places.map(d=>`<div class="al-pane">${ph('Photo · '+d.n,420,dimg(d.id))}</div>`).join('')}</div><div class="al-rows">${places.map((d,i)=>`<button class="al-row${i===0?' on':''}" data-i="${i}" data-go="dest-${d.id}"><span class="al-t">${d.n.replace(' & Mount Sinai','')}</span><span class="al-c">${TRIPS.filter(t=>t.dest===d.id&&t.exps.includes(id)).length} trip${TRIPS.filter(t=>t.dest===d.id&&t.exps.includes(id)).length===1?'':'s'} · ${WORLDS[d.w].name}</span></button>`).join('')}</div></div>`:'<p class="muted">No trips include this yet.</p>'}
 </section>
 <section class="tx-s" id="t-trips">${txSh(null,'Trips with '+e[1].toLowerCase())}
   ${list.length?tripRows(list):'<p class="muted">No dates are open yet.</p>'}
@@ -3436,7 +3445,7 @@ const pX=x=>((x+30)/6.6).toFixed(2),pY=y=>((y+10)/5.4).toFixed(2);
 function destInfo(id){
   const d=destOf(id),I=DINFO[id],list=TRIPS.filter(t=>t.dest===id),short=d.n.replace(' & Mount Sinai','');
   return `<aside class="xinfo reveal" aria-label="${d.n}">
-    <div class="xinfo-img">${ph('Photo · '+I.loved[0][0],190)}<span class="stampc sm">${sym(d.w,22)}${short}</span><button class="round xclose" data-mappin="none" aria-label="Close">✕</button></div>
+    <div class="xinfo-img">${ph('Photo · '+I.loved[0][0],190,dimg(d.id))}<span class="stampc sm">${sym(d.w,22)}${short}</span><button class="round xclose" data-mappin="none" aria-label="Close">✕</button></div>
     <div class="stack" style="gap:4px"><h2 style="font-size:1.6rem">${d.n}</h2></div>
     <div class="xfacts"><div><b>${I.n[0].toLocaleString()}</b><span>travellers</span></div><div><b>${I.n[2]}%</b><span>would go again</span></div><div><b>${I.so>I.g?'Solo':I.g>I.so?'Group':'Both'}</b><span>works best</span></div></div>
     <div class="months">${MON.map((m,k)=>`<i class="${I.best.includes(k)?'on':''}">${m}</i>`).join('')}</div>
@@ -3596,7 +3605,7 @@ V.trip=(id)=>{
     <div class="row between"><div class="stack" style="gap:2px"><span class="eyebrow">Share with friends</span><h3>Bring your people.</h3></div><button class="round" style="width:40px;height:40px;font-size:1rem" data-share="close" aria-label="Close">✕</button></div>
     <div class="sheet-grid">
       <div class="paper"><div class="row between"><b style="letter-spacing:.08em">HAJEELA</b><span class="mono muted">Itinerary · PDF</span></div>
-        ${ph('Trip photo',90)}<h4>${esc(t.t)}</h4><span class="mono muted">${next.d} · ${t.dur===1?'1 day':t.dur+' days'} · Level ${t.lvl} · from ${money(t.price).replace(/<[^>]+>/g,'')}</span>
+        ${ph('Trip photo',90,timg(t.id,'card'))}<h4>${esc(t.t)}</h4><span class="mono muted">${next.d} · ${t.dur===1?'1 day':t.dur+' days'} · Level ${t.lvl} · from ${money(t.price).replace(/<[^>]+>/g,'')}</span>
         <div class="stack" style="gap:4px">${d.exp.slice(0,4).map((x,i)=>`<div class="kv"><span class="mono">${String(i+1).padStart(2,'0')}</span><span style="flex:1;text-align:left">${x[0]}</span></div>`).join('')}</div>
         <span class="small muted">Included: transport, host, equipment${t.dur>1?', stay':''}. Bring about ${money(tot).replace(/<[^>]+>/g,'')} pocket money.</span>
         <div class="row scanbox" style="flex-wrap:nowrap;gap:10px">${qr(41).replace('class="qr"','class="qr" style="width:54px;height:54px"')}<span class="small muted">Scan to see the trip and book the same date.</span></div></div>
@@ -3619,14 +3628,14 @@ V.trip=(id)=>{
     </div>
     <dl class="tx-facts"><div><dt>Duration</dt><dd>${dur}</dd></div><div><dt>Level</dt><dd>${t.lvl} of 5 · ${LEVELS[t.lvl]}</dd></div><div><dt>Group</dt><dd>12 to 20 people</dd></div><div><dt>From</dt><dd>${money(t.price)}</dd></div></dl>
   </div>
-  <div class="tx-photos">${ph('Hero · film or photo of '+esc(t.t)+', real people mid-moment',100)}${ph('Photo · '+MOMENT[t.id],100)}${ph('Photo · '+d.pop[0],100)}<button class="btn sm tx-all" data-scroll="t-gallery">View all 24 photos</button></div>
+  <div class="tx-photos">${ph('Hero · film or photo of '+esc(t.t)+', real people mid-moment',100,timg(t.id,'hero'))}${ph('Photo · '+MOMENT[t.id],100,timg(t.id,'mom',0))}${ph('Photo · '+d.pop[0],100,timg(t.id,'mom',1))}<button class="btn sm tx-all" data-scroll="t-gallery">View all 24 photos</button></div>
 </section>
 <nav class="tx-nav" aria-label="On this page"><div class="tx-nav-in">${SEC.map((x,i)=>`<button class="${i?'':'on'}" data-scroll="t-${x[0]}">${x[1]}</button>`).join('')}</div><div class="tx-nav-cta"><span class="small muted">From</span><b>${money(t.price)}</b><button class="btn solid sm" data-book="${t.id}">${av==='live'?'Book':'Request'}</button></div></nav>
 <div class="tx-wrap">
 <main class="tx-main">
 <section class="tx-s" id="t-overview">${sh_(null,'Overview')}
   <p class="tx-lede">${d.one}</p>
-  <div class="tx-mom">${[MOMENT[t.id],...d.pop].map((x,i)=>`<figure class="m m${i}">${ph((i===0?'Film · 8 sec loop · ':'Photo · ')+x,100)}<figcaption>${x}</figcaption></figure>`).join('')}</div>
+  <div class="tx-mom">${[MOMENT[t.id],...d.pop].map((x,i)=>`<figure class="m m${i}">${ph((i===0?'Film · 8 sec loop · ':'Photo · ')+x,100,timg(t.id,'mom',i))}<figcaption>${x}</figcaption></figure>`).join('')}</div>
   <div class="tx-glance"><div>${rateBlock(t)}</div>
     <div class="tx-meters"><span class="eyebrow">The detail</span>${t.m.map((v,i)=>`<div class="meter"><span>${MET[i]}</span><span class="bar"><i style="width:${v*20}%"></i></span><span class="mono">${v}/5</span></div>`).join('')}<p class="muted small">${TRATE[t.id][3]<=2?'A host stays with the group the whole time, and you can sit anything out.':"Doable if you're reasonably fit and fine with an early start. We'll send a short prep plan when you book."}</p></div></div>
 </section>
@@ -3652,7 +3661,7 @@ V.trip=(id)=>{
   <div>${[['Do I need experience?','No. Every activity is taught on the day, and you can sit anything out.'],["I'm coming on my own. Is that okay?","Yes. One in three people do. We introduce everyone before the trip."],['What should I pack?','We send a packing list 7 days before. Short version: comfortable shoes, a warm layer and your ID.'],['What if I need to cancel?','Free date change up to 7 days before. Placeholder.'],['Is it safe?','Every trip has a trained host, a safety plan and a 24-hour contact number.']].map(x=>`<details class="faq"><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</div></div>
 </section>
 <section class="tx-s" id="t-gallery">${sh_(null,'Gallery')}
-  <div class="tx-gal">${['Film · the moment, 8 sec loop','Photo · the group on arrival','Photo · '+d.pop[1],'Photo · '+d.pop[2],'Photo · the local host','Photo · '+MOMENT[t.id]].map((x,i)=>`<figure class="g${i}">${ph(x,100)}</figure>`).join('')}</div>
+  <div class="tx-gal">${['Film · the moment, 8 sec loop','Photo · the group on arrival','Photo · '+d.pop[1],'Photo · '+d.pop[2],'Photo · the local host','Photo · '+MOMENT[t.id]].map((x,i)=>`<figure class="g${i}">${ph(x,100,timg(t.id,'gal',i))}</figure>`).join('')}</div>
 </section>
 </main>
 <aside class="tx-book" aria-label="Booking">
