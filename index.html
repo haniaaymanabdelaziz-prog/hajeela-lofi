@@ -6,7 +6,7 @@
 <title>Hajeela</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: a wireframe of the site inside a frame. Choosing Sand, Sea, Summit or Snow re-themes the frame (Krillion-style). Brand colours: Rich Brown ink on Warm Sand; category colours in --c-*. Yellow tags map blocks to Hania's ideas; the prototype bar holds the booking-rule toggles. */
 :root{
@@ -14,9 +14,9 @@
   --rich-brown:#482813; --warm-sand:#ebebdc; --c-summit:#f5eea4; --c-stories:#ed5f5f; --c-sea:#75cfe7; --c-snow:#d7eff3; --c-sand:var(--warm-sand);
   --paper:#ebebdc; --site:#f4f4ea; --band:#e3e3d0; --soft:#efefe3; --ink:var(--rich-brown); --ink-2:#7a6352; --line:#d6d3bf; --line-2:#e4e2d2;
   --fill:#dedcc8; --fill-2:#cfccb6; --note:#ffd84d; --note-ink:#2a2300; --focus:#2b62d9; --ok:#2f7d4f; --bad:#b03a2e; --warn:#9a6a00;
-  --display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:4px; --r-s:4px; --r-m:8px; --r-l:16px; --edge:max(40px,calc((100vw - var(--maxw)) / 2)); --gut:24px; --sp1:8px; --sp2:16px; --sp3:24px; --sp4:40px; --sp5:64px; --maxw:1200px;
 }
 :root[data-theme="dark"]{
@@ -26,7 +26,7 @@
 *{box-sizing:border-box}
 body{margin:0}
 body{background:var(--paper);color:var(--ink);font:15px/1.55 var(--body);padding-inline:0;padding-block:16px 0}
-h1,h2,h3,h4{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
 h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:500;letter-spacing:-.03em;line-height:1.05}
 h1.pg{font-size:clamp(1.9rem,4vw,2.8rem)}
 h2{font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:500;letter-spacing:-.02em}
@@ -317,7 +317,7 @@ button{font:inherit;color:inherit}
 .wave{position:absolute;top:1.2%;left:-4%;width:108%;height:26px;animation:wave 3.5s ease-in-out infinite alternate}
 .wave path{fill:none;stroke:#482813;stroke-width:2;vector-effect:non-scaling-stroke}
 .wreck{position:absolute;top:57%;left:6%;width:min(34%,340px);opacity:.75}
-.wreck path{fill:none;stroke:#482813;stroke-width:2}.wreck text{font:500 9px Inter,sans-serif;fill:#eee;letter-spacing:.08em;text-transform:uppercase}
+.wreck path{fill:none;stroke:#482813;stroke-width:2}.wreck text{font:500 9px Manrope,sans-serif;fill:#eee;letter-spacing:.08em;text-transform:uppercase}
 .seabed{position:absolute;bottom:0;left:0;width:100%;height:5%}
 .seabed path{fill:#000}.seabed .coral path{fill:none;stroke:#8a8a8a;stroke-width:3;stroke-linecap:round}
 .fish{position:absolute;width:26px;height:10px;border-radius:50%;background:#2a2a2a;opacity:.55;scale:var(--sc);animation:swim linear infinite}
@@ -2656,6 +2656,10 @@ section.sec#results{padding-top:var(--sp2)!important;gap:var(--sp1)!important}
 
 /* ===== Customer view: internal notes and prototype controls only show with ?dev ===== */
 html:not(.dev) .proto,html:not(.dev) .hero-lab,html:not(.dev) .tx-ph,html:not(.dev) .bk-proto{display:none!important}
+
+/* Brand type (6 Dec 2026): Manrope Bold headlines, Manrope Regular body */
+h1,h2,h3,h4{font-weight:700!important}
+body{font-weight:400}
 </style>
 </head>
 <body>
