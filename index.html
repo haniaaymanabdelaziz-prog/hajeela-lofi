@@ -2680,6 +2680,16 @@ body{font-weight:400}
 /* Real photos inside placeholders */
 .ph.ph-img{position:relative;overflow:hidden;padding:0;background:var(--fill)}
 .ph.ph-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+/* Hero: the four quiz landscapes, side by side; picking or swiping slides between worlds */
+#heroSvg{display:none}
+.hero-scenes{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}
+.hs-strip{display:flex;width:400%;height:100%;transform:translateX(calc(var(--i,0) * -25%));transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.hs-strip img{width:25%;height:100%;object-fit:cover;object-position:50% 100%;display:block;user-select:none}
+.hero-art .hero-scenes{transform:scale(calc(1 + var(--hp,0) * .08));transform-origin:50% 100%}
+.hero-copy{z-index:2}.hero-copy h1,.hero-copy .lead{text-shadow:0 0 18px rgba(235,235,220,.55)}
+.hero-lab{display:none}
+@media (prefers-reduced-motion:reduce){.hs-strip{transition:none}}
 </style>
 </head>
 <body>
@@ -2778,7 +2788,6 @@ const DESTS=[
  {id:'hurghada',n:'Hurghada',w:'sea',l:'Island hopping and long days on the water.'},
  {id:'marsa-alam',n:'Marsa Alam',w:'sea',l:'Quieter reefs further south, for your first proper dive.'},
  {id:'st-catherine',n:'St Catherine & Mount Sinai',w:'summit',l:"Egypt's highest peaks, climbed with Bedouin guides."},
- {id:'old-cairo',n:'Old Cairo',w:'sand',l:'Gates, workshops and food stops in the old city.'},
  {id:'dakhla-kharga',n:'Dakhla & Kharga',w:'sand',l:'Old towns, hot springs and a long desert road.'},
  {id:'lebanon',n:'Lebanon · Cedars & Faraya',w:'snow',l:'Snow under the cedars, an hour from the sea. Our nearest snow.'},
  {id:'switzerland',n:'Switzerland · The Alps',w:'snow',l:'Big peaks, villages and fondue. A trip we have run before.'},
@@ -2793,7 +2802,7 @@ const EXPINFO={
  camping:['A fire, a sky full of stars, no signal.',2,['Dinner on the fire','Sleeping under the stars','Tea at sunrise'],'We bring the tents and the beds.'],
  hiking:['Steady steps, big views, legs you are proud of.',4,['Torchlight at 2 am','Tea at the halfway hut','Sunrise at the top'],'Go at your own pace. A guide stays at the back.'],
  stargazing:['Lie back. Look up. Go quiet.',1,['Torches off','The Milky Way, properly','A guide naming the stars'],'Bring a warm layer.'],
- culture:['Old streets, warm bread, people with stories.',1,['Feteer at 11 pm','A workshop older than your grandparents','Tea with a host'],'Come hungry.'],
+ culture:['Old streets, warm bread, people with stories.',1,['Feteer from a clay oven','A workshop older than your grandparents','Tea with a host'],'Come hungry.'],
  snow:['Fresh snow, warm layers, hot chocolate after.',3,['The first run of the day','Chalet dinners','Snow under the cedars'],'Lessons and gear are sorted for you.'],
 };
 const PACK={sea:['Swimsuit and a towel','Reef-safe sunscreen','A hat and sunglasses','A light layer for the boat','Your ID','Motion sickness tablets, just in case'],
@@ -2827,9 +2836,6 @@ const DINFO={
  'st-catherine':{best:[2,3,4,8,9,10],bestWhy:'Clear and cool. In winter the summit can be below zero, sometimes with snow.',local:['Mousa','Jebeliya Bedouin mountain guide','Walk slowly. The mountain has been here a long time, it will wait for you.'],g:5,so:4,gs:'Better as a group: you set off at 2 am, and it helps to have people to climb with.',
   pros:['Sunrise from the top of Sinai','Guided by the Bedouin who live here','A real sense of having earned it'],cons:['You start at 2 am','Cold and steep near the top','Sore legs the next day'],
   learn:['How to pace a climb','The story of the monastery and its library','Which mountain herbs go in the tea'],loved:[['Sunrise at the summit',97],['Tea at the hut halfway up',83],['Breakfast in the Bedouin garden',80]],n:[1680,71,96,2018]},
- 'old-cairo':{best:[9,10,11,0,1,2,3],bestWhy:'Cool evenings for walking. During Ramadan the nights are something else.',local:['Mariam','Guide and historian, raised in El-Gamaleya','I am not showing you monuments. I am introducing you to my neighbours.'],g:4,so:5,gs:'Perfect solo: three hours, a small group, and you leave knowing people.',
-  pros:['No travel: it is an evening in the city','Food at every stop','A side of Cairo most people who live here have not seen'],cons:['Crowded and loud, in a good way','A lot of walking on uneven streets','Not a quiet night'],
-  learn:['A thousand years of Cairo in one street','How brass and tents are still made by hand','Where to eat feteer at midnight'],loved:[['Feteer at 11 pm on Al-Muizz',92],['The coppersmiths’ lane',81],['The rooftop view of the minarets',78]],n:[1210,88,95,2019]},
  'dakhla-kharga':{best:[9,10,11,0,1,2],bestWhy:'The only comfortable months this far south. Summer is extreme.',local:['Hajja Zeinab','Keeps a mud-brick house in Al-Qasr','Sit. Eat. Then I will tell you who built this house and why the door is so low.'],g:5,so:4,gs:'Best as a group: long roads and long dinners, and the stories are better shared.',
   pros:['Old mud-brick towns almost nobody visits','Hot springs under the stars','Hosts who treat you as guests, not customers'],cons:['Very long distances','Basic places to stay','A slow trip, not an action one'],
   learn:['How an oasis town was built to stay cool','Stories you will not find in a guidebook','How to bake bread in a clay oven'],loved:[['The hot spring at night',90],['Walking through Al-Qasr',86],['Bread from the clay oven',83]],n:[420,19,97,2021]},
@@ -2850,7 +2856,7 @@ const EXPS=[['diving','Diving'],['snorkelling','Snorkelling'],['boat','Boat days
 const KINDS=[['day','Day trips','Back in Cairo by night.'],['weekend','Weekends','Two or three days, leaving Thursday.'],['long','Longer trips','Four days or more.'],['abroad','Abroad','Coming soon.']];
 const LEVELS=['','Gentle','Easy going','Active','Challenging','Demanding'];
 const MET=['Effort','Early starts','Time in water','Comfort'];
-const TRATE={'lebanon-cedars':[2,3,3,1],'switzerland-alps':[3,4,4,2],'austria-tyrol':[3,4,4,2],'greece-islands':[1,2,4,1],'ras-mohamed':[2,3,3,1],'dahab':[2,3,3,1],'marsa-alam':[3,4,3,2],'hurghada':[1,2,4,1],'fayoum-day':[3,3,3,1],'white-desert':[2,4,2,2],'siwa':[2,4,3,1],'sinai-sunrise':[4,4,2,3],'st-catherine':[5,5,2,4],'old-cairo':[1,2,4,1],'dakhla-kharga':[3,3,3,2]};
+const TRATE={'lebanon-cedars':[2,3,3,1],'switzerland-alps':[3,4,4,2],'austria-tyrol':[3,4,4,2],'greece-islands':[1,2,4,1],'ras-mohamed':[2,3,3,1],'dahab':[2,3,3,1],'marsa-alam':[3,4,3,2],'hurghada':[1,2,4,1],'fayoum-day':[3,3,3,1],'white-desert':[2,4,2,2],'siwa':[2,4,3,1],'sinai-sunrise':[4,4,2,3],'st-catherine':[5,5,2,4],'dakhla-kharga':[3,3,3,2]};
 const RLAB=['Physical effort','Adventure level','Comfort level','Experience required'];
 const RTAG=['','Beginner friendly','Beginner friendly','Some experience helps','For returning explorers','For seasoned explorers'];
 function expNeed(t){const e=TRATE[t.id][3],W=WORLDS[t.w].name,wb=n=>`<span class="bdg">${sym(t.w,18)}${n>1?n+' × ':''}${W} badge</span>`,ab=`<span class="bdg"><i>▲</i>Adventure</span>`;
@@ -2878,7 +2884,6 @@ const TRIPS=[
  {id:'siwa',w:'sand',dest:'siwa',b:'Uncharted',t:'Siwa, four slow days',kind:'long',dur:4,lvl:2,m:[2,2,2,2],price:8200,av:'request',dep:true,exps:['culture','camping'],dates:[D('Thu 28 Jan',null),D('Tue 9 Mar',null)],mo:['Jan','Mar']},
  {id:'sinai-sunrise',w:'summit',dest:'st-catherine',b:'Adventurer',t:'Mount Sinai sunrise climb',kind:'weekend',dur:3,lvl:4,m:[4,5,0,3],price:5600,av:'live',dep:true,exps:['hiking','stargazing'],dates:[D('Thu 10 Dec',7),D('Thu 22 Apr',18)],mo:['Dec','Apr']},
  {id:'st-catherine',w:'summit',dest:'st-catherine',b:'Adventurer',t:'St Catherine three-peak trek',kind:'long',dur:4,lvl:5,m:[5,5,0,4],price:8800,av:'request',dep:true,exps:['hiking','camping'],dates:[D('Thu 7 Jan',null),D('Fri 14 May',null)],mo:['Jan','May']},
- {id:'old-cairo',w:'sand',dest:'old-cairo',b:'Classic',t:'Old Cairo after dark',kind:'day',dur:1,lvl:1,m:[2,1,0,1],price:950,av:'live',dep:false,exps:['culture'],dates:[D('Thu 26 Nov',10),D('Thu 3 Dec',15)],mo:['Nov','Dec']},
  {id:'dakhla-kharga',w:'sand',dest:'dakhla-kharga',b:'Uncharted',t:'Dakhla & Kharga old towns',kind:'long',dur:5,lvl:3,m:[3,3,1,3],price:9900,av:'request',dep:true,exps:['culture','camping'],dates:[D('Thu 22 Apr',null)],mo:['Apr']},
  {id:'lebanon-cedars',w:'snow',dest:'lebanon',b:'Snow chaser',t:'Lebanon snow weekend',kind:'long',dur:3,lvl:2,m:[2,3,2,1],price:14500,av:'live',dep:true,exps:['snow','hiking'],dates:[D('Fri 15 Jan',12),D('Fri 5 Feb',20)],mo:['Jan','Feb']},
  {id:'switzerland-alps',w:'snow',dest:'switzerland',b:'Snow chaser',t:'The Swiss Alps',kind:'long',dur:7,lvl:3,m:[3,4,3,3],price:68000,av:'request',dep:true,exps:['snow','hiking'],dates:[D('Sat 6 Feb',null)],mo:['Feb']},
@@ -3068,7 +3073,7 @@ function availLine(t){
   if(availOf(t)==='request')return '<span class="mono muted">Request to book · we confirm within 24 h</span>';
   const open=t.dates.filter(d=>d.left!==0);return open.length?`<span class="mono muted">Next: ${open[0].d}${open[0].left!=null&&open[0].left<=8?` · ${open[0].left} places left`:''}</span>`:'<span class="mono muted">Fully booked</span>';
 }
-const MOMENT={'lebanon-cedars':'The first snowfall of the trip','switzerland-alps':'Fondue after the last run','austria-tyrol':'Hot chocolate at the top of the lift','greece-islands':'Swimming off the boat, anchor down','ras-mohamed':'Jumping off the top deck, all at once','dahab':'Tea on the shore after the last swim','marsa-alam':'The first breath underwater','hurghada':'Pizza on the boat between two islands','fayoum-day':'Everyone falling off the sandboard, laughing','white-desert':'The whole camp lying back to watch the stars','siwa':'Floating in the salt lake, not trying','sinai-sunrise':'The first light at the top, with new friends','st-catherine':'Bedouin tea halfway up','old-cairo':'Feteer at 11 pm on Al-Muizz','dakhla-kharga':'A hot spring at the end of a long road'};
+const MOMENT={'lebanon-cedars':'The first snowfall of the trip','switzerland-alps':'Fondue after the last run','austria-tyrol':'Hot chocolate at the top of the lift','greece-islands':'Swimming off the boat, anchor down','ras-mohamed':'Jumping off the top deck, all at once','dahab':'Tea on the shore after the last swim','marsa-alam':'The first breath underwater','hurghada':'Pizza on the boat between two islands','fayoum-day':'Everyone falling off the sandboard, laughing','white-desert':'The whole camp lying back to watch the stars','siwa':'Floating in the salt lake, not trying','sinai-sunrise':'The first light at the top, with new friends','st-catherine':'Bedouin tea halfway up','dakhla-kharga':'A hot spring at the end of a long road'};
 const KINDB={Adventurer:['▲','Adventure'],Uncharted:['✦','Uncharted'],'Snow chaser':['❄','Snow chaser'],Classic:null};
 function badgesOf(t){const out=[];if(FAVS.some(f=>f.trip===t.id))out.push(`<span class="bdg hf"><i>♥</i>Hajeela fav</span>`);out.push(`<span class="bdg">${sym(t.w,18)}${WORLDS[t.w].name} badge</span>`);const k=KINDB[t.b];if(k)out.push(`<span class="bdg"><i>${k[0]}</i>${k[1]}</span>`);return out.join('')}
 function departures(w){if(!departures.c){const out=[];TRIPS.forEach(t=>t.dates.forEach(x=>{const p=(x.s||x.d).split(' '),m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(p[2]),y=m>=10?2026:2027;out.push({t,x,wd:p[0],day:+p[1],mon:p[2],k:y*10000+(m+1)*100+ +p[1]})}));departures.c=out.filter(d=>d.k>=20261113).sort((a,b)=>a.k-b.k)}return w?departures.c.filter(d=>d.t.w===w):departures.c}
@@ -3134,7 +3139,7 @@ function drawHero(){
   svg.querySelector('#land2').setAttribute('d',d2);
   const s=svg.querySelector('#sun');s.setAttribute('cx',curSun[0]*W);s.setAttribute('cy',curSun[1]*H);
 }
-function morphTo(w){
+function morphTo(w){heroScene(arguments[0]);
   heroW=w;const from=curY.slice(),to=horizon(w),fs=curSun.slice(),ts=SUN[w];
   const cap=$('#heroCap');if(cap)cap.innerHTML=heroCap();
   cancelAnimationFrame(heroRAF);
@@ -3145,6 +3150,7 @@ function morphTo(w){
     if(k<1)heroRAF=requestAnimationFrame(step)};
   heroRAF=requestAnimationFrame(step);
 }
+function heroScene(w){const s=document.getElementById('hsStrip');if(s)s.style.setProperty('--i',Math.max(0,ORDER.indexOf(w)))}
 function startCycle(){clearInterval(heroTimer);if(state.world||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   heroTimer=setInterval(()=>{if(!$('#heroSvg')||state.world){clearInterval(heroTimer);return}morphTo(ORDER[(ORDER.indexOf(heroW)+1)%4])},4200)}
 
@@ -3196,7 +3202,8 @@ function homeJournal(){return `<section class="sec" id="journal">
 </section>`}
 V.home=()=>{const ls=[],seen={};departures(state.world).forEach(d=>{if(!seen[d.t.id]&&ls.length<4){seen[d.t.id]=1;ls.push(d)}});if(state.world)departures().forEach(d=>{if(!seen[d.t.id]&&ls.length<4){seen[d.t.id]=1;ls.push(d)}});return `
 <section class="hero">
-  <div class="hero-art">
+  <div class="hero-art" id="heroArt">
+    <div class="hero-scenes" id="heroScenes" aria-hidden="true"><div class="hs-strip" id="hsStrip" style="--i:${Math.max(0,ORDER.indexOf(heroW))}">${ORDER.map(w=>`<img src="img/scenes/${w}.svg" alt="" draggable="false">`).join('')}</div></div>
     <svg id="heroSvg" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
       <circle id="sun" r="40" fill="none" stroke="var(--ink-2)" stroke-width="2" opacity=".5"/>
       <path id="land" fill="var(--fill)" stroke="var(--ink-2)" stroke-width="1" vector-effect="non-scaling-stroke"/>
@@ -3227,7 +3234,7 @@ ${worldPanel()}
   <div class="memed-head">${N('F','Memories: real photos and films from real trips, shot by travellers')}<h2>This is what<br>a <em>Hajeela</em><br>looks like.</h2>
     <p>No brochure photos here. Just the snaps and little films our travellers took themselves, sand in the lens and all.</p>
     <button class="btn lg" data-go="trips">Explore the trips</button></div>
-  ${[['Siwa','Oct 2026','siwa','Film · 12 sec','a'],['Mount Sinai','5:40 am','sinai-sunrise','Photo','b'],['Ras Mohammed','Sept 2026','ras-mohamed','Film · 8 sec','c'],['Fayoum','Last Friday','fayoum-day','Photo · the whole group','d'],['Old Cairo','11 pm','old-cairo','Photo','e'],['White Desert','New Year’s Eve','white-desert','Photo','f'],['Dahab','Aug 2026','dahab','Photo · portrait','g'],['Hurghada','July 2026','hurghada','Film · 6 sec','h']].map(x=>`<button class="mem m-${x[4]}" data-go="trip-${x[2]}" aria-label="${x[0]}, ${x[1]}. ${MOMENT[x[2]]||''}. See the trip">${ph(x[3],100)}<span class="figc"><b>${x[0]}</b><span>${x[1]}</span></span><span class="mdesc" aria-hidden="true"><b>${x[1]}</b><i></i>${MOMENT[x[2]]||x[0]}</span></button>`).join('')}
+  ${[['Siwa','Oct 2026','siwa','Film · 12 sec','a'],['Mount Sinai','5:40 am','sinai-sunrise','Photo','b'],['Ras Mohammed','Sept 2026','ras-mohamed','Film · 8 sec','c'],['Fayoum','Last Friday','fayoum-day','Photo · the whole group','d'],['Hurghada','Sept 2026','hurghada','Photo','e'],['White Desert','New Year’s Eve','white-desert','Photo','f'],['Dahab','Aug 2026','dahab','Photo · portrait','g'],['Hurghada','July 2026','hurghada','Film · 6 sec','h']].map(x=>`<button class="mem m-${x[4]}" data-go="trip-${x[2]}" aria-label="${x[0]}, ${x[1]}. ${MOMENT[x[2]]||''}. See the trip">${ph(x[3],100)}<span class="figc"><b>${x[0]}</b><span>${x[1]}</span></span><span class="mdesc" aria-hidden="true"><b>${x[1]}</b><i></i>${MOMENT[x[2]]||x[0]}</span></button>`).join('')}
   <div class="mbadge mb1" aria-hidden="true">${sym('sea',44)}<span>Sea</span></div>
   <div class="mbadge mb2" aria-hidden="true">${sym('summit',44)}<span>Summit</span></div>
   ${[['sand',35.5,18.5],['snow',60,22],['sand',62.8,63.8],['snow',82,56],['sea',38.7,78.5],['summit',64.3,72.5]].map(x=>`<span class="mpin" style="left:${x[1]}%;top:${x[2]}%" aria-hidden="true">${sym(x[0],22)}</span>`).join('')}
@@ -3285,7 +3292,7 @@ function playDoor(){
   ${n===EXPS.length?`<div class="notice reveal" style="justify-items:center;text-align:center"><b>All eight discovered. You earned the Curious badge.</b><span>It is waiting in your passport in the app.</span></div>`:''}</div>`;
 }
 V.explore=()=>{const f=state.f,mode=state.xmode==='play'?'play':'map',g=glowSet();
-const DOORS=[['trips','Upcoming trips','Everything you can book now.'],['map','Places','Every place we go, on the map.'],['play','Discover activities','Turn the cards. Find what you would love.']];const P=state.persona,rec=P?TRIPS.filter(t=>t.w===P.w).slice(0,3):['fayoum-day','ras-mohamed','old-cairo'].map(byId);
+const DOORS=[['trips','Upcoming trips','Everything you can book now.'],['map','Places','Every place we go, on the map.'],['play','Discover activities','Turn the cards. Find what you would love.']];const P=state.persona,rec=P?TRIPS.filter(t=>t.w===P.w).slice(0,3):['fayoum-day','ras-mohamed','marsa-alam'].map(byId);
 return `
 <section class="sec xmap-sec">
   <div class="stack" style="justify-items:center;text-align:center;gap:4px">${N('D','Explore: places on the map, activity cards, or straight to trips. One at a time.')}<h1 class="pg">Where to next?</h1></div>
@@ -3339,7 +3346,7 @@ ${txNav(SEC,list.length?`<button class="btn solid sm" data-scroll="t-trips">View
   <ol class="tx-scenes">${W_.exp.map((x,i)=>`<li><span class="mono">${String(i+1).padStart(2,'0')}</span><b>${x[0]}</b><span class="muted">${x[1]}</span></li>`).join('')}</ol>
 </section>
 <section class="tx-s" id="t-info">${txSh(null,'The essentials')}
-  <dl class="tx-logi"><div><dt>Climate</dt><dd>${CLIM[d.w][0]}</dd></div><div><dt>Environment</dt><dd>${CLIM[d.w][1]}</dd></div><div><dt>Getting there</dt><dd>${from}${id==='old-cairo'?'':', from Cairo'}</dd></div><div><dt>Pace</dt><dd>${LEVELS[lvl]}, level ${lvl} of 5</dd></div></dl>
+  <dl class="tx-logi"><div><dt>Climate</dt><dd>${CLIM[d.w][0]}</dd></div><div><dt>Environment</dt><dd>${CLIM[d.w][1]}</dd></div><div><dt>Getting there</dt><dd>${from}, from Cairo</dd></div><div><dt>Pace</dt><dd>${LEVELS[lvl]}, level ${lvl} of 5</dd></div></dl>
   <div class="tx-three"><div><span class="eyebrow">What to pack</span><ul class="tx-list">${PACK[d.w].slice(0,6).map(x=>`<li>${x}</li>`).join('')}</ul><span class="small muted">The full list comes seven days before, and lives in the app.</span></div>
     <div><span class="eyebrow">Worth buying there</span><ul class="tx-list">${W_.buy.map(x=>`<li>${x}</li>`).join('')}</ul></div>
     <div><span class="eyebrow">Bring about</span><span class="tx-big">${money(tot)}</span><div class="stackbar">${W_.pocket.map((x,i)=>`<i style="flex:${x[1]};opacity:${1-i*.28}"></i>`).join('')}</div>${W_.pocket.map((x,i)=>`<div class="kv"><span><i class="sw" style="opacity:${1-i*.28}"></i>${x[0]}</span><span class="mono">${money(x[1])}</span></div>`).join('')}<span class="small muted">On top of the trip price.</span></div></div>
@@ -3443,8 +3450,8 @@ function worldSwitch(count,label){const cur=state.f.w,i=cur?ORDER.indexOf(cur):0
   return `<div class="wsw-wrap"><div class="wsw ${cur?'has':''}" data-i="${i}" style="--i:${i}" role="tablist" aria-label="${label||'Choose a world'}"><span class="ind" aria-hidden="true"></span>
   ${ORDER.map(w=>`<button role="tab" aria-selected="${cur===w}" class="${cur===w?'on':''}" data-fw="${w}"><b>${WORLDS[w].name}</b></button>`).join('')}</div></div>`}
 function tripCount(w){const f=state.f;state.f={...f,w:w,dest:w?null:f.dest};const n=matchTrips().length;state.f=f;return n}
-const MAPXY={cairo:[323,97],fayoum:[293,134],siwa:[48,139],'white-desert':[163,233],'ras-mohammed':[466,208],dahab:[484,170],hurghada:[444,238],'marsa-alam':[497,343],'st-catherine':[452,168],'old-cairo':[330,92],'dakhla-kharga':[216,322]};
-const HOURS={lebanon:'About 1 hour by plane',switzerland:'About 5 hours by plane',austria:'About 4 and a half hours by plane',greece:'About 1 and a half hours by plane',fayoum:'2 hours',siwa:'9 hours',"white-desert":'5 hours','ras-mohammed':'6 hours',dahab:'7 hours',hurghada:'5 and a half hours','marsa-alam':'9 hours','st-catherine':'6 hours','old-cairo':'You are already here','dakhla-kharga':'10 hours'};
+const MAPXY={cairo:[323,97],fayoum:[293,134],siwa:[48,139],'white-desert':[163,233],'ras-mohammed':[466,208],dahab:[484,170],hurghada:[444,238],'marsa-alam':[497,343],'st-catherine':[452,168],'dakhla-kharga':[216,322]};
+const HOURS={lebanon:'About 1 hour by plane',switzerland:'About 5 hours by plane',austria:'About 4 and a half hours by plane',greece:'About 1 and a half hours by plane',fayoum:'2 hours',siwa:'9 hours',"white-desert":'5 hours','ras-mohammed':'6 hours',dahab:'7 hours',hurghada:'5 and a half hours','marsa-alam':'9 hours','st-catherine':'6 hours','dakhla-kharga':'10 hours'};
 function glowSet(){const f=state.f,active=!!(f.w||f.exp||f.kind||f.mo||f.lvl||f.max<1000000||f.open||f.q);const keep=f;state.f={...f,dest:null};const set={};matchTrips().forEach(t=>{set[t.dest]=(set[t.dest]||0)+1});state.f=keep;return {active,set}}
 const PLACES=[['Alexandria',260,44],['Marsa Matrouh',132,37],['El Alamein',214,62],['Port Said',374,40],['Suez',386,104],['Ismailia',373,69],['Tanta',312,60],['Sharm El Sheikh',471,201,'l'],['Nuweiba',488,147],['Taba',499,124],['El Tor',438,186,'l'],['Safaga',453,260],['El Quseir',469,292],['Berenice',527,398],['Luxor',391,312],['Qena',395,289],['Sohag',346,269,'l'],['Asyut',321,239,'l'],['Minya',300,193,'l'],['Aswan',403,392],['Abu Simbel',342,478,'l'],['Bahariya',211,181],['Farafra',160,256],['Kharga',290,325]];
 const pX=x=>((x+30)/6.6).toFixed(2),pY=y=>((y+10)/5.4).toFixed(2);
@@ -3462,7 +3469,7 @@ function destInfo(id){
 const GX=lo=>(lo+10)*17.857,GY=la=>(49-la)*23.2;
 const eLo=x=>25.5+(x-48)*0.02086,eLa=y=>31.26-(y-40)*0.02037;
 const GEO={};Object.keys(MAPXY).forEach(k=>{GEO[k]=[eLo(MAPXY[k][0]),eLa(MAPXY[k][1])]});
-GEO['old-cairo']=[31.34,29.95];GEO.lebanon=[35.9,34.1];GEO.switzerland=[8.2,46.8];GEO.austria=[11.8,47.2];GEO.greece=[25.2,37.2];
+GEO.lebanon=[35.9,34.1];GEO.switzerland=[8.2,46.8];GEO.austria=[11.8,47.2];GEO.greece=[25.2,37.2];
 const GP=a=>{const P=a.map(q=>[GX(q[0]),GY(q[1])]),n=P.length,f=v=>v.toFixed(1);let d='M'+f(P[0][0])+','+f(P[0][1]);
   for(let i=0;i<n;i++){const p0=P[(i-1+n)%n],p1=P[i],p2=P[(i+1)%n],p3=P[(i+2)%n];d+='C'+f(p1[0]+(p2[0]-p0[0])/6)+','+f(p1[1]+(p2[1]-p0[1])/6)+' '+f(p2[0]-(p3[0]-p1[0])/6)+','+f(p2[1]-(p3[1]-p1[1])/6)+' '+f(p2[0])+','+f(p2[1])}
   return d+'Z'};
@@ -3491,7 +3498,7 @@ function mapBlock(){
   const egIds=DESTS.filter(d=>MAPXY[d.id]).map(d=>d.id),egOk=egIds.filter(ok).length;
   const [hx,hy]=[GX(31.24),GY(30.07)];
   const grat=[-10,0,10,20,30,40].map(l=>`<line x1="${GX(l)}" y1="0" x2="${GX(l)}" y2="650"/>`).join('')+[20,30,40].map(l=>`<line x1="0" y1="${GY(l)}" x2="1000" y2="${GY(l)}"/>`).join('');
-  const pins=DESTS.map(p=>{const q=GEO[p.id];if(!q)return '';const eg=!!MAPXY[p.id],left=GX(q[0])>640||p.id==='old-cairo'||p.id==='switzerland';
+  const pins=DESTS.map(p=>{const q=GEO[p.id];if(!q)return '';const eg=!!MAPXY[p.id],left=GX(q[0])>640||p.id==='switzerland';
     return `<button class="pin ${eg?'eg':'ab'} ${left?'l':''} ${p.id===sel?'on':''} ${ok(p.id)?'glow':'dim'}" style="left:${(GX(q[0])/10).toFixed(2)}%;top:${(GY(q[1])/6.5).toFixed(2)}%;--g:${Math.min(g.set[p.id]||1,3)}" data-mappin="${p.id}" aria-pressed="${p.id===sel}" aria-label="${p.n}, explore with Hajeela"><i>${sym(p.w,16)}</i><span>${p.n.replace(' & Mount Sinai','').replace(' · ',' · ')}</span></button>`}).join('');
   const world=`<div class="mapworld" style="--mz:${z.z};--mx:${z.x}px;--my:${z.y}px"><svg viewBox="0 0 1000 650" preserveAspectRatio="none" aria-hidden="true">
     <rect class="landbg" width="1000" height="650"/>
@@ -3506,7 +3513,7 @@ function mapBlock(){
     ${WREG.map(r=>`<text class="reg" x="${GX(r[1])}" y="${GY(r[2])}" text-anchor="middle">${r[0]}</text>`).join('')}
     ${WCITY.map(c=>`<circle class="town" cx="${GX(c[1])}" cy="${GY(c[2])}" r="1.8"/><text class="townl" x="${GX(c[1])+4}" y="${GY(c[2])+3}">${c[0]}</text>`).join('')}
     ${PLACES.map(p=>{const lo=eLo(p[1]),la=eLa(p[2]);return `<g class="egt"><circle class="town" cx="${GX(lo)}" cy="${GY(la)}" r="1.4"/><text class="townl" x="${GX(lo)+(p[3]?-3:3)}" y="${GY(la)+2.5}" ${p[3]?'text-anchor="end"':''}>${p[0]}</text></g>`}).join('')}
-    ${sel&&GEO[sel]&&sel!=='old-cairo'?(()=>{const a=[hx,hy],b=[GX(GEO[sel][0]),GY(GEO[sel][1])],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2-Math.hypot(a[0]-b[0],a[1]-b[1])*.22;return `<path class="route" d="M${a[0]},${a[1]} Q${mx},${my} ${b[0]},${b[1]}"/>`})():''}
+    ${sel&&GEO[sel]&&true?(()=>{const a=[hx,hy],b=[GX(GEO[sel][0]),GY(GEO[sel][1])],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2-Math.hypot(a[0]-b[0],a[1]-b[1])*.22;return `<path class="route" d="M${a[0]},${a[1]} Q${mx},${my} ${b[0]},${b[1]}"/>`})():''}
   </svg>
     <span class="pin home eg" style="left:${(hx/10).toFixed(2)}%;top:${(hy/6.5).toFixed(2)}%"><i></i><span>Cairo</span></span>
     <button class="pin cluster ${egOk?'glow':'dim'}" style="left:${(GX(31.4)/10).toFixed(2)}%;top:${(GY(27.6)/6.5).toFixed(2)}%;--g:2" data-mzto="eg" aria-label="Egypt, ${egIds.length} places. Zoom in"><i><b>${egIds.length}</b></i><span>Egypt · zoom in</span></button>
@@ -4832,6 +4839,9 @@ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(spy)}},{passi
 
 /* World quiz embed: size the frame, follow its links */
 window.addEventListener('message',e=>{const m=e.data;if(!m||!m.hq)return;const f=[...document.querySelectorAll('iframe.hq')].find(x=>x.contentWindow===e.source);if(!f)return;if(m.h)f.style.height=m.h+'px';if('full' in m){f.classList.toggle('hq-full',!!m.full);document.documentElement.classList.toggle('hq-lock',!!m.full)}if(m.go&&/^trips-(sand|sea|summit|snow)$/.test(m.go)){const b=document.createElement('button');b.hidden=true;b.dataset.go=m.go;document.body.appendChild(b);b.click();b.remove()}});
+
+/* Hero swipe between worlds */
+(()=>{let x0=null,y0=0;document.addEventListener('pointerdown',e=>{if(e.target.closest('#heroScenes,.hero-art')&&!e.target.closest('button,a')){x0=e.clientX;y0=e.clientY}});document.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy))return;const W=['sand','sea','summit','snow'],s=document.getElementById('hsStrip'),cur=+(s&&s.style.getPropertyValue('--i'))||0,n=(cur+(dx<0?1:-1)+4)%4,b=document.querySelector(`#moodpick [data-pick="${W[n]}"]`);if(b)b.click()})})();
 </script>
 
 </body>
