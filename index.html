@@ -3264,7 +3264,7 @@ V.home=()=>{const ls=[],seen={};departures(state.world).forEach(d=>{if(!seen[d.t
   <div class="moodwrap"><span class="pill-lab">Pick a mood</span><div class="chooser" id="moodpick" role="group" aria-label="Pick a mood">${ORDER.map(w=>`<button data-pick="${w}" class="${state.world===w?'on':''}" aria-pressed="${state.world===w}" style="--wc:var(--c-${w})"><h3>${wicon(w,18)}${WORLDS[w].name}</h3></button>`).join('')}</div></div>
 </section>
 
-<section class="takeover" id="takeover" aria-label="Upcoming trips"><div class="to-stick"><div class="to-img"><div class="ph"><span>Film · full screen · a day on a Hajeela trip</span></div><div class="to-copy"><h2>Upcoming trips</h2></div></div></div></section>
+<section class="takeover" id="takeover" aria-label="Upcoming trips"><div class="to-stick"><div class="to-img">${ph('Photo · the convoy heading into the dunes',100,'img/trips/fayoum-day/dune-ridge.jpg')}<div class="to-copy"><h2>Upcoming trips</h2></div></div></div></section>
 <section class="sec upc" id="upcoming">
   <div class="sec-head"><div class="stack">${N(3,'Leaving soon: the trips you can book now, soonest first')}<h2 class="upc-h">Leaving soon</h2></div><button class="btn ghost" data-go="${state.world?'trips-'+state.world:'trips'}">See all upcoming trips</button></div>
   <div class="lsgrid">${ls.map(lsCard).join('')}</div>
