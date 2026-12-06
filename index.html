@@ -2690,6 +2690,16 @@ body{font-weight:400}
 .hero-copy{z-index:2}.hero-copy h1,.hero-copy .lead{text-shadow:0 0 18px rgba(235,235,220,.55)}
 .hero-lab{display:none}
 @media (prefers-reduced-motion:reduce){.hs-strip{transition:none}}
+
+/* Hero 'Enter <world>' sticker + 5% reward */
+.hq-enter{position:absolute;z-index:3;right:max(4vw,24px);top:44%;display:grid;gap:6px;justify-items:start;text-align:left;max-width:300px;border:0;cursor:pointer;color:#482813;background:var(--wc);padding:18px 24px 16px;border-radius:16px;box-shadow:0 12px 28px rgba(72,40,19,.25);transform:rotate(-3deg);transition:transform .25s cubic-bezier(.2,.9,.3,1)}
+.hq-enter::after{content:'';position:absolute;inset:7px;border:2px dashed currentColor;border-radius:11px;opacity:.55;pointer-events:none}
+.hq-enter:hover{transform:rotate(0) scale(1.04)}.hq-enter:focus-visible{outline:3px solid #482813;outline-offset:4px}
+.hq-e1{font:800 clamp(22px,2.6vw,32px)/1 var(--display);text-transform:uppercase}.hq-e2{font:600 13px/1.35 var(--body)}.hq-e2 b{font-weight:800}
+.hq-enter.pop{animation:hqpop .6s cubic-bezier(.2,.9,.3,1.3)}@keyframes hqpop{0%{transform:rotate(-3deg) scale(.85);opacity:.4}100%{transform:rotate(-3deg) scale(1);opacity:1}}
+@media(max-width:700px){.hero-scenes::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(235,235,220,.92) 0%,rgba(235,235,220,.75) 38%,rgba(235,235,220,0) 58%);pointer-events:none}.hq-enter{right:auto;left:20px;top:min(400px,52%);bottom:auto;max-width:calc(100% - 40px);padding:14px 18px 12px}.hq-e1{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.hq-enter.pop{animation:none}}
+.hq.hq-ovl{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;border:0;z-index:10000;background:var(--paper)}
 </style>
 </head>
 <body>
@@ -3150,7 +3160,7 @@ function morphTo(w){heroScene(arguments[0]);
     if(k<1)heroRAF=requestAnimationFrame(step)};
   heroRAF=requestAnimationFrame(step);
 }
-function heroScene(w){const s=document.getElementById('hsStrip');if(s)s.style.setProperty('--i',Math.max(0,ORDER.indexOf(w)))}
+function heroScene(w){const s=document.getElementById('hsStrip');if(s)s.style.setProperty('--i',Math.max(0,ORDER.indexOf(w)));const e=document.getElementById('hqEnter');if(e&&WORLDS[w]){e.dataset.hqenter=w;e.style.setProperty('--wc',`var(--c-${w})`);document.getElementById('hqName').textContent=WORLDS[w].name;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}
 function startCycle(){clearInterval(heroTimer);if(state.world||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   heroTimer=setInterval(()=>{if(!$('#heroSvg')||state.world){clearInterval(heroTimer);return}morphTo(ORDER[(ORDER.indexOf(heroW)+1)%4])},4200)}
 
@@ -3166,7 +3176,7 @@ function heroCopy(){
   const i=ORDER.indexOf(w)+1;
   return `<h1>${HEAD[w][1]}</h1>
     <p class="lead">${WORLDS[w].line}</p>
-    <div class="row"><button class="btn solid" data-go="trips-${w}">See ${WORLDS[w].name} trips</button><button class="btn" data-scroll="worldPanel">Play ${WORLDS[w].name} quiz</button></div>`;
+    <div class="row"><button class="btn solid" data-go="trips-${w}">See ${WORLDS[w].name} trips</button><button class="btn" data-hqenter="${w}">Play ${WORLDS[w].name} quiz</button></div>`;
 }
 function heroCap(){return ''}
 function worldPanel(){
@@ -3209,6 +3219,7 @@ V.home=()=>{const ls=[],seen={};departures(state.world).forEach(d=>{if(!seen[d.t
       <path id="land" fill="var(--fill)" stroke="var(--ink-2)" stroke-width="1" vector-effect="non-scaling-stroke"/>
       <path id="land2" fill="var(--fill-2)" opacity=".7" stroke="none"/>
     </svg>
+    <button class="hq-enter" id="hqEnter" data-hqenter="${state.world||heroW}" style="--wc:var(--c-${state.world||heroW})"><span class="hq-e1">Enter <b id="hqName">${WORLDS[state.world||heroW].name}</b> →</span><span class="hq-e2">5 questions · get them all right, <b>5% off</b> your next trip</span></button>
     <div class="hero-copy" id="heroCopy">${N('S','Seasats: full-bleed horizon morphs between worlds')}${heroCopy()}</div>
     <span class="hero-lab">Full-bleed film from real trips · short loops, people first · the horizon line stays as our signature</span>
     <button class="scrollcue" data-scroll="upcoming" aria-label="Scroll to explore trips"><span>Scroll to explore trips</span><i></i></button>
@@ -4838,10 +4849,13 @@ collect();})();
 addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(spy)}},{passive:true});})();
 
 /* World quiz embed: size the frame, follow its links */
-window.addEventListener('message',e=>{const m=e.data;if(!m||!m.hq)return;const f=[...document.querySelectorAll('iframe.hq')].find(x=>x.contentWindow===e.source);if(!f)return;if(m.h)f.style.height=m.h+'px';if('full' in m){f.classList.toggle('hq-full',!!m.full);document.documentElement.classList.toggle('hq-lock',!!m.full)}if(m.go&&/^trips-(sand|sea|summit|snow)$/.test(m.go)){const b=document.createElement('button');b.hidden=true;b.dataset.go=m.go;document.body.appendChild(b);b.click();b.remove()}});
+window.addEventListener('message',e=>{const m=e.data;if(!m||!m.hq)return;const f=[...document.querySelectorAll('iframe.hq')].find(x=>x.contentWindow===e.source);if(!f)return;if(m.h)f.style.height=m.h+'px';if('full' in m){if(!m.full&&f.classList.contains('hq-ovl')){f.remove();document.documentElement.classList.remove('hq-lock');return}f.classList.toggle('hq-full',!!m.full);document.documentElement.classList.toggle('hq-lock',!!m.full)}if(m.go&&/^trips-(sand|sea|summit|snow)$/.test(m.go)){if(f.classList.contains('hq-ovl')){f.remove();document.documentElement.classList.remove('hq-lock')}const b=document.createElement('button');b.hidden=true;b.dataset.go=m.go;document.body.appendChild(b);b.click();b.remove()}});
 
 /* Hero swipe between worlds */
 (()=>{let x0=null,y0=0;document.addEventListener('pointerdown',e=>{if(e.target.closest('#heroScenes,.hero-art')&&!e.target.closest('button,a')){x0=e.clientX;y0=e.clientY}});document.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy))return;const W=['sand','sea','summit','snow'],s=document.getElementById('hsStrip'),cur=+(s&&s.style.getPropertyValue('--i'))||0,n=(cur+(dx<0?1:-1)+4)%4,b=document.querySelector(`#moodpick [data-pick="${W[n]}"]`);if(b)b.click()})})();
+
+/* Hero sticker: open that world's quiz full screen */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hqenter]');if(!b)return;e.preventDefault();e.stopPropagation();const w=b.dataset.hqenter;if(!/^(sand|sea|summit|snow)$/.test(w))return;const f=document.createElement('iframe');f.className='hq hq-full hq-ovl';f.title='World quiz';f.src='quiz.html?embed=1&enter=1#'+w;document.body.appendChild(f);document.documentElement.classList.add('hq-lock');f.focus()},true);
 </script>
 
 </body>
