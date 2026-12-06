@@ -2705,28 +2705,22 @@ body{font-weight:400}
 @media (prefers-reduced-motion:reduce){.hq-enter.pop{animation:none}}
 .hq.hq-ovl{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;border:0;z-index:10000;background:var(--paper)}
 
-/* Brand stickers on 'This is what a Hajeela looks like' */
-.mstk{position:absolute;z-index:4;color:#482813;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(72,40,19,.25));transform:rotate(var(--r,0deg));font-family:var(--display)}
-.mstk .in{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center}
-.mstk .wico{aspect-ratio:1;margin:0;width:auto}
-.mstk b{font-weight:800;text-transform:uppercase;line-height:1.05}
-.wmk{display:block;position:relative}
-.s-hex{left:31%;top:10%;width:clamp(110px,10vw,150px);aspect-ratio:160/140;--r:-8deg}.s-hex>svg{position:absolute;inset:0;width:100%;height:100%}.s-hex .in{gap:4px}.s-hex b{font-size:clamp(10px,.9vw,13px)}
-.s-stamp{left:38%;top:72%;width:clamp(100px,9vw,130px);aspect-ratio:100/115;--r:5deg;color:#ebebdc}.s-stamp>svg{position:absolute;inset:0;width:100%;height:100%}
-.s-stamp .in{inset:12px;display:block;text-align:left;z-index:1}.s-stamp .stn{position:absolute;color:#ebebdc;left:4px;top:2px;font-weight:800;font-size:22px;line-height:1}.s-stamp .t{position:absolute;right:2px;top:4px;font:800 7px/1.1 var(--display);text-transform:uppercase;text-align:right}.s-stamp .big{position:absolute;left:50%;bottom:6px;translate:-50% 0;color:#ebebdc}
-.s-ticket{left:43%;top:80%;width:clamp(190px,17vw,250px);aspect-ratio:2.1/1;--r:-14deg;background:#ebebdc;border-radius:14px}
-.s-ticket::before{content:'';position:absolute;inset:7px;border:2px solid #482813;border-radius:9px}
-.s-ticket .in{inset:10px 40px 10px 14px;justify-items:start;text-align:left;gap:6px}.s-ticket b{font-size:clamp(12px,1.15vw,16px)}.s-ticket .row4{display:flex;gap:10px}
-.s-ticket .side{position:absolute;right:-30px;top:50%;rotate:90deg;translate:0 -50%;font:800 11px var(--display);text-transform:uppercase;white-space:nowrap}
-.s-oval{left:21%;top:46%;width:clamp(150px,13vw,200px);aspect-ratio:2.3/1;--r:-9deg;background:#482813;border-radius:50%;display:grid;place-items:center}.s-oval .wmk{width:66%;height:auto;color:#ebebdc}
-.s-oval2{left:61%;top:9%;width:clamp(120px,11vw,160px);aspect-ratio:1.25/1;--r:-14deg;background:#ebebdc;border-radius:50%;display:grid;place-items:center}.s-oval2>svg.arc{position:absolute;inset:0;width:100%;height:100%}.s-oval2 .wmk{width:56%;height:auto;color:#482813}
-.s-round{left:62%;top:83%;width:clamp(100px,9vw,130px);aspect-ratio:.92/1;--r:8deg;background:#482813;border-radius:50%}.s-round>svg.arc{position:absolute;inset:0;width:100%;height:100%}.s-round .in{gap:2px;color:#ebebdc}.s-round small{font:800 6px var(--display);text-transform:uppercase}
-@media (max-width:900px){.s-hex{left:27%}.s-oval2{left:64%}}
-@media (max-width:700px){.memed-head{order:0}.m-a,.m-b,.m-c,.m-d{order:1}.s-hex,.s-stamp{order:2}.m-e,.m-f,.m-g,.m-h{order:3}.s-ticket{order:4}.s-oval,.s-round{order:5}.s-oval2{display:none}.mstk{position:relative;left:auto!important;top:auto!important;justify-self:center;margin:6px 0}.s-hex,.s-round{width:110px}.s-stamp{width:96px}.s-oval{width:150px}.s-oval2{width:130px}.s-ticket{width:200px;grid-column:1/-1}}
 
 /* No band above the header; Enter sticker clear of the buttons on phones */
 body{padding-block:0!important}
 @media(max-width:700px){.hero-art{min-height:790px}.hq-enter{top:auto!important;bottom:234px!important}}
+
+/* Sticker-sheet accents (secondary to the photos) */
+.stk{position:absolute;z-index:3;width:var(--sw,110px);height:auto;pointer-events:none;user-select:none;transform:rotate(var(--sr,0deg));filter:drop-shadow(0 4px 8px rgba(72,40,19,.18))}
+.memed .k-1{left:29%;top:66%;--sw:clamp(120px,10vw,150px);--sr:-10deg}
+.memed .k-2{left:27%;top:36%;--sw:clamp(84px,7vw,104px);--sr:8deg}
+.memed .k-3{right:24%;top:30%;--sw:clamp(70px,6vw,88px);--sr:-6deg}
+.memed .k-4{right:2%;top:80%;--sw:clamp(72px,6vw,90px);--sr:9deg}
+@media (max-width:900px){.memed .k-3{display:none}}
+@media (max-width:700px){.memed .stk{position:absolute}.memed .k-1{left:auto;right:6px;top:auto;bottom:-14px;--sw:110px}.memed .k-2{left:6px;top:auto;bottom:-10px;--sw:80px}.memed .k-4{display:none}}
+.tx-photos{position:relative}.tx-photos .stk{right:-12px;top:-30px;--sw:clamp(80px,8vw,116px);--sr:-8deg;z-index:2}
+.foot-hero{position:relative}.foot-hero .stk{right:4%;top:50%;translate:0 -50%;--sw:clamp(96px,10vw,150px);--sr:6deg;filter:none;opacity:.95}
+@media (max-width:700px){.foot-hero .stk{top:auto;bottom:-6px;translate:none;--sw:90px}}
 </style>
 </head>
 <body>
@@ -2769,12 +2763,12 @@ body{padding-block:0!important}
   <div id="nextbar"></div>
   <main id="view"></main>
   <footer class="foot">
-    <div class="foot-hero"><h2>The joy of exploring,<em>together.</em></h2></div>
+    <div class="foot-hero"><h2>The joy of exploring,<em>together.</em></h2><img class="stk" src="img/stickers/meet-me-out-there.png" alt="" aria-hidden="true" loading="lazy"></div>
     <div class="foot-main">
       <div class="foot-contact">
         <a class="big" href="tel:+200000000000">+20 000 000 0000</a>
-        <a class="big" href="mailto:hello@hajeela.com">hello@hajeela.com</a>
-        <div class="social" aria-label="Social links"><a href="https://wa.me/200000000000" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg></a><a href="#" data-soon="1" title="Link coming soon" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg></a><a href="#" data-soon="1" title="Link coming soon" aria-label="TikTok"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.4 2.4 2 4 4.5 4.2"/></svg></a><a href="#" data-soon="1" title="Link coming soon" aria-label="Facebook"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 21v-7h2.5l.5-3H14V9.2c0-.9.4-1.7 1.8-1.7H17V4.8C16.6 4.7 15.7 4.6 14.8 4.6 12.6 4.6 11 6 11 8.5V11H8.5v3H11v7z"/></svg></a></div>
+        <a class="big" href="mailto:info@hajeela.com">info@hajeela.com</a>
+        <div class="social" aria-label="Social links"><a href="https://wa.me/200000000000" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg></a><a href="https://www.instagram.com/hajeela.egy/" target="_blank" rel="noopener" aria-label="Hajeela on Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@hajeela.egy" target="_blank" rel="noopener" aria-label="Hajeela on TikTok"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.4 2.4 2 4 4.5 4.2"/></svg></a></div>
         <div class="legal"><button data-go="help">Terms &amp; Conditions</button><button data-go="help">Privacy Policy</button><span class="mono muted">© 2026 Hajeela</span></div>
       </div>
       <nav class="foot-col" aria-label="Quick links"><span class="fh">Quick links</span><button data-go="home">Home</button><button data-go="world">About Hajeela</button><button data-go="trips">Upcoming trips</button><button data-go="weekends">Calendar</button><button data-go="explore">Explore</button><button data-go="create">Create</button><button data-go="help">Contact</button></nav>
@@ -3196,17 +3190,9 @@ function startCycle(){clearInterval(heroTimer);if(state.world||matchMedia('(pref
 const V={};
 const HEAD={sand:['Dunes & oases','Go where it goes quiet.'],sea:['Boats & reefs','Life looks better from the water.'],summit:['Peaks & sunrises','Earn the view.'],snow:['Slopes & cedars','Cold air, warm cabins.']};
 /* Brand stickers (from the explorer's notebook board) */
-function bstk(){
-  const ic=(w,s)=>`<span style="color:#482813;display:inline-flex">${wicon(w,s)}</span>`;
-  const arc=(id,r,txt,size,fill)=>`<defs><path id="${id}" d="M60 ${60} m-${r} 0 a${r} ${r} 0 1 1 ${2*r} 0 a${r} ${r} 0 1 1 -${2*r} 0"/></defs><text font-family="Manrope,sans-serif" font-weight="800" font-size="${size}" fill="${fill}" letter-spacing=".5"><textPath href="#${id}">${txt}</textPath></text>`;
-  return `
-  <div class="mstk s-hex" aria-hidden="true"><svg viewBox="0 0 160 140"><polygon points="40,4 120,4 156,70 120,136 40,136 4,70" fill="#ebebdc" stroke="#482813" stroke-width="5"/></svg><div class="in">${ic('summit',34)}<b>Out of<br>office, into<br>the wild</b></div></div>
-  <div class="mstk s-stamp" aria-hidden="true"><svg viewBox="0 0 100 115"><defs><mask id="perf"><rect width="100" height="115" fill="#fff"/>${[...Array(11)].map((_,i)=>`<circle cx="${i*10}" cy="0" r="3.6"/><circle cx="${i*10}" cy="115" r="3.6"/>`).join('')}${[...Array(13)].map((_,i)=>`<circle cx="0" cy="${i*9.6}" r="3.6"/><circle cx="100" cy="${i*9.6}" r="3.6"/>`).join('')}</mask></defs><rect width="100" height="115" fill="#482813" mask="url(#perf)"/></svg><div class="in"><span class="stn">27</span><span class="t">Summit<br>Hajeela</span><span class="big">${wicon('summit',54)}</span></div></div>
-  <div class="mstk s-ticket" aria-hidden="true"><div class="in"><b>Making memories<br>somewhere.</b><span class="row4">${ic('summit',20)}${ic('sand',20)}${ic('sea',20)}${ic('snow',20)}</span><span class="side">Hajeela, 2027</span></div></div>
-  <div class="mstk s-oval" aria-hidden="true"><svg class="wmk" viewBox="0 0 1476 463"><use href="#hjwm"/></svg></div>
-  <div class="mstk s-oval2" aria-hidden="true"><svg class="arc" viewBox="0 0 120 120">${arc('bsA',47,'ANOTHER DAY, ANOTHER DESTINATION. · THE JOY OF DISCOVERING, TOGETHER ·',7.2,'#482813')}</svg><svg class="wmk" viewBox="0 0 1476 463"><use href="#hjwm"/></svg></div>
-  <div class="mstk s-round" aria-hidden="true"><svg class="arc" viewBox="0 0 120 120">${arc('bsB',44,'COLLECTING BONDS, EXPERIENCES & MEMORIES ·',8.6,'#ebebdc')}</svg><div class="in"><small>Hajeela</small><span style="color:#ebebdc;display:inline-flex">${wicon('sea',30)}</span><small>2027</small></div></div>`;
-}
+/* Stickers from the Hajeela sticker sheet: a light touch, photos stay first */
+const STK=(n,c)=>`<img class="stk ${c}" src="img/stickers/${n}.png" alt="" aria-hidden="true" loading="lazy" draggable="false">`;
+function bstk(){return STK('making-memories','k-1')+STK('better-when-shared','k-2')+STK('a-little-off-route','k-3')+STK('phone-off-fins-on','k-4')}
 function heroCopy(){
   const w=state.world;
   if(!w)return `<h1>The joy of exploring, together.</h1>
@@ -3691,7 +3677,7 @@ V.trip=(id)=>{
     </div>
     <dl class="tx-facts"><div><dt>Duration</dt><dd>${dur}</dd></div><div><dt>Level</dt><dd>${t.lvl} of 5 · ${LEVELS[t.lvl]}</dd></div><div><dt>Group</dt><dd>12 to 20 people</dd></div><div><dt>From</dt><dd>${money(t.price)}</dd></div></dl>
   </div>
-  <div class="tx-photos">${ph('Hero · film or photo of '+esc(t.t)+', real people mid-moment',100,timg(t.id,'hero'))}${ph('Photo · '+MOMENT[t.id],100,timg(t.id,'mom',0))}${ph('Photo · '+d.pop[0],100,timg(t.id,'mom',1))}<button class="btn sm tx-all" data-scroll="t-gallery">View all 24 photos</button></div>
+  <div class="tx-photos">${ph('Hero · film or photo of '+esc(t.t)+', real people mid-moment',100,timg(t.id,'hero'))}${ph('Photo · '+MOMENT[t.id],100,timg(t.id,'mom',0))}${ph('Photo · '+d.pop[0],100,timg(t.id,'mom',1))}<button class="btn sm tx-all" data-scroll="t-gallery">View all 24 photos</button>${STK({sand:'sand-between-plans',sea:'salt-in-my-hair',summit:'worth-the-uphill',snow:'cold-hands-full-hearts'}[t.w],'k-trip')}</div>
 </section>
 <nav class="tx-nav" aria-label="On this page"><div class="tx-nav-in">${SEC.map((x,i)=>`<button class="${i?'':'on'}" data-scroll="t-${x[0]}">${x[1]}</button>`).join('')}</div><div class="tx-nav-cta"><span class="small muted">From</span><b>${money(t.price)}</b><button class="btn solid sm" data-book="${t.id}">${av==='live'?'Book':'Request'}</button></div></nav>
 <div class="tx-wrap">
