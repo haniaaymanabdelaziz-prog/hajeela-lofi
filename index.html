@@ -2701,7 +2701,7 @@ body{font-weight:400}
 .hq-enter:hover{transform:rotate(0) scale(1.04)}.hq-enter:focus-visible{outline:3px solid #482813;outline-offset:4px}
 .hq-e1{font:800 clamp(22px,2.6vw,32px)/1 var(--display);text-transform:uppercase}.hq-e2{font:600 13px/1.35 var(--body)}.hq-e2 b{font-weight:800}
 .hq-enter.pop{animation:hqpop .9s cubic-bezier(.16,1,.3,1) .25s both}@keyframes hqpop{0%{transform:rotate(-6deg) translateY(10px) scale(.94);opacity:0}100%{transform:rotate(-3deg) scale(1);opacity:1}}
-@media(max-width:700px){.hero-scenes::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(235,235,220,.92) 0%,rgba(235,235,220,.75) 38%,rgba(235,235,220,0) 58%);pointer-events:none}.hq-enter{right:auto;left:20px;top:min(400px,52%);bottom:auto;max-width:calc(100% - 40px);padding:14px 18px 12px}.hq-e1{font-size:22px}}
+@media(max-width:700px){.hero-scenes::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(235,235,220,.95) 0%,rgba(235,235,220,.9) 40%,rgba(235,235,220,0) 60%);pointer-events:none;z-index:3}.hq-enter{right:auto;left:20px;top:min(400px,52%);bottom:auto;max-width:calc(100% - 40px);padding:14px 18px 12px}.hq-e1{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.hq-enter.pop{animation:none}}
 .hq.hq-ovl{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;border:0;z-index:10000;background:var(--paper)}
 
@@ -2723,6 +2723,12 @@ body{padding-block:0!important}
 @media (max-width:700px){.foot-hero .stk{top:auto;bottom:-6px;translate:none;--sw:90px}}
 
 .foot-hero h2 em{color:#482813!important;opacity:1!important}
+
+/* Header: clear over the hero, solid once you scroll */
+.nav{position:sticky!important;top:0;z-index:30;transition:background-color .35s,border-color .35s,box-shadow .35s;border-bottom:1px solid transparent!important}
+html.over-hero .nav{background:transparent!important;box-shadow:none}
+html:not(.over-hero) .nav{background:rgba(244,244,234,.96)!important;border-bottom-color:var(--line-2)!important;box-shadow:0 6px 18px rgba(72,40,19,.06)}
+.hero{margin-top:calc(-1 * var(--navh,80px))}.hero-art{box-sizing:border-box}.hero-art .hero-copy{top:calc(var(--navh,80px) + var(--sp4))!important}
 </style>
 </head>
 <body>
@@ -4883,6 +4889,9 @@ window.addEventListener('message',e=>{const m=e.data;if(!m||!m.hq)return;const f
 
 /* Hero sticker: open that world's quiz full screen */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hqenter]');if(!b)return;e.preventDefault();e.stopPropagation();const w=b.dataset.hqenter;if(!/^(sand|sea|summit|snow)$/.test(w))return;const f=document.createElement('iframe');f.className='hq hq-full hq-ovl';f.title='World quiz';f.src='quiz.html?embed=1&enter=1#'+w;document.body.appendChild(f);document.documentElement.classList.add('hq-lock');f.focus()},true);
+
+/* Header transparency while scrolling */
+(()=>{const f=()=>{const h=document.querySelector('.hero');document.documentElement.classList.toggle('over-hero',!!h&&scrollY<40)};addEventListener('scroll',f,{passive:true});addEventListener('hashchange',()=>setTimeout(f,50));new MutationObserver(f).observe(document.getElementById('view'),{childList:true});f()})();
 </script>
 
 </body>
