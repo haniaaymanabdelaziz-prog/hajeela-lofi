@@ -2723,6 +2723,10 @@ body{font-weight:400}
 .s-round{left:62%;top:83%;width:clamp(100px,9vw,130px);aspect-ratio:.92/1;--r:8deg;background:#482813;border-radius:50%}.s-round>svg.arc{position:absolute;inset:0;width:100%;height:100%}.s-round .in{gap:2px;color:#ebebdc}.s-round small{font:800 6px var(--display);text-transform:uppercase}
 @media (max-width:900px){.s-hex{left:27%}.s-oval2{left:64%}}
 @media (max-width:700px){.memed-head{order:0}.m-a,.m-b,.m-c,.m-d{order:1}.s-hex,.s-stamp{order:2}.m-e,.m-f,.m-g,.m-h{order:3}.s-ticket{order:4}.s-oval,.s-round{order:5}.s-oval2{display:none}.mstk{position:relative;left:auto!important;top:auto!important;justify-self:center;margin:6px 0}.s-hex,.s-round{width:110px}.s-stamp{width:96px}.s-oval{width:150px}.s-oval2{width:130px}.s-ticket{width:200px;grid-column:1/-1}}
+
+/* No band above the header; Enter sticker clear of the buttons on phones */
+body{padding-block:0!important}
+@media(max-width:700px){.hero-art{min-height:790px}.hq-enter{top:auto!important;bottom:234px!important}}
 </style>
 </head>
 <body>
