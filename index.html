@@ -2800,7 +2800,7 @@ const F_='img/trips/fayoum-day/';
 const SEAP=(dir,names,o)=>{const L=names.map(x=>'img/trips/'+dir+'/'+x+'.jpg'),c=i=>L[i%L.length];return {hero:c(0),card:c(o.card||0),mom:[0,1,2,3].map(i=>c(i+1)),gal:[0,1,2,3,4,5].map(i=>c(i))}};
 const PSEA={'ras-mohamed':SEAP('ras-mohamed',['boat-on-the-reef','coral-table','anthias-on-the-reef','freediver-rising','reef-from-the-surface'],{}),'hurghada':SEAP('hurghada',['boat-under-way','snorkeller-in-the-bubbles','sergeant-fish','reef-from-the-surface'],{}),'marsa-alam':SEAP('marsa-alam',['sea-turtle','spinner-dolphins','first-dive-together','lagoon-in-the-rocks'],{})};
 const PIMG={trip:{'fayoum-day':{hero:F_+'convoy-from-the-hood.jpg',card:F_+'convoy-from-the-hood.jpg',mom:['laughing-on-the-roof','4x4s-on-the-ridge','looking-back-at-the-cars','tea-by-the-fire'].map(x=>F_+x+'.jpg'),gal:['footprints-on-the-ridge','roof-rack-break','dune-ridge','fire-torches','tea-by-the-fire','4x4s-on-the-ridge'].map(x=>F_+x+'.jpg')}},dest:{fayoum:F_+'footprints-on-the-ridge.jpg','ras-mohammed':'img/trips/ras-mohamed/boat-on-the-reef.jpg',hurghada:'img/trips/hurghada/boat-under-way.jpg','marsa-alam':'img/trips/marsa-alam/sea-turtle.jpg'}};
-Object.assign(PIMG.trip,PSEA);
+Object.assign(PIMG.trip,PSEA);PIMG.trip['fayoum-jan']=PIMG.trip['fayoum-day'];
 const timg=(id,k,i)=>{const p=PIMG.trip[id];if(!p)return '';const v=p[k];return Array.isArray(v)?(v[i||0]||''):(v||'')};
 const dimg=id=>PIMG.dest[id]||'';
 
@@ -2898,7 +2898,7 @@ const EXPS=[['diving','Diving'],['snorkelling','Snorkelling'],['boat','Boat days
 const KINDS=[['day','Day trips','Back in Cairo by night.'],['weekend','Weekends','Two or three days, leaving Thursday.'],['long','Longer trips','Four days or more.'],['abroad','Abroad','Coming soon.']];
 const LEVELS=['','Gentle','Easy going','Active','Challenging','Demanding'];
 const MET=['Effort','Early starts','Time in water','Comfort'];
-const TRATE={'lebanon-cedars':[2,3,3,1],'switzerland-alps':[3,4,4,2],'austria-tyrol':[3,4,4,2],'greece-islands':[1,2,4,1],'ras-mohamed':[2,3,3,1],'dahab':[2,3,3,1],'marsa-alam':[3,4,3,2],'hurghada':[1,2,4,1],'fayoum-day':[3,3,3,1],'white-desert':[2,4,2,2],'siwa':[2,4,3,1],'sinai-sunrise':[4,4,2,3],'st-catherine':[5,5,2,4],'dakhla-kharga':[3,3,3,2]};
+const TRATE={'lebanon-cedars':[2,3,3,1],'switzerland-alps':[3,4,4,2],'austria-tyrol':[3,4,4,2],'greece-islands':[1,2,4,1],'ras-mohamed':[2,3,3,1],'dahab':[2,3,3,1],'marsa-alam':[3,4,3,2],'hurghada':[1,2,4,1],'fayoum-day':[3,3,3,1],'fayoum-jan':[3,3,3,1],'white-desert':[2,4,2,2],'siwa':[2,4,3,1],'sinai-sunrise':[4,4,2,3],'st-catherine':[5,5,2,4],'dakhla-kharga':[3,3,3,2]};
 const RLAB=['Physical effort','Adventure level','Comfort level','Experience required'];
 const RTAG=['','Beginner friendly','Beginner friendly','Some experience helps','For returning explorers','For seasoned explorers'];
 function expNeed(t){const e=TRATE[t.id][3],W=WORLDS[t.w].name,wb=n=>`<span class="bdg">${sym(t.w,18)}${n>1?n+' × ':''}${W} badge</span>`,ab=`<span class="bdg"><i>▲</i>Adventure</span>`;
@@ -2922,6 +2922,7 @@ const TRIPS=[
  {id:'marsa-alam',w:'sea',dest:'marsa-alam',b:'Adventurer',t:'Marsa Alam first-dive weekend',kind:'weekend',dur:4,lvl:4,m:[3,4,5,2],price:9500,av:'request',dep:true,exps:['diving','boat'],dates:[D('Wed 9 Dec',null),D('Wed 13 Jan',null)],mo:['Dec','Jan']},
  {id:'hurghada',w:'sea',dest:'hurghada',b:'Classic',t:'Hurghada boat weekend',kind:'weekend',dur:3,lvl:2,m:[1,2,4,1],price:6400,av:'live',dep:false,exps:['boat','snorkelling'],dates:[D('Thu 10 Dec',4),D('Thu 28 Jan',16)],mo:['Dec','Jan']},
  {id:'fayoum-day',w:'sand',dest:'fayoum',b:'Classic',t:'New Year\'s Bedouin party in Fayoum',kind:'day',dur:1,lvl:2,m:[3,3,0,1],price:1800,av:'live',dep:false,exps:['camping','culture'],dates:[D('Thu 31 Dec',20)],mo:['Dec']},
+ {id:'fayoum-jan',w:'sand',dest:'fayoum',b:'Classic',t:'Fayoum day trip',kind:'day',dur:1,lvl:2,m:[3,3,0,1],price:1800,av:'live',dep:false,exps:['sandboarding','culture'],dates:[D('Fri 8 Jan',20)],mo:['Jan']},
  {id:'white-desert',w:'sand',dest:'white-desert',b:'Uncharted',t:'White Desert camp night',kind:'weekend',dur:2,lvl:3,m:[2,3,0,4],price:4200,av:'request',dep:false,exps:['camping','stargazing'],dates:[D('Thu 3 Dec',null),D('Thu 7 Jan',null)],mo:['Dec','Jan']},
  {id:'siwa',w:'sand',dest:'siwa',b:'Uncharted',t:'Siwa, four slow days',kind:'long',dur:4,lvl:2,m:[2,2,2,2],price:8200,av:'request',dep:true,exps:['culture','camping'],dates:[D('Thu 28 Jan',null),D('Tue 9 Mar',null)],mo:['Jan','Mar']},
  {id:'sinai-sunrise',w:'summit',dest:'st-catherine',b:'Adventurer',t:'Mount Sinai sunrise climb',kind:'weekend',dur:3,lvl:4,m:[4,5,0,3],price:5600,av:'live',dep:true,exps:['hiking','stargazing'],dates:[D('Thu 10 Dec',7),D('Thu 22 Apr',18)],mo:['Dec','Apr']},
@@ -2935,6 +2936,7 @@ const TRIPS=[
 const _MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],_DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 TRIPS.forEach(t=>t.dates.forEach(x=>{x.s=x.d;if(t.dur>1){const p=x.s.split(' '),m=_MN.indexOf(p[2]),y=m>=10?2026:2027,e=new Date(y,m,+p[1]+t.dur-1,12);x.d=p[0]+' '+p[1]+(e.getMonth()===m?'':' '+p[2])+' to '+_DN[e.getDay()]+' '+e.getDate()+' '+_MN[e.getMonth()]}}));
 
+const TONE={'fayoum-day':'4x4s into the dunes at sunset, a Bedouin camp with fire, tea and music, and the new year counted down together under the stars.','fayoum-jan':'A morning on the dunes, sandboarding for first-timers, an afternoon at the pottery wheels in Tunis village, and sunset over the lake.'};
 const byId=id=>TRIPS.find(x=>x.id===id);
 const destOf=id=>DESTS.find(d=>d.id===id);
 
@@ -2947,7 +2949,7 @@ const DEST={
    buy:["Reef-safe sunscreen, if you didn't pack it",'Spices and dried hibiscus from the old market',"This trip's Hajeela pin, to start your collection"],
    stay:'Two nights in a sea-view guesthouse, shared twin rooms. Private rooms on request.',
    pocket:[['Snacks and coffee',300],['Souvenirs',400],['Tips for the boat crew',150]]},
- sand:{one:"4x4s into the dunes at sunset, a Bedouin camp with fire, tea and music, and the new year counted down together under the stars.",
+ sand:{one:"A morning on the dunes, an afternoon at the pottery wheels in Tunis village, and sunset over the lake.",
    pop:['Sandboarding at Wadi El Rayan','The pottery studios of Tunis village','Lunch at a desert camp'],
    exp:[['Morning','Pickup at 7:00 from Tagamoa. Coffee on the bus.'],['Midday','Sandboarding, at your own pace. Lunch at camp.'],['Evening','Pottery, sunset over the lake, back in Cairo by 9 pm.']],
    learn:['How to stand up on a sandboard','How to shape a pot on a wheel','How to find north without a phone'],
@@ -3115,7 +3117,7 @@ function availLine(t){
   if(availOf(t)==='request')return '<span class="mono muted">Request to book · we confirm within 24 h</span>';
   const open=t.dates.filter(d=>d.left!==0);return open.length?`<span class="mono muted">Next: ${open[0].d}${open[0].left!=null&&open[0].left<=8?` · ${open[0].left} places left`:''}</span>`:'<span class="mono muted">Fully booked</span>';
 }
-const MOMENT={'lebanon-cedars':'The first snowfall of the trip','switzerland-alps':'Fondue after the last run','austria-tyrol':'Hot chocolate at the top of the lift','greece-islands':'Swimming off the boat, anchor down','ras-mohamed':'Jumping off the top deck, all at once','dahab':'Tea on the shore after the last swim','marsa-alam':'The first breath underwater','hurghada':'Pizza on the boat between two islands','fayoum-day':'Counting down to midnight around the fire','white-desert':'The whole camp lying back to watch the stars','siwa':'Floating in the salt lake, not trying','sinai-sunrise':'The first light at the top, with new friends','st-catherine':'Bedouin tea halfway up','dakhla-kharga':'A hot spring at the end of a long road'};
+const MOMENT={'lebanon-cedars':'The first snowfall of the trip','switzerland-alps':'Fondue after the last run','austria-tyrol':'Hot chocolate at the top of the lift','greece-islands':'Swimming off the boat, anchor down','ras-mohamed':'Jumping off the top deck, all at once','dahab':'Tea on the shore after the last swim','marsa-alam':'The first breath underwater','hurghada':'Pizza on the boat between two islands','fayoum-day':'Counting down to midnight around the fire','fayoum-jan':'Everyone falling off the sandboard, laughing','white-desert':'The whole camp lying back to watch the stars','siwa':'Floating in the salt lake, not trying','sinai-sunrise':'The first light at the top, with new friends','st-catherine':'Bedouin tea halfway up','dakhla-kharga':'A hot spring at the end of a long road'};
 const KINDB={Adventurer:['▲','Adventure'],Uncharted:['✦','Uncharted'],'Snow chaser':['❄','Snow chaser'],Classic:null};
 function badgesOf(t){const out=[];if(FAVS.some(f=>f.trip===t.id))out.push(`<span class="bdg hf"><i>♥</i>Hajeela fav</span>`);out.push(`<span class="bdg">${sym(t.w,18)}${WORLDS[t.w].name} badge</span>`);const k=KINDB[t.b];if(k)out.push(`<span class="bdg"><i>${k[0]}</i>${k[1]}</span>`);return out.join('')}
 function departures(w){if(!departures.c){const out=[];TRIPS.forEach(t=>t.dates.forEach(x=>{const p=(x.s||x.d).split(' '),m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(p[2]),y=m>=10?2026:2027;out.push({t,x,wd:p[0],day:+p[1],mon:p[2],k:y*10000+(m+1)*100+ +p[1]})}));departures.c=out.filter(d=>d.k>=20261113).sort((a,b)=>a.k-b.k)}return w?departures.c.filter(d=>d.t.w===w):departures.c}
@@ -3655,7 +3657,7 @@ V.trips=(pre)=>{
 /* Trip detail */
 V.trip=(id)=>{
   const t=byId(id);if(!t)return V.trips();
-  const d=DEST[t.w],av=availOf(t);
+  const d=Object.assign({},DEST[t.w],TONE[t.id]?{one:TONE[t.id]}:{}),av=availOf(t);
   const tot=d.pocket.reduce((a,b)=>a+b[1],0);
   const next=t.dates.find(x=>x.left!==0)||t.dates[0];
   const SEC=[['overview','Overview'],['itinerary','Itinerary'],['included',"What's included"],['expect','What to expect'],['practical','The essentials'],['gallery','Gallery']];
