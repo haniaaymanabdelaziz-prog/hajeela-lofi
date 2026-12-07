@@ -2772,6 +2772,45 @@ html:not(.over-hero) .nav{background:rgba(244,244,234,.96)!important;border-bott
 #moodpick button.on,#moodpick button.on h3,#moodpick button.on .wico{color:#482813!important}
 
 .to-copy h2,.ls .tlink,.ls button.tlink,#upcoming .ls button:not(.solid){color:#ebebdc!important}
+
+/* ===== Mobile responsiveness pass (7 Dec 2026) ===== */
+@media (max-width:700px){
+  /* takeover: no long sticky scroll on phones, just a framed photo */
+  .takeover{height:auto!important}
+  .to-stick{position:relative!important;top:auto!important;height:62vh!important;min-height:380px}
+  .to-img{clip-path:inset(0 round 18px)!important;width:calc(100% - 32px)!important;margin:0 auto}
+  .to-img .ph{transform:none!important}
+  /* hero */
+  .hero-copy h1{font-size:clamp(30px,8.6vw,40px)!important}
+  .hero-copy .lead{font-size:15px}
+  .moodwrap{padding-inline:12px}
+  #moodpick{gap:2px!important;max-width:100%;overflow:hidden}
+  #moodpick button{padding:8px 10px!important;min-height:40px}
+  #moodpick button h3{font-size:12px!important;letter-spacing:0}
+  #moodpick .wico{height:14px!important;margin-right:4px}
+  .hq-enter{left:16px!important;right:16px!important;max-width:none!important}
+  .hq-e1{font-size:20px!important}
+  /* section spacing tighter */
+  .sec,.memed,.favone,#createband{padding-block:40px!important}
+  .memed{min-height:0!important}
+  /* stickers stay inside the screen */
+  .tx-photos .stk{right:4px!important;top:-22px!important;--sw:84px}
+  .foot-hero .stk{right:8px!important;bottom:-18px!important;--sw:84px}
+  .memed .stk{max-width:30vw}
+  /* trip cards: full width, tidy */
+  .lsgrid{gap:14px}
+  .ls h3{font-size:20px}
+  /* path: comfortable spacing */
+  #createband .cp-stop{column-gap:14px}
+  /* headings never clip */
+  h1,h2{overflow-wrap:anywhere}
+  .upc-h,.memed-head h2,.cp-head h2{font-size:clamp(28px,8vw,40px)!important;line-height:1.05}
+}
+@media (max-width:380px){
+  #moodpick button{padding:8px 7px!important}
+  #moodpick button h3{font-size:11px!important}
+  .hq-e2{font-size:12px}
+}
 </style>
 </head>
 <body>
