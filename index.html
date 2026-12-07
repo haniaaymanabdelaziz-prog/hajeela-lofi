@@ -2800,7 +2800,7 @@ const F_='img/trips/fayoum-day/';
 const SEAP=(dir,names,o)=>{const L=names.map(x=>'img/trips/'+dir+'/'+x+'.jpg'),c=i=>L[i%L.length];return {hero:c(0),card:c(o.card||0),mom:[0,1,2,3].map(i=>c(i+1)),gal:[0,1,2,3,4,5].map(i=>c(i))}};
 const PSEA={'ras-mohamed':SEAP('ras-mohamed',['boat-on-the-reef','coral-table','anthias-on-the-reef','freediver-rising','reef-from-the-surface'],{}),'hurghada':SEAP('hurghada',['boat-under-way','snorkeller-in-the-bubbles','sergeant-fish','reef-from-the-surface'],{}),'marsa-alam':SEAP('marsa-alam',['sea-turtle','spinner-dolphins','first-dive-together','lagoon-in-the-rocks'],{})};
 const PIMG={trip:{'fayoum-day':{hero:F_+'convoy-from-the-hood.jpg',card:F_+'convoy-from-the-hood.jpg',mom:['laughing-on-the-roof','4x4s-on-the-ridge','looking-back-at-the-cars','tea-by-the-fire'].map(x=>F_+x+'.jpg'),gal:['footprints-on-the-ridge','roof-rack-break','dune-ridge','fire-torches','tea-by-the-fire','4x4s-on-the-ridge'].map(x=>F_+x+'.jpg')}},dest:{fayoum:F_+'footprints-on-the-ridge.jpg','ras-mohammed':'img/trips/ras-mohamed/boat-on-the-reef.jpg',hurghada:'img/trips/hurghada/boat-under-way.jpg','marsa-alam':'img/trips/marsa-alam/sea-turtle.jpg'}};
-Object.assign(PIMG.trip,PSEA);PIMG.trip['fayoum-jan']=PIMG.trip['fayoum-day'];
+Object.assign(PIMG.trip,PSEA);PIMG.trip['fayoum-jan']=PIMG.trip['fayoum-day'];PIMG.trip['fayoum-day']=Object.assign({},PIMG.trip['fayoum-day'],{card:F_+'fire-torches.jpg'});
 const timg=(id,k,i)=>{const p=PIMG.trip[id];if(!p)return '';const v=p[k];return Array.isArray(v)?(v[i||0]||''):(v||'')};
 const dimg=id=>PIMG.dest[id]||'';
 
@@ -3134,7 +3134,7 @@ const ENVS={desert:{n:'Desert',line:'Dunes, canyons and long quiet roads.',feel:
  oasis:{n:'Oasis',line:'Springs, palms and old mud-brick towns.',feel:'Green in the middle of nowhere, and nobody is in a hurry.',dests:['siwa','fayoum','dakhla-kharga'],trips:['siwa','dakhla-kharga','fayoum-day']},
  nightsky:{n:'Night Sky',line:'Campfires, silence and more stars than you knew.',feel:'Torches off. Look up. Stay a while.',dests:['white-desert','st-catherine','siwa'],trips:['white-desert','sinai-sunrise','st-catherine','siwa']}};
 function lsCard(d){const t=d.t,st=depState(d);return `<article class="ls ${d.x.left===0?'full':''}">
-  <button class="ls-img" data-go="trip-${t.id}" aria-label="View ${esc(t.t)}">${ph('The moment · '+MOMENT[t.id],170,timg(t.id,'card'))}<span class="ls-date"><small>${d.wd}</small><b>${d.day}</b><small>${d.mon}</small></span><span class="ls-tag">${destOf(t.dest).n.replace(' & Mount Sinai','')}</span></button>
+  <button class="ls-img" data-go="trip-${t.id}" aria-label="View ${esc(t.t)}">${ph('The moment · '+MOMENT[t.id],170,(t.id==='fayoum-jan'&&+d.day===29)?timg(t.id,'mom',1):timg(t.id,'card'))}<span class="ls-date"><small>${d.wd}</small><b>${d.day}</b><small>${d.mon}</small></span><span class="ls-tag">${destOf(t.dest).n.replace(' & Mount Sinai','')}</span></button>
   <span class="tcard-moment">“${MOMENT[t.id]}”</span>
   <h3>${esc(t.t)}</h3>
   <div class="ls-meta"><span><small>Duration</small><b>${t.dur===1?'1 day':t.dur+' days'}</b></span><span><small>Difficulty</small><b>${t.lvl} of 5 · ${LEVELS[t.lvl]}</b></span><span><small>From, per person</small><b>${money(t.price)}</b></span></div>
@@ -3254,7 +3254,8 @@ function homeJournal(){return `<section class="sec" id="journal">
   <div class="jgrid">${[['Destination guides','A mini guide for every place','destinations'],['Packing guides','A list for every environment','reads'],['Travel tips','Small things, big difference','reads'],['Activity guides','What each activity is really like','experiences'],['First-time guides','First dive, first camp, first solo trip','reads'],['Local culture & discoveries','The people and places behind the trips','reads']].map(x=>`<button class="jtile" data-go="${x[2]}"><b>${x[0]}</b><span class="small muted">${x[1]}</span><span aria-hidden="true"></span></button>`).join('')}</div>
   <div class="grid g3">${READS.slice(0,3).map(readCard).join('')}</div>
 </section>`}
-V.home=()=>{const ls=[],seen={};departures(state.world).forEach(d=>{if(!seen[d.t.id]&&ls.length<4){seen[d.t.id]=1;ls.push(d)}});if(state.world)departures().forEach(d=>{if(!seen[d.t.id]&&ls.length<4){seen[d.t.id]=1;ls.push(d)}});return `
+V.home=()=>{const FEAT=[['fayoum-day',31,'Dec'],['fayoum-jan',8,'Jan'],['fayoum-jan',29,'Jan'],['aswan-eid',10,'Mar']];
+const ls=[],seen={};if(!state.world){const all=departures();FEAT.forEach(f=>{const d=all.find(x=>x.t.id===f[0]&&+x.day===f[1]);if(d)ls.push(d)})}else departures(state.world).forEach(d=>{if(!seen[d.t.id]&&ls.length<4){seen[d.t.id]=1;ls.push(d)}});if(state.world)departures().forEach(d=>{if(!seen[d.t.id]&&ls.length<4){seen[d.t.id]=1;ls.push(d)}});return `
 <section class="hero">
   <div class="hero-art" id="heroArt">
     <div class="hero-scenes" id="heroScenes" aria-hidden="true"><div class="hs-strip" id="hsStrip" style="--i:${Math.max(0,ORDER.indexOf(heroW))}">${ORDER.map((w,i)=>`<img src="img/scenes/${w}.svg" alt="" draggable="false" class="${i===Math.max(0,ORDER.indexOf(heroW))?'on':''}">`).join('')}</div></div>
