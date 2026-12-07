@@ -2742,6 +2742,21 @@ html:not(.over-hero) .nav{background:rgba(244,244,234,.96)!important;border-bott
 @media(max-width:800px){.as{grid-template-columns:1fr}.as-art{aspect-ratio:4/3}}
 .as::before,.as::after{display:none!important;content:none!important}
 
+
+/* Create path in the brand style: a dashed Hajeela trail with sticker stops */
+#createband .cp-svg path.cp-base{stroke:#482813!important;stroke-width:3.5!important;stroke-dasharray:2 14!important;stroke-linecap:round;opacity:.55}
+#createband .cp-svg path.cp-line{display:none}
+#createband .cp-head p{color:var(--ink-2)!important}
+#createband .cp-dot{position:relative;width:74px;height:74px;margin-top:-37px;border:0!important;border-radius:50%;background:var(--cc)!important;color:#482813!important;box-shadow:0 8px 18px rgba(72,40,19,.22);transform:rotate(var(--cr));transition:transform .25s cubic-bezier(.2,.9,.3,1)}
+#createband .cp-dot::after{content:"";position:absolute;inset:6px;border:2px dashed currentColor;border-radius:50%;opacity:.5}
+#createband .cp-dot .wico{margin:0;height:28px!important}
+#createband .cp-dot em{position:absolute;right:-6px;top:-6px;width:26px;height:26px;border-radius:50%;background:#ebebdc;color:#482813;border:2px solid #482813;font:800 12px/22px var(--display);font-style:normal;text-align:center}
+#createband .cp-stop:nth-of-type(5) .cp-dot{color:#ebebdc!important}#createband .cp-stop:nth-of-type(5) .cp-dot .cp-eg{font:800 15px var(--display);letter-spacing:.02em}
+#createband .cp-stop:hover .cp-dot,#createband .cp-stop:focus-visible .cp-dot{transform:rotate(0) scale(1.08);background:var(--cc)!important}
+#createband .cp-stop b{font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.01em}
+#createband .cp-hint{color:var(--ink-2)}
+#createband .cp-stop{opacity:1!important}
+@media(max-width:700px){#createband .cp-dot{width:56px;height:56px;margin-top:0}#createband .cp-stop{grid-template-columns:56px 1fr}#createband .cp-stop:not(:last-child)::after{left:27px;top:62px;width:0;background:none;border-left:3px dotted rgba(72,40,19,.45)}}
 </style>
 </head>
 <body>
@@ -3320,7 +3335,7 @@ ${worldPanel()}
   <div class="stack cp-head"><h2>Your people. Your idea. We make it happen.</h2><p>Tell us five things and we come back with a plan built around you.</p></div>
   <div class="cpath" role="list">
     <svg class="cp-svg" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path class="cp-base" d="M80 136 C185 136,185 62,290 62 C395 62,395 136,500 136 C605 136,605 62,710 62 C815 62,815 136,920 136"/><path class="cp-line" pathLength="1" d="M80 136 C185 136,185 62,290 62 C395 62,395 136,500 136 C605 136,605 62,710 62 C815 62,815 136,920 136"/></svg>
-    ${[['What you love','Sand, sea, snow, food, culture, quiet or loud.'],['Who is coming','Friends, family, a partner or a whole team.'],['The occasion','A birthday, a honeymoon, an away day, just because.'],['Where','Egypt or abroad. Or tell us to surprise you.'],['Budget','A range is fine. We build around it.']].map((x,i)=>`<div class="cp-stop" role="listitem" style="--i:${i}" data-go="create-form" tabindex="0"><i class="cp-dot">${i+1}</i><b>${x[0]}</b><span class="cp-hint">${x[1]}</span></div>`).join('')}
+    ${[['What you love','Sand, sea, snow, food, culture, quiet or loud.'],['Who is coming','Friends, family, a partner or a whole team.'],['The occasion','A birthday, a honeymoon, an away day, just because.'],['Where','Egypt or abroad. Or tell us to surprise you.'],['Budget','A range is fine. We build around it.']].map((x,i)=>`<div class="cp-stop" role="listitem" style="--i:${i}" data-go="create-form" tabindex="0"><i class="cp-dot" style="--cc:${['var(--c-sand)','var(--c-sea)','var(--c-summit)','var(--c-snow)','#482813'][i]};--cr:${[-8,6,-4,8,-6][i]}deg">${i<4?wicon(['sand','sea','summit','snow'][i],24):'<b class="cp-eg">EGP</b>'}<em>${i+1}</em></i><b>${x[0]}</b><span class="cp-hint">${x[1]}</span></div>`).join('')}
   </div>
   <div class="cp-act"><button class="btn lg" data-go="create-form">Customise your experience</button><button class="cp-sec" data-go="create">See trips we've created</button></div>
 </section>
