@@ -1,0 +1,14 @@
+<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><defs><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix values="0 0 0 0 .28  0 0 0 0 .16  0 0 0 0 .07  0 0 0 .22 0"></feColorMatrix></filter><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7eff3"></stop><stop offset="1" stop-color="#f5eea4"></stop></linearGradient></defs>
+  <rect width="1000" height="600" fill="url(#sk)"></rect>
+  <circle class="mk" id="sun" cx="0" cy="0" r="62" fill="#ed5f5f" transform="translate(790,430)"></circle>
+  <path d="M0 360 L120 250 L210 300 L330 200 L420 260 L470 230 L560 120 L640 230 L760 170 L880 260 L1000 220 V600 H0Z" fill="#cdb48a"></path>
+  <path d="M0 600 V470 L130 420 L240 440 L360 330 L460 260 L566 112 L680 250 L780 330 L900 380 L1000 360 V600Z" fill="#8f6b43"></path>
+  <path d="M566 112 L680 250 L780 330 L900 380 L1000 360 V600 H640 Z" fill="#6b4426"></path>
+  <path d="M330 300 L1000 294" stroke="#5a371d" stroke-width="7" opacity="0.45" stroke-linecap="round"></path><path d="M330 344 L1000 338" stroke="#5a371d" stroke-width="7" opacity="0.45" stroke-linecap="round"></path><path d="M330 388 L1000 382" stroke="#5a371d" stroke-width="7" opacity="0.45" stroke-linecap="round"></path><path d="M330 432 L1000 426" stroke="#5a371d" stroke-width="7" opacity="0.45" stroke-linecap="round"></path><path d="M330 476 L1000 470" stroke="#5a371d" stroke-width="7" opacity="0.45" stroke-linecap="round"></path><path d="M330 520 L1000 514" stroke="#5a371d" stroke-width="7" opacity="0.45" stroke-linecap="round"></path><path d="M330 564 L1000 558" stroke="#5a371d" stroke-width="7" opacity="0.45" stroke-linecap="round"></path>
+  <path d="M540 150 L566 112 L590 146 L574 140 L562 156 L552 142Z" fill="#ebebdc"></path>
+  <g transform="translate(110,500)"><rect width="110" height="56" fill="#ebebdc"></rect><rect x="10" y="-26" width="34" height="26" fill="#ebebdc"></rect><path d="M8 -26 L27 -46 L46 -26Z" fill="#ed5f5f"></path><rect x="60" y="14" width="12" height="18" fill="#6b4426"></rect><rect x="82" y="14" width="12" height="18" fill="#6b4426"></rect></g>
+  <path d="M0 600 V560 C240 530 520 580 1000 540 V600Z" fill="#482813"></path>
+  <g id="flag" opacity="0" class="sky"><path d="M566 112 V62" stroke="#482813" stroke-width="4"></path><path d="M568 62 L606 74 L568 88Z" fill="#ed5f5f"></path></g>
+  
+   
+   <rect width="1000" height="600" filter="url(#gr)" pointer-events="none"></rect></svg>
