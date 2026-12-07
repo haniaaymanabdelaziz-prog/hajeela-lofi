@@ -2757,6 +2757,8 @@ html:not(.over-hero) .nav{background:rgba(244,244,234,.96)!important;border-bott
 #createband .cp-hint{color:var(--ink-2)}
 #createband .cp-stop{opacity:1!important}
 @media(max-width:700px){#createband .cp-dot{width:56px;height:56px;margin-top:0}#createband .cp-stop{grid-template-columns:56px 1fr}#createband .cp-stop:not(:last-child)::after{left:27px;top:62px;width:0;background:none;border-left:3px dotted rgba(72,40,19,.45)}}
+
+#createband .cpi{width:34px;height:34px;display:block}@media(max-width:700px){#createband .cpi{width:28px;height:28px}}
 </style>
 </head>
 <body>
@@ -2968,6 +2970,7 @@ const _MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 TRIPS.forEach(t=>t.dates.forEach(x=>{x.s=x.d;if(t.dur>1){const p=x.s.split(' '),m=_MN.indexOf(p[2]),y=m>=10?2026:2027,e=new Date(y,m,+p[1]+t.dur-1,12);x.d=p[0]+' '+p[1]+(e.getMonth()===m?'':' '+p[2])+' to '+_DN[e.getDay()]+' '+e.getDate()+' '+_MN[e.getMonth()]}}));
 
 const TONE={'fayoum-day':'4x4s into the dunes at sunset, a Bedouin camp with fire, tea and music, and the new year counted down together under the stars.','aswan-eid':'Four days over Eid: a felucca on the Nile at sunset, a night in a Nubian guesthouse, and long dinners on the west bank.','fayoum-jan':'A morning on the dunes, sandboarding for first-timers, an afternoon at the pottery wheels in Tunis village, and sunset over the lake.'};
+const CPI=["<path d=\"M50 88C34 76 9 60 10 35C11 19 24 9 37 13C45 15 49 21 51 28C53 19 60 11 70 11C84 12 92 25 89 40C86 60 66 75 50 88Z\"/>", "<circle cx=\"33\" cy=\"27\" r=\"12.5\"/><path d=\"M11 86C11 63 20 47 34 46C48 46 55 60 56 86Z\"/><circle cx=\"70\" cy=\"36\" r=\"10.5\"/><path d=\"M60 86C59 70 63 56 71 55C82 55 89 69 89 86Z\"/>", "<path fill-rule=\"evenodd\" d=\"M50 8C69 8 79 24 77 41C75 58 63 68 50 70C37 68 25 58 23 41C21 24 31 8 50 8ZM38 22C33 25 31 31 32 36C36 33 38 28 38 22Z\"/><path d=\"M45 70L55 70L50 78Z\"/><path d=\"M50 78C43 84 57 88 49 96\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\"/>", "<path fill-rule=\"evenodd\" d=\"M50 93C39 77 21 61 21 40C21 21 35 8 50 8C66 8 79 21 79 40C79 61 61 77 50 93ZM50 28C43 28 39 33 39 40C39 46 44 51 50 51C57 51 61 46 61 40C61 33 57 28 50 28Z\"/>", "<path d=\"M14 80C14 75 28 72 44 72C60 72 74 75 74 80L74 87C74 92 60 95 44 95C28 95 14 92 14 87Z\"/><path d=\"M18 62C18 57 31 54 46 54C61 54 72 57 72 62L72 68C72 72 60 75 46 75C31 75 18 72 18 68Z\" transform=\"translate(-2 0)\"/><path d=\"M16 44C16 39 29 36 44 36C59 36 70 39 70 44L70 50C70 54 59 57 44 57C29 57 16 54 16 50Z\" transform=\"translate(3 0)\"/><path fill-rule=\"evenodd\" d=\"M74 8C86 8 94 18 94 30C94 42 86 52 74 52C62 52 54 42 54 30C54 18 62 8 74 8ZM74 17C67 17 63 23 63 30C63 37 67 43 74 43C81 43 85 37 85 30C85 23 81 17 74 17Z\"/>"];
 const byId=id=>TRIPS.find(x=>x.id===id);
 const destOf=id=>DESTS.find(d=>d.id===id);
 
@@ -3335,7 +3338,7 @@ ${worldPanel()}
   <div class="stack cp-head"><h2>Your people. Your idea. We make it happen.</h2><p>Tell us five things and we come back with a plan built around you.</p></div>
   <div class="cpath" role="list">
     <svg class="cp-svg" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path class="cp-base" d="M80 136 C185 136,185 62,290 62 C395 62,395 136,500 136 C605 136,605 62,710 62 C815 62,815 136,920 136"/><path class="cp-line" pathLength="1" d="M80 136 C185 136,185 62,290 62 C395 62,395 136,500 136 C605 136,605 62,710 62 C815 62,815 136,920 136"/></svg>
-    ${[['What you love','Sand, sea, snow, food, culture, quiet or loud.'],['Who is coming','Friends, family, a partner or a whole team.'],['The occasion','A birthday, a honeymoon, an away day, just because.'],['Where','Egypt or abroad. Or tell us to surprise you.'],['Budget','A range is fine. We build around it.']].map((x,i)=>`<div class="cp-stop" role="listitem" style="--i:${i}" data-go="create-form" tabindex="0"><i class="cp-dot" style="--cc:${['var(--c-sand)','var(--c-sea)','var(--c-summit)','var(--c-snow)','#482813'][i]};--cr:${[-8,6,-4,8,-6][i]}deg">${i<4?wicon(['sand','sea','summit','snow'][i],24):'<b class="cp-eg">EGP</b>'}<em>${i+1}</em></i><b>${x[0]}</b><span class="cp-hint">${x[1]}</span></div>`).join('')}
+    ${[['What you love','Sand, sea, snow, food, culture, quiet or loud.'],['Who is coming','Friends, family, a partner or a whole team.'],['The occasion','A birthday, a honeymoon, an away day, just because.'],['Where','Egypt or abroad. Or tell us to surprise you.'],['Budget','A range is fine. We build around it.']].map((x,i)=>`<div class="cp-stop" role="listitem" style="--i:${i}" data-go="create-form" tabindex="0"><i class="cp-dot" style="--cc:${['var(--c-sand)','var(--c-sea)','var(--c-summit)','var(--c-snow)','#482813'][i]};--cr:${[-8,6,-4,8,-6][i]}deg"><svg class="cpi" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">${CPI[i]}</svg><em>${i+1}</em></i><b>${x[0]}</b><span class="cp-hint">${x[1]}</span></div>`).join('')}
   </div>
   <div class="cp-act"><button class="btn lg" data-go="create-form">Customise your experience</button><button class="cp-sec" data-go="create">See trips we've created</button></div>
 </section>
