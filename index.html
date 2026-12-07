@@ -3225,7 +3225,7 @@ function heroCopy(){
 function heroCap(){return ''}
 function worldPanel(){
   const w=state.world;
-  if(!w)return `<section class="sec hq-home" id="worldPanel"><div class="sec-head"><div class="stack"><h2>How far would you get?</h2><p class="muted">Pick a world. Five questions. Every right answer takes you further in.</p></div></div><iframe class="hq" src="quiz.html?embed=1&pick=1#sand" title="World quiz: Sand, Sea, Summit and Snow" loading="lazy"></iframe></section>`;
+  if(!w)return `<section class="sec hq-home" id="worldPanel"><iframe class="hq" src="quiz.html?embed=1&pick=1#sand" title="World quiz: Sand, Sea, Summit and Snow" loading="lazy"></iframe></section>`;
   return `<section class="hq-wrap" id="worldPanel"><iframe class="hq" src="quiz.html?embed=1#${w}" title="${WORLDS[w].name} quiz" loading="lazy"></iframe></section>`;
 }
 function homeFind(){return `<section class="sec" id="findway">
