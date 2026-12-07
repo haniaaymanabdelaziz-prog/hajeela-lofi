@@ -3255,7 +3255,7 @@ function homeJournal(){return `<section class="sec" id="journal">
   <div class="grid g3">${READS.slice(0,3).map(readCard).join('')}</div>
 </section>`}
 V.home=()=>{const FEAT=[['fayoum-day',31,'Dec'],['fayoum-jan',8,'Jan'],['fayoum-jan',29,'Jan'],['aswan-eid',10,'Mar']];
-const ls=[],seen={};if(!state.world){const all=departures();FEAT.forEach(f=>{const d=all.find(x=>x.t.id===f[0]&&+x.day===f[1]);if(d)ls.push(d)})}else departures(state.world).forEach(d=>{if(!seen[d.t.id]&&ls.length<4){seen[d.t.id]=1;ls.push(d)}});if(state.world)departures().forEach(d=>{if(!seen[d.t.id]&&ls.length<4){seen[d.t.id]=1;ls.push(d)}});return `
+const ls=[],seen={};if(!state.world||state.world==='sand'){const all=departures();FEAT.forEach(f=>{const d=all.find(x=>x.t.id===f[0]&&+x.day===f[1]);if(d)ls.push(d)})}else departures(state.world).forEach(d=>{if(!seen[d.t.id]&&ls.length<4){seen[d.t.id]=1;ls.push(d)}});if(state.world)departures().forEach(d=>{if(!seen[d.t.id]&&ls.length<4){seen[d.t.id]=1;ls.push(d)}});return `
 <section class="hero">
   <div class="hero-art" id="heroArt">
     <div class="hero-scenes" id="heroScenes" aria-hidden="true"><div class="hs-strip" id="hsStrip" style="--i:${Math.max(0,ORDER.indexOf(heroW))}">${ORDER.map((w,i)=>`<img src="img/scenes/${w}.svg" alt="" draggable="false" class="${i===Math.max(0,ORDER.indexOf(heroW))?'on':''}">`).join('')}</div></div>
@@ -4547,7 +4547,7 @@ V.made=(id)=>{
 function madeCard(m){return pcard({go:'made-'+m.id,img:'Photo · '+m.mems[0][0],tag:m.kicker,title:m.t,pills:m.facts.slice(0,3),cta:'See how we made it'})}
 
 /* ---------- State + router ---------- */
-const state={nr:{sent:false,call:false,notify:false},world:null,cur:'EGP',rules:{avail:'hybrid',pay:'both',prop:'both',cur:'egp'},
+const state={nr:{sent:false,call:false,notify:false},world:'sand',cur:'EGP',rules:{avail:'hybrid',pay:'both',prop:'both',cur:'egp'},
  env:null,tripView:'list',calM:0,calW:null,calD:null,readW:'sea',packed:{},
  f:{q:'',w:null,kind:null,dest:null,exp:null,mo:'',dur:'',max:1000000,lvl:0,open:false},moreOpen:false,
  bk:{},mg:{open:false},cr:{step:1,plan:null,occ:null,w:null,acts:[],flex:false,lw:null,n:6,budget:6000,per:true,via:'WhatsApp',sent:false},
