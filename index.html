@@ -2731,6 +2731,17 @@ html:not(.over-hero) .nav{background:rgba(244,244,234,.96)!important;border-bott
 .hero{margin-top:calc(-1 * var(--navh,80px))}.hero-art{box-sizing:border-box}.hero-art .hero-copy{top:calc(var(--navh,80px) + var(--sp4))!important}
 
 .memed-head h2 em,.memed-head h2 em *{color:#482813!important;opacity:1!important}
+
+/* App coming soon */
+.as{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--sp4);align-items:center;min-height:70vh;padding:var(--sp5) var(--edge)}
+.as-tag{font:700 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}.as h1{font-size:clamp(44px,7vw,96px);margin:8px 0 16px}
+.as-lead{white-space:normal;font-size:18px;max-width:46ch;margin:0 0 20px}.as-form{display:flex;flex-wrap:wrap;gap:10px;max-width:520px}.as-form input{flex:1 1 220px;min-height:48px;padding:0 16px;font:16px var(--body);border:1.5px solid var(--ink);border-radius:999px;background:var(--site);color:var(--ink)}
+.as-ok{font-weight:700;margin:12px 0 0}.as-alt{color:var(--ink-2);margin:18px 0}.as-alt a{color:var(--ink);font-weight:700}
+.as-art{position:relative;aspect-ratio:1;border-radius:28px;background:var(--c-sand) url(img/scenes/sand.svg) center bottom/cover no-repeat;overflow:hidden}.as-art .as-stk{position:absolute;right:8%;top:10%;--sw:clamp(120px,14vw,200px);--sr:-8deg}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:800px){.as{grid-template-columns:1fr}.as-art{aspect-ratio:4/3}}
+.as::before,.as::after{display:none!important;content:none!important}
+
 </style>
 </head>
 <body>
@@ -4404,7 +4415,19 @@ V.read=(id)=>{const r=READS.find(x=>x.id===id)||READS[0],A=artMods(r.id,r),rel=R
 <div class="art-rel"><div class="stack"><span class="mono">Keep reading</span><h2>More from the journal</h2></div><div class="rel-grid">${rel.map(x=>`${jCard({go:'read-'+x.id,t:x.t,tag:x.tag,mins:x.mins})}`).join('')}</div></div>
 </section>`};
 
-V.app=()=>{const mock=(t,c)=>`<div class="mock ${c||''}" aria-hidden="true"><i class="notch"></i>${ph(t,200)}<div class="lines"><i></i><i style="width:70%"></i></div></div>`;
+V.app=()=>`<section class="as">
+  <div class="as-in">
+    <span class="as-tag">The Hajeela app</span>
+    <h1 class="pg">Coming soon.</h1>
+    <p class="as-lead">Your trip chat, the day's plan, your badges and every photo from the trip, in one place. We're putting the last pieces together.</p>
+    <form class="as-form" data-soon-form="1" novalidate><label for="soonEmail" class="vh">Your email</label><input id="soonEmail" type="email" placeholder="Your email" autocomplete="email" required><button class="btn solid" type="submit">Tell me when it's ready</button></form>
+    <p class="as-ok" id="soonOk" hidden>Thanks. We'll email you the day it's out.</p>
+    <p class="as-alt">Until then, book on the site or message us on WhatsApp: <a href="https://wa.me/2012718883377">+20 127 188 83377</a></p>
+    <div class="row"><button class="btn" data-go="trips">See upcoming trips</button><button class="btn ghost" data-go="app-preview">What the app will do</button></div>
+  </div>
+  <div class="as-art" aria-hidden="true"><img class="stk as-stk" src="img/stickers/together-we-discover.png" alt=""></div>
+</section>`;
+V['app-preview']=()=>{const mock=(t,c)=>`<div class="mock ${c||''}" aria-hidden="true"><i class="notch"></i>${ph(t,200)}<div class="lines"><i></i><i style="width:70%"></i></div></div>`;
 const feat=[['Meet your people before you go','Every trip has its own group chat, opened when you book.',['Say hello in the trip chat','See who is coming','Ask your host anything'],'Trip chat'],['Everything for the day','The practical bits, in one place, the night before and on the day.',['Bus and pickup point','The packing list for your trip','Your host, one tap away','Changes shown the moment they happen'],'Trip day'],['Collect as you go','Every trip adds to your path.',['Win your environment’s badge','Level up with every trip','5% off when you get all five quiz answers (proposed)'],'Badges and levels'],['Keep the memories','The trip ends. The photos do not.',['One album for every trip','Everyone’s photos in one place','Save the best, share with friends'],'Shared album']];
 const strip=[['Discover','Find the trip that fits your mood.'],['Book','Pick a date, pay, done.'],['Meet','Join your group chat.'],['Get ready','Packing list and pickup point.'],['Go','Your host and the plan, live.'],['Collect','Badges, levels, 5% off.'],['Remember','Your trip album.']];
 return `<section class="sec ahero">
@@ -4903,6 +4926,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-hqenter]')
 
 /* Header transparency while scrolling */
 (()=>{const f=()=>{const h=document.querySelector('.hero');document.documentElement.classList.toggle('over-hero',!!h&&scrollY<40)};addEventListener('scroll',f,{passive:true});addEventListener('hashchange',()=>setTimeout(f,50));new MutationObserver(f).observe(document.getElementById('view'),{childList:true});f()})();
+
+/* App coming soon: notify form (no backend yet) */
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-soon-form]');if(!f)return;e.preventDefault();const i=f.querySelector('input');if(!i.value||!i.checkValidity()){i.focus();return}f.hidden=true;const ok=document.getElementById('soonOk');if(ok)ok.hidden=false});
 </script>
 
 </body>
