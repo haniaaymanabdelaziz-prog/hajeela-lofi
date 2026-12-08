@@ -2348,6 +2348,8 @@ body h1.art-h1{font-size:clamp(2.6rem,6.4vw,5.6rem)!important;font-weight:700;le
 .ab-steps li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--line)}
 .ab-steps li h3{font-size:1.35rem;font-weight:700}
 .art-img{border-radius:var(--r-m);overflow:hidden}
+.art-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp2)}.art-gal figure{margin:0;display:grid;gap:6px}.art-gal .ph{min-height:0!important;aspect-ratio:3/4;border-radius:var(--r-m);overflow:hidden}
+@media (max-width:640px){.art-gal{grid-template-columns:1fr 1fr}}
 .art-img .ph{min-height:clamp(240px,38vw,460px)!important;border-radius:0}
 .art-cap{margin:0}
 .ab-quote{justify-items:start;gap:18px}
@@ -3278,6 +3280,7 @@ const FAVS=[
  {w:'sand',k:'Fav corner',t:'The White Desert after dark',c:"The chalk rocks turn silver under the moon, and the stars go all the way down to the ground. Bring a warm layer. You'll want to stay up.",trip:'white-desert'}
 ];
 const READS=[
+ {id:'hajeela-5',tag:'From the team',t:'Hajeela turned 5',s:'A happy day in Wadi Degla Protectorate, and pizza from Nadim, the newest member of our team.',mins:2,img:'img/journal/hajeela-5/the-whole-wadi.jpg'},
  {id:'pack-boat',tag:'How to pack',t:'Packing for a weekend on a boat',s:"What to bring, what to leave, and what's already on board.",mins:4},
  {id:'first-dive',tag:'First-time tips',t:'Your first dive, step by step',s:'What happens before, during and after, so nothing surprises you.',mins:5},
  {id:'desert-night',tag:'How to pack',t:'The desert night list',s:"It gets colder than you think. Here's what keeps you warm.",mins:3},
@@ -3396,8 +3399,8 @@ function appBand(title,body){
     <div class="phone" aria-hidden="true"><div class="lines"><i style="width:60%"></i></div>${ph('Trip chat',70)}<div class="lines"><i></i><i style="width:70%"></i></div>${ph('Bus details',50)}</div>
   </div></section>`;
 }
-function jCard(o){return `<button class="jc" data-go="${o.go}" aria-label="${esc(o.t)}"><div class="jc-img">${ph(o.img||'Illustration · '+o.t,260)}</div><div class="jc-meta"><span class="jc-cat">${o.tag}</span><span class="jc-min">${o.mins} min read</span></div><h3>${o.t}</h3>${o.s?`<p class="muted">${o.s}</p>`:''}<span class="jc-read">Read the story <i aria-hidden="true">→</i></span></button>`}
-function readCard(r){return jCard({go:'read-'+r.id,t:r.t,tag:r.tag,mins:r.mins,s:r.s})}
+function jCard(o){return `<button class="jc" data-go="${o.go}" aria-label="${esc(o.t)}"><div class="jc-img">${ph(o.img||'Illustration · '+o.t,260,o.src)}</div><div class="jc-meta"><span class="jc-cat">${o.tag}</span><span class="jc-min">${o.mins} min read</span></div><h3>${o.t}</h3>${o.s?`<p class="muted">${o.s}</p>`:''}<span class="jc-read">Read the story <i aria-hidden="true">→</i></span></button>`}
+function readCard(r){return jCard({go:'read-'+r.id,t:r.t,tag:r.tag,mins:r.mins,s:r.s,src:r.img})}
 function strip(l){
   const d0=new Date(l.start+'T12:00:00');const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   return l.days.map((k,i)=>{const d=new Date(d0);d.setDate(d.getDate()+i);return `<span class="${k}">${DN[d.getDay()]}<br>${d.getDate()}</span>`}).join('');
@@ -4546,11 +4549,11 @@ function pkWorld(w){state.readW=w;
   const r=document.getElementById('pkr');if(r){r.style.setProperty('--wc','var(--c-'+w+')');r.innerHTML=packList(w);pkSync();flt('#pkr .pk-list');flt('#pkr .pk-we ul')}}
 
 V.reads=()=>{const w=state.readW;
-const ITEMS=READS.map(r=>({go:'read-'+r.id,t:r.t,tag:r.tag,mins:r.mins})).concat(TIPS.map(t=>({go:'read-'+t[2],t:t[0],tag:'Travel tips',mins:2}))),TAGS=['All',...new Set(ITEMS.map(x=>x.tag))],cur=TAGS.includes(state.readTag)?state.readTag:'All',L=ITEMS.filter(x=>cur==='All'||x.tag===cur);
+const ITEMS=READS.map(r=>({go:'read-'+r.id,t:r.t,tag:r.tag,mins:r.mins,src:r.img})).concat(TIPS.map(t=>({go:'read-'+t[2],t:t[0],tag:'Travel tips',mins:2}))),TAGS=['All',...new Set(ITEMS.map(x=>x.tag))],cur=TAGS.includes(state.readTag)?state.readTag:'All',L=ITEMS.filter(x=>cur==='All'||x.tag===cur);
 return `
 <section class="sec jr"><div class="stack"><h1 class="pg">Everything to know before you go.</h1></div>
 <div class="dbar"><div class="dfil" role="group" aria-label="Category">${TAGS.map(x=>`<button class="${cur===x?'on':''}" data-rtag="${x}" aria-pressed="${cur===x}">${x}</button>`).join('')}</div><span class="mono muted jr-count">${L.length} ${L.length===1?'story':'stories'}</span></div>
-<div class="alist jr-list" data-a="0"><div class="al-img" aria-hidden="true">${L.map(x=>`<div class="al-pane">${ph(x.t,420)}</div>`).join('')}</div><div class="al-rows">${L.map((x,i)=>`<button class="al-row col${i===0?' on':''}" data-i="${i}" data-go="${x.go}"><span class="al-t">${x.t}</span><span class="al-c">${x.tag} · ${x.mins} min read</span></button>`).join('')}</div></div></section>
+<div class="alist jr-list" data-a="0"><div class="al-img" aria-hidden="true">${L.map(x=>`<div class="al-pane">${ph(x.t,420,x.src)}</div>`).join('')}</div><div class="al-rows">${L.map((x,i)=>`<button class="al-row col${i===0?' on':''}" data-i="${i}" data-go="${x.go}"><span class="al-t">${x.t}</span><span class="al-c">${x.tag} · ${x.mins} min read</span></button>`).join('')}</div></div></section>
 <section class="sec pk" id="rpack" style="scroll-margin-top:90px">
   <div class="stack pk-top"><h2 class="xh2">What goes in the bag?</h2>
     <div class="dfil pkfil" role="group" aria-label="Environment">${Object.keys(WORLDS).map(k=>`<button class="${w===k?'on':''}" data-rw="${k}" aria-pressed="${w===k}">${WORLDS[k].name}</button>`).join('')}</div></div>
@@ -4559,7 +4562,14 @@ return `
 </section>`};
 
 /* ---- the article template: modules that adapt to each story ---- */
-const ART={
+const ART={'hajeela-5':{w:'sand',b:[['intro','Hajeela turned 5, so we did what we know best: we went out together. We spent a happy day in Wadi Degla Protectorate, under the cliffs, with our people.'],
+  ['img','The whole wadi, in the last of the sun','img/journal/hajeela-5/under-the-cliff.jpg'],
+  ['sec','01','Five years of going together','Five years of trips taken for the joy of it. This one was for us: a day to celebrate, to say thank you, and to enjoy the desert right on Cairo\'s doorstep.'],
+  ['gal',[['img/journal/hajeela-5/hajeela-is-5-cup.jpg','Hajeela is 5'],['img/journal/hajeela-5/sunglasses-selfie.jpg','Golden hour selfies'],['img/journal/hajeela-5/five-friends.jpg','Five friends, five years']]],
+  ['sec','02','Welcome, Nadim','The same day, we welcomed Nadim to the Hajeela team. He made pizza for everyone, right there in the wadi, and nobody has stopped talking about it since.'],
+  ['img','Pizza after dark','img/journal/hajeela-5/pizza-after-dark.jpg'],
+  ['gal',[['img/journal/hajeela-5/team-at-golden-hour.jpg','The team'],['img/journal/hajeela-5/the-hug.jpg','Happy day'],['img/journal/hajeela-5/three-friends.jpg','Under the cliff'],['img/journal/hajeela-5/from-the-ridge.jpg','The view from the ridge'],['img/journal/hajeela-5/team-by-the-frame.jpg','By the frame'],['img/journal/hajeela-5/the-whole-wadi.jpg','The wadi']]],
+  ['hj','Here\'s to the next five years of going together. Come find your next day out with us.','sand']]},
  'pack-boat':{w:'sea',b:[['intro',"A weekend on a boat is mostly sun, salt and not much space. Pack light, pack smart, and leave the rest on shore."],
   ['sec','01','Pack for the water, not the deck',"Everything you bring will get wet at some point. Soft bags, quick-dry layers and one dry set for the evening beat a big suitcase every time."],
   ['check','Your boat list',PACK.sea],
@@ -4619,7 +4629,8 @@ function artBlock(b,id,i,w){switch(b[0]){
  case 'tip':return `<div class="ab ab-tip"><span class="mono">Tip</span><p>${b[1]}</p></div>`;
  case 'check':return `<div class="ab">${pkGroup('a-'+id+i,b[1],b[2],'a:'+id+i+':',`<span class="pk-stamp">${sym(w,28)}</span><b>You're packed. Let's go!</b>`)}</div>`;
  case 'steps':return `<div class="ab ab-steps"><div class="stack"><span class="mono">Step by step</span><h2>${b[1]}</h2></div><ol>${b[2].map((x,k)=>`<li><span class="mono art-n">${String(k+1).padStart(2,'0')}</span><div class="stack"><h3>${x[0]}</h3><p>${x[1]}</p></div></li>`).join('')}</ol></div>`;
- case 'img':return `<div class="ab ab-wide"><div class="art-img mo-keep">${ph('Photo · '+b[1],380)}</div><p class="small muted art-cap">${b[1]}</p></div>`;
+ case 'gal':return `<div class="ab ab-wide"><div class="art-gal">${b[1].map(x=>`<figure>${ph('Photo · '+x[1],200,x[0])}<figcaption class="small muted">${x[1]}</figcaption></figure>`).join('')}</div></div>`;
+ case 'img':return `<div class="ab ab-wide"><div class="art-img mo-keep">${ph('Photo · '+b[1],380,b[2])}</div><p class="small muted art-cap">${b[1]}</p></div>`;
  case 'quote':return `<div class="ab ab-wide ab-quote"><p class="art-q">“${b[1]}”</p><span class="mono">${b[2]}</span></div>`;
  case 'fact':return `<div class="ab ab-fact"><span class="art-big">${b[1]}</span><p>${b[2]}</p></div>`;
  case 'hj':return `<div class="ab ab-hj"><span class="pk-stamp">${sym(w,30)}</span><div class="stack"><span class="mono">A Hajeela note</span><p>${b[1]}</p><button class="btn ghost sm" data-go="trips-${b[2]}">See ${WORLDS[b[2]].name.toLowerCase()} trips</button></div></div>`;
@@ -4628,9 +4639,9 @@ function artBlock(b,id,i,w){switch(b[0]){
 V.read=(id)=>{const r=READS.find(x=>x.id===id)||READS[0],A=artMods(r.id,r),rel=READS.filter(x=>x.id!==r.id).slice(0,3);return `
 <section class="sec art"><div class="art-top"><button class="btn ghost sm" data-go="reads">← Travel journal</button></div>
 <header class="art-head"><div class="stack"><span class="eyebrow">${r.tag}</span><h1 class="pg art-h1">${r.t}</h1><span class="mono muted">${r.mins} min read · by the Hajeela team</span></div>
-<div class="art-hero mo-keep">${ph('Header illustration',420)}</div></header>
+<div class="art-hero mo-keep">${ph(r.img?r.t:'Header illustration',420,r.img)}</div></header>
 <div class="art-body">${A.b.map((b,i)=>artBlock(b,r.id,i,A.w)).join('')}</div>
-<div class="art-rel"><div class="stack"><span class="mono">Keep reading</span><h2>More from the journal</h2></div><div class="rel-grid">${rel.map(x=>`${jCard({go:'read-'+x.id,t:x.t,tag:x.tag,mins:x.mins})}`).join('')}</div></div>
+<div class="art-rel"><div class="stack"><span class="mono">Keep reading</span><h2>More from the journal</h2></div><div class="rel-grid">${rel.map(x=>`${jCard({go:'read-'+x.id,t:x.t,tag:x.tag,mins:x.mins,src:x.img})}`).join('')}</div></div>
 </section>`};
 
 V.app=()=>`<section class="as">
