@@ -3146,7 +3146,7 @@ TRIPS.forEach(t=>t.dates.forEach(x=>{x.s=x.d;if(t.dur>1){const p=x.s.split(' '),
 const TRIPX={'aswan-eid':{
   pop:['Philae Temple, with an optional kayak around the island','The temples of Ramses II and Queen Nefertari at Abu Simbel','The Nubian village, by boat on the Nile'],
   stay:'Three nights in a hotel in Aswan.',
-  transport:'Meet at Aswan train station',nights:'3 nights',
+  transport:'Meet at Aswan train station',nights:'3 nights',noExpect:true,
   exp:[['Day 1 · Philae Temple','We meet you at the train station and head to the hotel to check in and rest. In the afternoon, Philae Temple, one of the most famous sights in Aswan. Optional: an hour by kayak around the old and new Philae temples. The evening is yours.'],
     ['Day 2 · The High Dam and the old city','The High Dam, the Egyptian-Russian Friendship Monument for the view, the Nubian Museum, and the Unfinished Obelisk. Then a walk through Aswan market and lunch at El Dokka. An early night before Abu Simbel.','img/trips/aswan/high-dam-monument.jpg'],
     ['Day 3 · Abu Simbel and Heissa Island','An early start to Abu Simbel and the great temples of Ramses II and Queen Nefertari. Back to the hotel to rest, then out to Heissa Island, home to one of the oldest Nubian villages, for sunset.'],
@@ -3902,7 +3902,7 @@ V.trip=(id)=>{
   const d=Object.assign({},DEST[t.w],TRIPX[t.id]||{},TONE[t.id]?{one:TONE[t.id]}:{}),av=availOf(t);
   const tot=d.pocket.reduce((a,b)=>a+b[1],0);
   const next=t.dates.find(x=>x.left!==0)||t.dates[0];
-  const SEC=[['overview','Overview'],['itinerary','Itinerary'],['included',"What's included"],['expect','What to expect'],['practical','The essentials'],['gallery','Gallery']];
+  const SEC=[['overview','Overview'],['itinerary','Itinerary'],['included',"What's included"],['expect','What to expect'],['practical','The essentials'],['gallery','Gallery']].filter(x=>!(d.noExpect&&x[0]==='expect'));
   const st=x=>av==='live'?(x.left===0?['Sold out','out']:x.left<=8?[x.left+' places left','few']:['Open','open']):['On request','req'];
   const dur=t.dur===1?'1 day':t.dur+' days';
   const sh=state.share,shareSheet=sh?`<button class="sheet-bg" data-share="close" aria-label="Close"></button><div class="sheet reveal" role="dialog" aria-label="Share this trip">${N('H','Share: friends get the itinerary as a file plus a link')}
@@ -3950,15 +3950,15 @@ V.trip=(id)=>{
 </section>
 <section class="tx-s" id="t-included">${sh_(null,"What's included")}
   <div class="tx-incl"><ul>${[['Transport',d.transport||'From Cairo and back'],['Stay',t.dur>1?d.stay.split('.')[0]:'Day trip, home by night'],['Meals','As listed on the plan'],['Host','With you the whole trip'],['Equipment','Everything for the activities'],['Your badge','Added to your passport in the app']].map(x=>`<li><i aria-hidden="true">✓</i><span><b>${x[0]}</b>${x[1]}</span></li>`).join('')}</ul>
-  <ul class="no"><li><i aria-hidden="true">–</i><span><b>Not included</b>Pocket money and add-ons</span></li></ul></div>
+  <ul class="no"><li><i aria-hidden="true">–</i><span><b>Not included</b>${d.noExpect?'Pocket money':'Pocket money and add-ons'}</span></li></ul></div>
 </section>
-<section class="tx-s" id="t-expect">${sh_(null,'What to expect')}
+${d.noExpect?'':`<section class="tx-s" id="t-expect">${sh_(null,'What to expect')}
   <div class="tx-three">
     <div><span class="eyebrow">You'll learn</span><ul class="tx-list">${d.learn.map(x=>`<li>${x}</li>`).join('')}</ul></div>
     <div><span class="eyebrow">You can add</span><div class="tx-add">${d.add.map((x,i)=>`<button class="addon ${(state.addons||[]).includes(i)?'on':''}" data-addon="${i}" aria-pressed="${(state.addons||[]).includes(i)}"><span>${(state.addons||[]).includes(i)?'✓':'+'} ${x[0]}</span><span class="mono">${money(x[1])}</span></button>`).join('')}</div></div>
     <div><span class="eyebrow">Worth buying there</span><ul class="tx-list">${d.buy.map(x=>`<li>${x}</li>`).join('')}</ul></div>
   </div>
-</section>
+</section>`}
 <section class="tx-s" id="t-practical">${sh_(null,'The essentials')}
   <div class="tx-prac"><div class="stack" style="gap:12px"><span class="eyebrow">Bring about</span><span class="tx-big">${money(tot)}</span><p class="muted small">On top of the trip price. Cash is easiest; cards work in most places.</p><div class="stackbar">${d.pocket.map((x,i)=>`<i style="flex:${x[1]};opacity:${1-i*.28}"></i>`).join('')}</div>${d.pocket.map((x,i)=>`<div class="kv"><span><i class="sw" style="opacity:${1-i*.28}"></i>${x[0]}</span><span class="mono">${money(x[1])}</span></div>`).join('')}</div>
   <div>${[['Do I need experience?','No. Every activity is taught on the day, and you can sit anything out.'],["I'm coming on my own. Is that okay?","Yes. One in three people do. We introduce everyone before the trip."],['What should I pack?','We send a packing list 7 days before. Short version: comfortable shoes, a warm layer and your ID.'],['What if I need to cancel?','Free date change up to 7 days before. Placeholder.'],['Is it safe?','Every trip has a trained host, a safety plan and a 24-hour contact number.']].map(x=>`<details class="faq"><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</div></div>
