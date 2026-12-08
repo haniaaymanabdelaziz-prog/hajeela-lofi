@@ -469,7 +469,7 @@ function card(){
       <div class="ticket stk" style="background:${P.c}"><span class="t-off">5% off</span><span class="t-next">your next trip</span><span class="t-meta">${esc(P.name)} quiz · ${day}</span></div>
       <p class="win-l">Looks like you're ready for your next adventure.</p>
       <p class="win-how">Your Hajeela app is coming soon, and that's where your rewards will live. Until then, take a screenshot of this screen and send it to us on WhatsApp or at info@hajeela.com. We'll add your 5% off to your next trip by hand.</p>
-      <div class="row" style="margin-top:12px"><a class="btn" href="https://wa.me/2012718883377?text=${encodeURIComponent('Hi Hajeela! I got 5/5 in the '+P.name+' quiz ('+day+'). Screenshot attached.')}" target="_blank" rel="noopener">Send it on WhatsApp</a>${trips}</div>
+      <div class="row" style="margin-top:12px"><a class="btn" href="https://wa.me/201277113337?text=${encodeURIComponent('Hi Hajeela! I got 5/5 in the '+P.name+' quiz ('+day+'). Screenshot attached.')}" target="_blank" rel="noopener">Send it on WhatsApp</a>${trips}</div>
       <p class="win-alt">Or email it to <b>info@hajeela.com</b></p>
       <div class="row" style="margin-top:6px">${others.map(w=>`<button class="btn ghost sm" data-w="${w}">Try ${PLAY[w].name}</button>`).join('')}</div></div>`
     :`<div class="end">${pips}<h3>${esc(P.end(st.score))}</h3>
