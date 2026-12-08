@@ -85,6 +85,11 @@ dialog.hostdlg[open]{animation:hdin .35s cubic-bezier(.2,.9,.3,1)}@keyframes hdi
  .al-cards .al-c{position:absolute;left:12px;right:12px;bottom:10px;z-index:2;color:rgba(255,255,255,.85)!important;font-size:12px!important;opacity:1!important}
  .al-cards .al-row:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 }
+/* match cards: the photo fills the card, a soft shade keeps the stamps readable */
+.swipe .swipe-ph{position:absolute;inset:0;min-height:0!important;border-radius:inherit;overflow:hidden;margin:0}
+.swipe .swipe-ph img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}
+.swipe .swipe-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(30,16,6,.28),rgba(30,16,6,0) 30%,rgba(30,16,6,0) 70%,rgba(30,16,6,.25))}
+.swipe .swipe-sym,.swipe .stamp{z-index:2}
 /* Trip cards carry their own world symbol (data-driven from trip.w) */
 .ls-tag{display:inline-flex;align-items:center;gap:6px;padding-left:4px!important}.ls-tag .wsym{flex:none}.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* 8 Dec 2026: no dark mode. The approved light identity always shows, whatever the device or viewer asks for. */
@@ -3242,11 +3247,18 @@ const LW=[
  {name:"Prophet's Birthday",start:'2027-08-12',days:['off','we','we'],note:'Estimated; likely moved to Thursday',est:true},
  {name:'Armed Forces Day',start:'2027-10-07',days:['off','we','we'],note:'6 Oct is a Wednesday; usually moved to Thursday'}
 ];
+/* Find your travel match: each card is a real Hajeela photo (8 Dec 2026). pos keeps the people in frame on any screen. */
 const CARDS=[
- {t:'Waking up on a boat, with the sea right outside',w:'sea'},{t:'Sliding down a dune at sunrise',w:'sand'},{t:'A 2 am start for a sunrise at the top',w:'summit'},
- {t:'Dinner cooked by a local family',w:'sand'},{t:'A first dive, with an instructor beside you',w:'sea'},{t:"A night under more stars than you've ever seen",w:'sand'},
- {t:'A long trail with a guide who knows every stone',w:'summit'},{t:"An old town you'd never heard of",w:'sand'}
+ {t:'Waking up on a boat, with the sea right outside',w:'sea',img:'img/memories/back-on-deck.jpg',pos:'50% 65%',alt:'Friends sitting on the deck of a boat above the sea'},
+ {t:'Sliding down a dune at sunrise',w:'sand',img:'img/trips/fayoum-day/dune-ridge.jpg',pos:'50% 50%',alt:'A golden dune ridge in the Fayoum desert'},
+ {t:'A 2 am start for a sunrise at the top',w:'summit',img:'img/created/st-catherine/01.webp',pos:'45% 55%',alt:'Watching the sunrise from the top of a mountain in Sinai'},
+ {t:'Dinner cooked by a local family',w:'sand',img:'img/trips/fayoum/breakfast-table.jpg',pos:'50% 55%',alt:'A group sharing a home-cooked meal at a long table'},
+ {t:'A first dive, with an instructor beside you',w:'sea',img:'img/trips/marsa-alam/first-dive-together.jpg',pos:'50% 60%',alt:'Divers underwater together in clear blue water'},
+ {t:"A night under more stars than you've ever seen",w:'sand',img:'img/trips/fayoum/tea-by-the-fire.jpg',pos:'50% 45%',alt:'Pouring tea by the fire at night in the desert'},
+ {t:'A long trail with a guide who knows every stone',w:'summit',img:'img/created/st-catherine/05.webp',pos:'50% 50%',alt:'Walking through a narrow canyon in Sinai'},
+ {t:"An old town you'd never heard of",w:'sand',img:'img/trips/aswan/nubian-house-walls.jpg',pos:'50% 50%',alt:'Painted walls of a Nubian house in Aswan'}
 ];
+const cardPh=c=>`<div class="ph ph-img swipe-ph"><img src="${c.img}" alt="${c.alt.replace(/"/g,'&quot;')}" decoding="async" style="object-position:${c.pos}" draggable="false"></div>`;
 const RESULTS={
  Classic:{w:'sea',trip:'ras-mohamed',line:"You love the trips people come back from talking about: the sea, the dunes, the sunsets. Here's one to start with."},
  Adventurer:{w:'summit',trip:'sinai-sunrise',line:"You'd rather earn the view. Early starts and long trails sound good to you."},
@@ -3505,7 +3517,7 @@ function swipeDoor(){
   return `<div class="match-c" style="gap:var(--sp3)"><h1 class="pg mq-big">${c.t}</h1>
   <div class="deck-row">
     <button class="arrow no" data-swipe="0" aria-label="Not for me, swipe left"><i></i><span>Not for me</span></button>
-    <div class="deck">${nx?`<div class="swipe behind">${ph('Photo: '+nx.t,100)}</div>`:''}<div class="swipe" id="topCard">${ph('Photo or short video: '+c.t,100)}<span class="swipe-sym">${sym(c.w,26)}</span><span class="stamp yes">THAT'S FOR ME</span><span class="stamp no">NOT FOR ME</span></div></div>
+    <div class="deck">${nx?`<div class="swipe behind">${cardPh(nx)}</div>`:''}<div class="swipe" id="topCard">${cardPh(c)}<span class="swipe-sym">${sym(c.w,26)}</span><span class="stamp yes">THAT'S FOR ME</span><span class="stamp no">NOT FOR ME</span></div></div>
     <button class="arrow yes" data-swipe="1" aria-label="That's for me, swipe right"><i></i><span>That's for me</span></button>
   </div><div class="progress"><i style="width:${m.i/CARDS.length*100}%"></i></div>
   <div class="mq-under"><b class="mq-q">Does this feel like you?</b><span class="mq-sub">Eight photos, thirty seconds. No need to know any place or activity.</span><span class="mono mq-cnt">${m.i+1} of ${CARDS.length}<span class="mq-hint"> · swipe right if it's for you, left if not</span></span></div></div>`;
