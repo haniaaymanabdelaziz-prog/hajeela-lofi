@@ -2998,6 +2998,7 @@ const PSEA={'ras-mohamed':SEAP('ras-mohamed',['boat-on-the-reef','coral-table','
 const PIMG={trip:{'fayoum-day':{hero:F_+'convoy-from-the-hood.jpg',card:F_+'convoy-from-the-hood.jpg',mom:['laughing-on-the-roof','4x4s-on-the-ridge','looking-back-at-the-cars','tea-by-the-fire'].map(x=>F_+x+'.jpg'),gal:['footprints-on-the-ridge','roof-rack-break','dune-ridge','fire-torches','tea-by-the-fire','4x4s-on-the-ridge'].map(x=>F_+x+'.jpg')}},dest:{lebanon:'img/created/lebanon/04.webp','st-catherine':'img/created/st-catherine/01.webp',greece:'img/created/greece/02.webp',switzerland:'img/created/alps/03.webp',aswan:'img/trips/aswan/friends-on-the-roof.jpg','white-desert':'img/trips/black-white-desert/sunset-walk.jpg',fayoum:F_+'footprints-on-the-ridge.jpg','ras-mohammed':'img/trips/ras-mohamed/boat-on-the-reef.jpg',hurghada:'img/trips/hurghada/boat-under-way.jpg','marsa-alam':'img/trips/marsa-alam/sea-turtle.jpg'}};
 Object.assign(PIMG.trip,PSEA);PIMG.trip['aswan-eid']={hero:'img/trips/aswan/friends-on-the-roof.jpg',card:'img/trips/aswan/kendaka-mural.jpg',mom:['welcome-steps','nubian-house-walls','high-dam-monument','land-of-gold-gate'].map(x=>'img/trips/aswan/'+x+'.jpg'),gal:['friends-on-the-roof','kendaka-mural','welcome-steps','nubian-house-walls','high-dam-monument','land-of-gold-gate'].map(x=>'img/trips/aswan/'+x+'.jpg')};PIMG.dest.aswan='img/trips/aswan/nubian-house-walls.jpg';PIMG.trip['fayoum-jan']=PIMG.trip['fayoum-day'];PIMG.trip['fayoum-day']=Object.assign({},PIMG.trip['fayoum-day'],{card:F_+'fire-torches.jpg'});
 const timg=(id,k,i)=>{const p=PIMG.trip[id];if(!p)return '';const v=p[k];return Array.isArray(v)?(v[i||0]||''):(v||'')};
+{const S_='img/trips/siwa/',sw=['salt-lakes','sunset-over-the-lake','garden-and-pots','palm-fibre-arch','sunflowers','life-is-sweet-sign'].map(x=>S_+x+'.jpg');PIMG.trip.siwa={hero:sw[0],card:sw[0],mom:[sw[0],sw[1],sw[2],sw[3]],gal:[sw[1],sw[2],sw[3],sw[4],sw[5],sw[0]]};PIMG.dest.siwa=sw[0];PIMG.dgal={siwa:[sw[1],sw[0],sw[2],sw[3],sw[5],sw[4]]}}
 const dimg=id=>PIMG.dest[id]||'';
 
 /* ---------- Booking rules (the four open decisions) ---------- */
@@ -3621,7 +3622,7 @@ ${txNav(SEC,list.length?`<button class="btn solid sm" data-scroll="t-trips">View
   <div><span class="eyebrow">What people enjoyed most</span><div class="loved" style="max-width:560px">${I.loved.map(x=>`<div><span>${x[0]}</span><b>${x[1]}%</b><em><i style="width:${x[1]}%"></i></em></div>`).join('')}</div></div>
 </section>
 <section class="tx-s" id="t-look">${txSh(null,'What it looks like')}
-  <div class="tx-gal">${['Film · '+short+', 8 sec loop','Photo · '+I.loved[0][0],'Photo · '+I.loved[1][0],'Photo · '+I.loved[2][0],'Photo · '+I.local[0]+', your local','Photo · '+I.pros[0]].map((x,i)=>`<figure class="g${i}">${ph(x,100)}</figure>`).join('')}</div>
+  <div class="tx-gal">${['Film · '+short+', 8 sec loop','Photo · '+I.loved[0][0],'Photo · '+I.loved[1][0],'Photo · '+I.loved[2][0],'Photo · '+I.local[0]+', your local','Photo · '+I.pros[0]].map((x,i)=>`<figure class="g${i}">${ph(x,100,((PIMG.dgal||{})[id]||[])[i])}</figure>`).join('')}</div>
   <ol class="tx-scenes">${W_.exp.map((x,i)=>`<li><span class="mono">${String(i+1).padStart(2,'0')}</span><b>${x[0]}</b><span class="muted">${x[1]}</span></li>`).join('')}</ol>
 </section>
 <section class="tx-s" id="t-info">${txSh(null,'The essentials')}
