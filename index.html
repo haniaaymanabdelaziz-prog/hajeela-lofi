@@ -3921,7 +3921,7 @@ V.trip=(id)=>{
   const d=Object.assign({},DEST[t.w],TRIPX[t.id]||{},TONE[t.id]?{one:TONE[t.id]}:{}),av=availOf(t);
   const tot=d.pocket.reduce((a,b)=>a+b[1],0);
   const next=t.dates.find(x=>x.left!==0)||t.dates[0];
-  const SEC=[['overview','Overview'],['itinerary','Itinerary'],['included',"What's included"],['expect','What to expect'],['practical','The essentials'],['gallery','Gallery']].filter(x=>!(d.noExpect&&x[0]==='expect'));
+  const SEC=[['overview','Overview'],['itinerary','Itinerary'],['included',"What's included"],['expect','What to expect'],['practical','The essentials'],['gallery','Postcards']].filter(x=>!(d.noExpect&&x[0]==='expect'));
   const st=x=>av==='live'?(x.left===0?['Sold out','out']:x.left<=8?[x.left+' places left','few']:['Open','open']):['On request','req'];
   const dur=t.dur===1?'1 day':t.dur+' days';
   const sh=state.share,shareSheet=sh?`<button class="sheet-bg" data-share="close" aria-label="Close"></button><div class="sheet reveal" role="dialog" aria-label="Share this trip">${N('H','Share: friends get the itinerary as a file plus a link')}
@@ -3951,7 +3951,7 @@ V.trip=(id)=>{
     </div>
     <dl class="tx-facts"><div><dt>Duration</dt><dd>${dur}</dd></div><div><dt>Pace</dt><dd>${PACE[t.lvl]}</dd></div><div><dt>Group</dt><dd>12 to 20 people</dd></div><div><dt>From</dt><dd>${money(t.price)}</dd></div></dl>
   </div>
-  <div class="tx-photos">${ph('Hero · film or photo of '+esc(t.t)+', real people mid-moment',100,timg(t.id,'hero'))}${ph('Photo · '+MOMENT[t.id],100,timg(t.id,'mom',0))}${ph('Photo · '+(t.dest==='aswan'?'Nubian houses on the west bank':d.pop[0]),100,timg(t.id,'mom',1))}<button class="btn sm tx-all" data-scroll="t-gallery">View all 24 photos</button>${STK({sand:'sand-between-plans',sea:'salt-in-my-hair',summit:'worth-the-uphill',snow:'cold-hands-full-hearts'}[t.w],'k-trip')}</div>
+  <div class="tx-photos">${ph('Hero · film or photo of '+esc(t.t)+', real people mid-moment',100,timg(t.id,'hero'))}${ph('Photo · '+MOMENT[t.id],100,timg(t.id,'mom',0))}${ph('Photo · '+(t.dest==='aswan'?'Nubian houses on the west bank':d.pop[0]),100,timg(t.id,'mom',1))}<button class="btn sm tx-all" data-scroll="t-gallery">See the postcards</button>${STK({sand:'sand-between-plans',sea:'salt-in-my-hair',summit:'worth-the-uphill',snow:'cold-hands-full-hearts'}[t.w],'k-trip')}</div>
 </section>
 <nav class="tx-nav" aria-label="On this page"><div class="tx-nav-in">${SEC.map((x,i)=>`<button class="${i?'':'on'}" data-scroll="t-${x[0]}">${x[1]}</button>`).join('')}</div><div class="tx-nav-cta"><span class="small muted">From</span><b>${money(t.price)}</b><button class="btn solid sm" data-book="${t.id}">${av==='live'?'Book':'Request'}</button></div></nav>
 <div class="tx-wrap">
@@ -3982,7 +3982,7 @@ ${d.noExpect?'':`<section class="tx-s" id="t-expect">${sh_(null,'What to expect'
   <div class="tx-prac"><div class="stack" style="gap:12px"><span class="eyebrow">Bring about</span><span class="tx-big">${money(tot)}</span><p class="muted small">On top of the trip price. Cash is easiest; cards work in most places.</p><div class="stackbar">${d.pocket.map((x,i)=>`<i style="flex:${x[1]};opacity:${1-i*.28}"></i>`).join('')}</div>${d.pocket.map((x,i)=>`<div class="kv"><span><i class="sw" style="opacity:${1-i*.28}"></i>${x[0]}</span><span class="mono">${money(x[1])}</span></div>`).join('')}</div>
   <div>${[['Do I need experience?','No. Every activity is taught on the day, and you can sit anything out.'],["I'm coming on my own. Is that okay?","Yes. One in three people do. We introduce everyone before the trip."],['What should I pack?','We send a packing list 7 days before. Short version: comfortable shoes, a warm layer and your ID.'],['What if I need to cancel?','Free date change up to 7 days before. Placeholder.'],['Is it safe?','Every trip has a trained host, a safety plan and a 24-hour contact number.']].map(x=>`<details class="faq"><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</div></div>
 </section>
-<section class="tx-s" id="t-gallery">${sh_(null,'Gallery')}
+<section class="tx-s" id="t-gallery">${sh_(null,'Postcards')}
   <div class="tx-gal">${['Film · the moment, 8 sec loop','Photo · the group on arrival','Photo · '+d.pop[1],'Photo · '+d.pop[2],'Photo · the local host','Photo · '+MOMENT[t.id]].map((x,i)=>`<figure class="g${i}">${ph(x,100,timg(t.id,'gal',i))}</figure>`).join('')}</div>
 </section>
 </main>
