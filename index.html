@@ -110,6 +110,9 @@ dialog.hostdlg[open]{animation:hdin .35s cubic-bezier(.2,.9,.3,1)}@keyframes hdi
    The bottom of the hero now fades into the page's own cream, so the picker sits on brand colour and flows into the next section. */
 @media (max-width:700px){.hero-scenes::before{content:'';position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(to bottom,rgba(235,235,220,0),rgba(235,235,220,.85) 55%,#ebebdc 90%);pointer-events:none;z-index:3}
  .hero-art .moodwrap,.hero-art .chooser{z-index:5}}
+/* 'Enter <world>' sticker on phones (9 Dec 2026): a compact, square-ish sticker on the right, not a long strip across the screen */
+@media (max-width:700px){.hero-art .hq-enter{left:auto!important;right:12px!important;top:auto!important;bottom:196px!important;width:148px;max-width:none;padding:12px 13px 10px;transform:rotate(-4deg);border-radius:14px;gap:4px}
+ .hero-art .hq-enter .hq-e1{font-size:20px;line-height:.95}.hero-art .hq-enter .hq-e2{font-size:11px;line-height:1.3}}
 /* Trip cards carry their own world symbol (data-driven from trip.w) */
 .ls-tag{display:inline-flex;align-items:center;gap:6px;padding-left:4px!important}.ls-tag .wsym{flex:none}.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* 8 Dec 2026: no dark mode. The approved light identity always shows, whatever the device or viewer asks for. */
@@ -3850,7 +3853,7 @@ function noResults(active){
     <div class="box"><span class="eyebrow">Talk to a person</span><h3>Rather just ask someone?</h3>
       <div class="who"><i></i><span class="small"><b>The Hajeela team</b><br><span class="muted">Sun to Thu, 10 am to 6 pm</span></span></div>
       <p class="muted small">Send a message or a voice note. We will ask a couple of questions to understand what you want, then suggest something.</p>
-      ${nr.call?`<span class="status neutral">Call back requested</span>`:`<div class="row"><button class="btn solid sm" data-go="help">WhatsApp us</button><a class="btn sm" href="https://wa.me/201277113337" target="_blank" rel="noopener">Message us on WhatsApp</a></div>`}
+      ${nr.call?`<span class="status neutral">Call back requested</span>`:`<div class="row"><a class="btn solid sm" href="https://wa.me/201277113337" target="_blank" rel="noopener">WhatsApp us</a><a class="btn sm" href="mailto:info@hajeela.com">Email us</a></div><p class="small muted" style="margin:0">+20 127 711 3337 · info@hajeela.com</p>`}
     </div>
     <div class="box" style="border-style:dashed"><div class="row between"><span class="eyebrow">Ask Hajeela</span><span class="soon">Coming later</span></div><h3>Chat it through, any time</h3>
       <div class="chat"><p class="me">Somewhere quiet by the sea for two days in January, small budget.</p><p class="bot">Nothing on the calendar for that in January yet. I can show you a day by the sea that month, or pass this to the team to plan it with you.</p></div>
