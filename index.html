@@ -782,7 +782,9 @@ html.tv-lock,html.tv-lock body{overflow:hidden}
 @media (max-width:900px){.flips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .flip{border-radius:var(--r-l);min-height:250px;overflow:hidden;position:relative;font:inherit;color:var(--ink);text-align:left}
 .flip.front{border:0;padding:0;background:none;cursor:pointer}
-.flip.front .ph{position:absolute;inset:0;min-height:0!important;height:100%;transition:transform .4s var(--ease-o,ease-out)}
+.flip.front .ph{position:absolute;inset:0;min-height:0!important;height:100%;}
+.flip.front .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.flip.front .ph{transition:transform .4s var(--ease-o,ease-out)}
 .flip.front:hover .ph{transform:scale(1.05)}
 .flip-cap{position:absolute;left:10px;right:10px;bottom:10px;background:var(--site);border-radius:var(--r-m);padding:8px 12px;display:flex;justify-content:space-between;align-items:center}
 .flip-cap span{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:.75rem}
@@ -3093,7 +3095,7 @@ const DINFO={
   pros:['Warm, clear water','A new island every day','Long lunches by the sea'],cons:['A flight and a ferry','Needs a passport and visa checks','Busy in August'],
   learn:['How to read the wind from a boat','How to order lunch in Greek','How to swim off a boat safely'],loved:[['Swimming off the boat',94],['A tavern lunch by the harbour',88],['Sunset from the deck',86]],n:[110,28,96,2024]}
 };
-const EXPIMG={hiking:'img/created/st-catherine/05.webp',snow:'img/created/lebanon/03.webp',diving:'img/trips/marsa-alam/first-dive-together.jpg',snorkelling:'img/trips/hurghada/snorkeller-in-the-bubbles.jpg',boat:'img/trips/ras-mohamed/boat-on-the-reef.jpg',camping:'img/trips/fayoum-day/fire-torches.jpg',culture:'img/trips/fayoum-day/tea-by-the-fire.jpg'};
+const EXPIMG={hiking:'img/created/st-catherine/05.webp',snow:'img/created/lebanon/03.webp',diving:'img/trips/marsa-alam/first-dive-together.jpg',snorkelling:'img/trips/hurghada/snorkeller-in-the-bubbles.jpg',boat:'img/trips/ras-mohamed/boat-on-the-reef.jpg',camping:'img/trips/fayoum-day/fire-torches.jpg',culture:'img/trips/fayoum-day/tea-by-the-fire.jpg',sandboarding:'img/trips/fayoum/dune.jpg',stargazing:'img/trips/fayoum/tunis-village-at-night.jpg'};
 const EXPS=[['diving','Diving'],['snorkelling','Snorkelling'],['boat','Boat days'],['sandboarding','Sandboarding'],['camping','Camping'],['hiking','Hiking'],['stargazing','Stargazing'],['culture','Culture & food'],['snow','Snow & skiing']];
 const KINDS=[['day','Day trips','Back in Cairo by night.'],['weekend','Weekends','Two or three days, leaving Thursday.'],['long','Longer trips','Four days or more.'],['abroad','Abroad','Coming soon.']];
 const LEVELS=['','Gentle','Easy going','Active','Challenging','Demanding'];
@@ -3558,7 +3560,7 @@ function playDoor(){
   return `<div class="stack" style="gap:16px"><h2 class="xh2">Discover activities</h2><div class="row between"><span class="small muted">Tap a card to turn it over.</span><span class="row" style="gap:8px"><span class="mono muted">${n} of ${EXPS.length} discovered</span><span class="tprog" style="width:120px"><i style="width:${n/EXPS.length*100}%"></i></span></span></div>
   <div class="flips">${EXPS.map(e=>{const I=EXPINFO[e[0]],on=fl.includes(e[0]),nd=new Set(TRIPS.filter(t=>t.exps.includes(e[0])).map(t=>t.dest)).size;
     return on?`<div class="flip back reveal"><span class="eyebrow">${e[1]}</span><p>${I[0]}</p><span class="small muted">${LEVELS[I[1]]} · ${nd} place${nd===1?'':'s'}</span><div class="stack" style="gap:6px"><button class="btn sm" data-go="exp-${e[0]}">Explore ${e[1].toLowerCase()}</button><button class="btn sm" data-xmode="map" data-xexp="${e[0]}">Show on the map</button></div></div>`
-    :`<button class="flip front" data-flip="${e[0]}">${ph('Photo · '+I[2][0],100)}<span class="flip-cap"><b>${e[1]}</b><span>?</span></span></button>`}).join('')}</div>
+    :`<button class="flip front" data-flip="${e[0]}">${ph('Photo · '+I[2][0],100,EXPIMG[e[0]])}<span class="flip-cap"><b>${e[1]}</b><span>?</span></span></button>`}).join('')}</div>
   ${n===EXPS.length?`<div class="notice reveal" style="justify-items:center;text-align:center"><b>All eight discovered. You earned the Curious badge.</b><span>It is waiting in your passport in the app.</span></div>`:''}</div>`;
 }
 V.explore=()=>{const f=state.f,mode=state.xmode==='play'?'play':'map',g=glowSet();
