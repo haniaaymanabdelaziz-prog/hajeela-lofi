@@ -1,11 +1,12 @@
 // Hajeela website: every request form posts here, and this emails it to the team.
 // The website never takes payment. Bookings, custom trips, group quotes, "Host with us"
-// and booking messages all arrive at info@hajeela.com, and the team replies by hand.
+// and booking messages all arrive at info@hajeela.com AND haniaayman.abdelaziz@gmail.com
+// (Hania, 8 Dec 2026), and the team replies by hand.
 //
 // Set these in Vercel (Project > Settings > Environment Variables), then redeploy:
 //   RESEND_API_KEY  an API key from resend.com (free tier is enough)
 //   REQUEST_FROM    a sender on a domain verified in Resend, e.g. "Hajeela website <website@hajeela.com>"
-//   REQUEST_TO      optional, defaults to info@hajeela.com
+//   REQUEST_TO      optional, comma-separated; defaults to info@hajeela.com and Hania's Gmail
 //
 // The page shows "sent" only when this answers {ok:true}. If the key is missing or the
 // email service refuses, it answers an error and the page says nothing was sent.
@@ -47,7 +48,7 @@ module.exports = async (req, res) => {
   if (email && !isEmail(email)) return res.status(400).json({ ok: false, error: 'Email looks wrong' });
 
   const key = process.env.RESEND_API_KEY, from = process.env.REQUEST_FROM;
-  const to = process.env.REQUEST_TO || 'info@hajeela.com';
+  const to = (process.env.REQUEST_TO || 'info@hajeela.com,haniaayman.abdelaziz@gmail.com').split(',').map((x) => x.trim()).filter(isEmail);
   if (!key || !from) return res.status(503).json({ ok: false, error: 'Email is not set up yet' });
 
   const attachments = [];
@@ -71,7 +72,7 @@ module.exports = async (req, res) => {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from, to: [to], subject: '[Website] ' + subject, text, html, reply_to: isEmail(email) ? email : undefined, attachments: attachments.length ? attachments : undefined }),
+      body: JSON.stringify({ from, to, subject: '[Website] ' + subject, text, html, reply_to: isEmail(email) ? email : undefined, attachments: attachments.length ? attachments : undefined }),
     });
     if (!r.ok) { const t = await r.text().catch(() => ''); console.error('Resend refused', r.status, t.slice(0, 300)); return res.status(502).json({ ok: false, error: 'The email service refused the message' }); }
     return res.status(200).json({ ok: true });

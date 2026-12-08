@@ -90,6 +90,22 @@ dialog.hostdlg[open]{animation:hdin .35s cubic-bezier(.2,.9,.3,1)}@keyframes hdi
 .swipe .swipe-ph img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}
 .swipe .swipe-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(30,16,6,.28),rgba(30,16,6,0) 30%,rgba(30,16,6,0) 70%,rgba(30,16,6,.25))}
 .swipe .swipe-sym,.swipe .stamp{z-index:2}
+/* Planning form header in the brand (8 Dec 2026): a ticket-sticker title like the quiz, and the steps as a Rich Brown rail
+   of pills like the homepage mood picker. The current step fills with its world colour; done steps carry a check. */
+.cv .cv-top{display:grid;gap:18px;justify-items:start}
+.cv-tag{display:inline-block;font:800 clamp(18px,2.2vw,24px)/1 var(--display);text-transform:uppercase;color:#482813;background:var(--c-sand);padding:12px 18px 10px;border:2px dashed rgba(72,40,19,.55);outline:4px solid var(--c-sand);border-radius:6px;transform:rotate(-2deg);margin:4px 0 6px 4px}
+.cv .cv-prog{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;border:0;padding:0}
+.cv .cv-prog ol{display:flex!important;gap:6px;background:#482813;border-radius:999px;padding:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.cv .cv-prog ol::-webkit-scrollbar{display:none}
+.cv .cv-prog li{flex:none}
+.cv .cv-prog button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 18px 6px 6px;border-radius:999px;color:rgba(235,235,220,.6);font:800 14px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;transition:background .3s,color .3s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.cv .cv-prog i{width:32px;height:32px;border-radius:50%;border:2px solid rgba(235,235,220,.35);font:800 13px/1 var(--display);color:inherit;background:transparent}
+.cv .cv-prog li.done button{color:#ebebdc;cursor:pointer}.cv .cv-prog li.done i{background:#ebebdc;color:#482813;border-color:#ebebdc}
+.cv .cv-prog li.done button:hover{background:rgba(235,235,220,.12)}.cv .cv-prog li.done button:hover span{text-decoration:none}
+.cv .cv-prog li.cur button{background:var(--sc,var(--c-sand));color:#482813;transform:rotate(-1.5deg)}.cv .cv-prog li.cur i{background:#482813;color:#ebebdc;border-color:#482813}
+.cv .cv-prog button:focus-visible{outline:3px solid var(--sc,#f5eea4);outline-offset:2px}
+.cv .bk-of{font:800 12px/1 var(--display);text-transform:uppercase;letter-spacing:.06em;color:#482813;opacity:.7;white-space:nowrap}
+@media(max-width:700px){.cv .cv-prog{flex-direction:column;align-items:flex-start}.cv .cv-prog li:not(.cur) span{display:none}.cv .cv-prog li:not(.cur) button{padding:6px}.cv .bk-of{align-self:flex-start}}
 /* Trip cards carry their own world symbol (data-driven from trip.w) */
 .ls-tag{display:inline-flex;align-items:center;gap:6px;padding-left:4px!important}.ls-tag .wsym{flex:none}.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* 8 Dec 2026: no dark mode. The approved light identity always shows, whatever the device or viewer asks for. */
@@ -4081,8 +4097,8 @@ V.createForm=()=>{
     <div class="field"><span>Best way to reach you</span><div class="seg">${['WhatsApp','Phone call','Email'].map(x=>`<button class="chip ${c.via===x?'on':''}" data-cvia="${x}" aria-pressed="${c.via===x}">${x}</button>`).join('')}</div></div></div>
     <div class="cv-sum"><span class="eyebrow">Your idea so far</span><div class="bk-review">${row('Who',P_?P_[1]+(c.occ?' · '+c.occ:'')+' · '+c.n:'Not chosen yet',1)}${row('Where',wName||'Not chosen yet',2)}${row('When',(c.lw!=null?LW[c.lw].name:fv.cdate&&fv.cdate2?esc(fv.cdate)+' to '+esc(fv.cdate2):'Your dates')+(c.flex?' · flexible':''),3)}${row('Budget',c.budget.toLocaleString()+' EGP '+(c.per?'per person':'in total'),4)}${row('Interests',c.acts.length?c.acts.map(a=>(EXPS.find(e=>e[0]===a)||[0,a==='party'?'A party night':'A surprise moment'])[1]).join(', '):'Open',4)}${FU&&fu[FU.key]&&fu[FU.key].length?row(FU.q.replace('?',''),[].concat(fu[FU.key]).join(', '),4):''}</div></div>${c.sendErr?reqFail():''}`}
   const canNext=c.step===1?!!c.plan:true;
-  const prog=`<nav class="bk-prog cv-prog" aria-label="Planning steps"><ol>${STEPS.map((l,i)=>{const n=i+1,ok=n<c.step||(n>c.step&&c.plan&&n<=5);return `<li class="${n===c.step?'cur':''} ${n<c.step?'done':''}"><button ${ok?`data-cgo="${n}"`:'disabled'} ${n===c.step?'aria-current="step"':''}><i>${n<c.step?'✓':n}</i><span>${l[0]}</span></button></li>`}).join('')}</ol><span class="mono muted bk-of">Step ${c.step} of 5</span></nav>`;
-  return `<section class="sec cv ${an}"><div class="cv-top">${N(5,'Planning form: feels like planning together')}<span class="eyebrow">Let’s plan it together</span>${prog}</div>
+  const prog=`<nav class="bk-prog cv-prog" aria-label="Planning steps"><ol>${STEPS.map((l,i)=>{const n=i+1,ok=n<c.step||(n>c.step&&c.plan&&n<=5);return `<li class="${n===c.step?'cur':''} ${n<c.step?'done':''}" style="--sc:var(--c-${['sand','sea','summit','snow','sand'][i]})"><button ${ok?`data-cgo="${n}"`:'disabled'} ${n===c.step?'aria-current="step"':''}><i>${n<c.step?'✓':n}</i><span>${l[0]}</span></button></li>`}).join('')}</ol><span class="bk-of">Step ${c.step} of 5</span></nav>`;
+  return `<section class="sec cv ${an}"><div class="cv-top">${N(5,'Planning form: feels like planning together')}<span class="cv-tag">Let’s plan it together</span>${prog}</div>
   ${c.from?`<div class="cv-from"><span class="small"><b>Starting from:</b> ${c.from}. We filled in the basics. Change anything you like.</span><button class="btn ghost sm" data-cblank="1">Start blank instead</button></div>`:''}
   <div class="cv-grid"><div class="cv-rail"><span class="mono muted">0${c.step} / 05</span><h1 class="pg cv-q">${STEPS[c.step-1][1]}</h1><p class="cv-intro">${INTRO[c.step]}</p>
     ${SO.length?`<ul class="cv-so" aria-label="Your answers so far">${SO.map(x=>`<li><button data-cgo="${x[0]}"><span class="muted">${x[1]}</span><b>${esc(x[2])}</b></button></li>`).join('')}</ul>`:''}</div>
