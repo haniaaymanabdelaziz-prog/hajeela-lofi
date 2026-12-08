@@ -1457,14 +1457,14 @@ table.t th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-tr
 .navpill button:hover{background:var(--soft)}
 .navpill .np-div{width:1px;height:14px;background:var(--ink);opacity:.35}
 @media (max-width:640px){.navpill .np-app,.navpill .np-div{display:none}.nav{gap:var(--sp1)}}
-.chooser,.wsw{background:rgba(72,40,19,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px;gap:0;box-shadow:none;color:#f2f2f2;--ink:#f2f2f2;--site:transparent;--soft:rgba(255,255,255,.1)}
+.chooser,.wsw{background:#482813;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid #482813;border-radius:999px;padding:6px;gap:0;box-shadow:none;color:#f2f2f2;--ink:#f2f2f2;--site:transparent;--soft:rgba(255,255,255,.1)}
 .chooser button,.chooser button:last-child,.chooser button:first-child,.wsw button{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#f2f2f2;border-radius:999px!important;min-height:40px;padding:0 var(--sp3);background:none}
 .chooser button h3,.wsw button b{font-family:var(--mono);font-size:.74rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
 
 .chooser button{position:relative}
 .chooser button:hover{background:rgba(255,255,255,.1)}
-.chooser button.on,.wsw button.on{background:rgba(255,255,255,.2);color:#fff}
-.wsw .ind{background:rgba(255,255,255,.2);border-radius:999px;top:6px;bottom:6px}
+.chooser button.on,.wsw button.on{background:#ebebdc;color:#482813}
+.wsw .ind{background:#ebebdc;border-radius:999px;top:6px;bottom:6px}
 .wsw button.on{background:none}
 .wsw button .c{color:rgba(255,255,255,.6);font-size:.62rem}
 .wsw-wrap{display:flex;justify-content:center;padding:var(--sp2) var(--edge);background:none}
@@ -1514,7 +1514,7 @@ body:has(#menuov:not([hidden])) .moodwrap,body:has(#menuov:not([hidden])) .wsw-w
 @media (max-width:700px){.moodwrap{bottom:12px}.wsw-wrap{bottom:12px}}
 .pill-lab{display:none}
 .wsw{max-width:100%;overflow-x:auto;scrollbar-width:none}.wsw::-webkit-scrollbar{display:none}
-@media (max-width:700px){.wsw button{padding:0 12px!important}.wsw .ind{display:none}.wsw button.on{background:rgba(255,255,255,.2)!important}.nav .logo{margin-right:auto}}
+@media (max-width:700px){.wsw button{padding:0 12px!important}.wsw .ind{display:none}.wsw button.on{background:#ebebdc!important}.nav .logo{margin-right:auto}}
 
 /* switcher is part of the page, not pinned to the screen */
 .moodwrap{position:absolute;bottom:130px}
@@ -2114,12 +2114,14 @@ body h1.ostory-q{max-width:none}
 /* world switch: same dark pill as the homepage */
 .wsw-wrap{background:none!important;border:0!important;padding:var(--sp2) var(--edge)!important;display:flex;justify-content:center;position:static}
 .wsw{display:inline-grid!important;grid-template-columns:repeat(4,auto)!important;width:max-content;max-width:100%;padding:6px!important;border:0!important;border-radius:999px;background:#482813!important;box-shadow:0 10px 30px rgba(0,0,0,.22);margin:0!important}
-.wsw .ind{width:calc((100% - 12px)/4)!important;top:6px;bottom:6px;left:6px;background:rgba(255,255,255,.2)!important;opacity:0;transition:opacity .25s}
+.wsw .ind{width:calc((100% - 12px)/4)!important;top:6px;bottom:6px;left:6px;background:#ebebdc!important;opacity:0;transition:opacity .25s}
 .wsw.has .ind{opacity:1}
 .wsw button{padding:12px 28px!important;color:#fff!important}
 .wsw button b{font-family:var(--mono);font-size:.8rem!important;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
-.wsw button.on{color:#fff!important}
-.wsw button.on .wsym circle.o,.wsw button.on .wsym .g{stroke:#fff}
+.wsw button.on{color:#482813!important}
+.wsw button.on .wsym circle.o,.wsw button.on .wsym .g{stroke:#482813}
+.wsw button.on .wsym .d{fill:#482813}
+.wsw button.on .c{color:#482813!important}
 @media (max-width:560px){.wsw button{padding:10px 14px!important}}
 
 .wsw{grid-template-columns:repeat(4,minmax(108px,1fr))!important}
