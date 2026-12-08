@@ -3033,7 +3033,6 @@ const DESTS=[
  {id:'hurghada',n:'Hurghada',w:'sea',l:'Island hopping and long days on the water.'},
  {id:'marsa-alam',n:'Marsa Alam',w:'sea',l:'Quieter reefs further south, for your first proper dive.'},
  {id:'st-catherine',n:'St Catherine & Mount Sinai',w:'summit',l:"Egypt's highest peaks, climbed with Bedouin guides."},
- {id:'dakhla-kharga',n:'Dakhla & Kharga',w:'sand',l:'Old towns, hot springs and a long desert road.'},
  {id:'lebanon',n:'Lebanon · Cedars & Faraya',w:'snow',l:'Snow under the cedars, an hour from the sea. Our nearest snow.'},
  {id:'switzerland',n:'Switzerland · The Alps',w:'snow',l:'Big peaks, villages and fondue. A trip we have run before.'},
  {id:'austria',n:'Austria · Tyrol',w:'snow',l:'Slopes, wooden chalets and warm evenings. A trip we have run before.'},
@@ -3084,9 +3083,6 @@ const DINFO={
  'st-catherine':{best:[2,3,4,8,9,10],bestWhy:'Clear and cool. In winter the summit can be below zero, sometimes with snow.',local:['Mousa','Jebeliya Bedouin mountain guide','Walk slowly. The mountain has been here a long time, it will wait for you.'],g:5,so:4,gs:'Better as a group: you set off at 2 am, and it helps to have people to climb with.',
   pros:['Sunrise from the top of Sinai','Guided by the Bedouin who live here','A real sense of having earned it'],cons:['You start at 2 am','Cold and steep near the top','Sore legs the next day'],
   learn:['How to pace a climb','The story of the monastery and its library','Which mountain herbs go in the tea'],loved:[['Sunrise at the summit',97],['Tea at the hut halfway up',83],['Breakfast in the Bedouin garden',80]],n:[1680,71,96,2018]},
- 'dakhla-kharga':{best:[9,10,11,0,1,2],bestWhy:'The only comfortable months this far south. Summer is extreme.',local:['Hajja Zeinab','Keeps a mud-brick house in Al-Qasr','Sit. Eat. Then I will tell you who built this house and why the door is so low.'],g:5,so:4,gs:'Best as a group: long roads and long dinners, and the stories are better shared.',
-  pros:['Old mud-brick towns almost nobody visits','Hot springs under the stars','Hosts who treat you as guests, not customers'],cons:['Very long distances','Basic places to stay','A slow trip, not an action one'],
-  learn:['How an oasis town was built to stay cool','Stories you will not find in a guidebook','How to bake bread in a clay oven'],loved:[['The hot spring at night',90],['Walking through Al-Qasr',86],['Bread from the clay oven',83]],n:[420,19,97,2021]},
  'lebanon':{best:[11,0,1,2],bestWhy:'Snow is most reliable from late December to early March.',local:['Rima','Mountain guide from Faraya','Come for the snow, stay for the soup. Someone in the village always has a pot on.'],g:5,so:4,gs:'Great with friends: cabins, snowball fights and long dinners.',
   pros:['Snow within a short flight','Cedar forests under snow','Warm villages and very good food'],cons:['Snow depends on the winter','Cold mornings','Check travel advice before booking'],
   learn:['How to walk on snow in snowshoes','Why the cedar is on the flag','How to build a fire that lasts'],loved:[['Snowshoeing through the cedars',91],['Soup in a mountain cabin',87],['The first snowfall of the trip',80]],n:[180,24,96,2025]},
@@ -3137,7 +3133,6 @@ const TRIPS=[
  {id:'siwa',w:'sand',dest:'siwa',b:'Uncharted',t:'Siwa, four slow days',kind:'long',dur:4,lvl:2,m:[2,2,2,2],price:8200,av:'request',dep:true,exps:['culture','camping'],dates:[D('Thu 28 Jan',null),D('Tue 9 Mar',null)],mo:['Jan','Mar']},
  {id:'sinai-sunrise',w:'summit',dest:'st-catherine',b:'Adventurer',t:'Mount Sinai sunrise climb',kind:'weekend',dur:3,lvl:4,m:[4,5,0,3],price:5600,av:'live',dep:true,exps:['hiking','stargazing'],dates:[D('Thu 10 Dec',7),D('Thu 22 Apr',18)],mo:['Dec','Apr']},
  {id:'st-catherine',w:'summit',dest:'st-catherine',b:'Adventurer',t:'St Catherine three-peak trek',kind:'long',dur:4,lvl:5,m:[5,5,0,4],price:8800,av:'request',dep:true,exps:['hiking','camping'],dates:[D('Thu 7 Jan',null),D('Fri 14 May',null)],mo:['Jan','May']},
- {id:'dakhla-kharga',w:'sand',dest:'dakhla-kharga',b:'Uncharted',t:'Dakhla & Kharga old towns',kind:'long',dur:5,lvl:3,m:[3,3,1,3],price:9900,av:'request',dep:true,exps:['culture','camping'],dates:[D('Thu 22 Apr',null)],mo:['Apr']},
  {id:'lebanon-cedars',w:'snow',dest:'lebanon',b:'Snow chaser',t:'Lebanon snow weekend',kind:'long',dur:3,lvl:2,m:[2,3,2,1],price:14500,av:'live',dep:true,exps:['snow','hiking'],dates:[D('Fri 15 Jan',12),D('Fri 5 Feb',20)],mo:['Jan','Feb']},
  {id:'switzerland-alps',w:'snow',dest:'switzerland',b:'Snow chaser',t:'The Swiss Alps',kind:'long',dur:7,lvl:3,m:[3,4,3,3],price:68000,av:'request',dep:true,exps:['snow','hiking'],dates:[D('Sat 6 Feb',null)],mo:['Feb']},
  {id:'austria-tyrol',w:'snow',dest:'austria',b:'Snow chaser',t:'Tyrol, Austria',kind:'long',dur:6,lvl:3,m:[3,4,3,3],price:59000,av:'request',dep:true,exps:['snow'],dates:[D('Sat 20 Feb',null)],mo:['Feb']},
@@ -3369,7 +3364,7 @@ function depRow(d){const t=d.t,st=depState(d);return `<button class="dep ${d.x.l
 function nextBar(){const d=departures().find(x=>x.x.left);if(!d)return '';return `<button class="nextbar" ${depState(d)[2]}><span class="mono">Next trip out</span><b>${esc(d.t.t)}</b><span>${d.wd} ${d.day} ${d.mon} · ${d.x.left} places left</span><span class="nb-go">Request to book</span></button>`}
 const ENVS={desert:{n:'Desert',line:'Dunes, canyons and long quiet roads.',feel:'Wide open, golden, and quieter than you expect.',dests:['white-desert','fayoum','st-catherine'],trips:['fayoum-day','white-desert','sinai-sunrise','st-catherine']},
  sea:{n:'Sea',line:'Reefs, boats and salt on your skin.',feel:'Clear water, slow mornings, and the reef right below you.',dests:['ras-mohammed','dahab','hurghada','marsa-alam'],trips:['ras-mohamed','dahab','marsa-alam','hurghada']},
- oasis:{n:'Oasis',line:'Springs, palms and old mud-brick towns.',feel:'Green in the middle of nowhere, and nobody is in a hurry.',dests:['siwa','fayoum','dakhla-kharga'],trips:['siwa','dakhla-kharga','fayoum-day']},
+ oasis:{n:'Oasis',line:'Springs, palms and old mud-brick towns.',feel:'Green in the middle of nowhere, and nobody is in a hurry.',dests:['siwa','fayoum'],trips:['siwa','fayoum-day']},
  nightsky:{n:'Night Sky',line:'Campfires, silence and more stars than you knew.',feel:'Torches off. Look up. Stay a while.',dests:['white-desert','st-catherine','siwa'],trips:['white-desert','sinai-sunrise','st-catherine','siwa']}};
 function lsCard(d){const t=d.t,st=depState(d);return `<article class="ls ${d.x.left===0?'full':''}">
   <button class="ls-img" data-go="trip-${t.id}" aria-label="View ${esc(t.t)}">${ph('The moment · '+MOMENT[t.id],170,(t.id==='fayoum-jan'&&+d.day===29)?timg(t.id,'mom',1):timg(t.id,'card'))}<span class="ls-date"><small>${d.wd}</small><b>${d.day}</b><small>${d.mon}</small></span><span class="ls-tag">${sym(t.w,18)}<span class="vh">${WORLDS[t.w].name} · </span>${destOf(t.dest).n.replace(' & Mount Sinai','')}</span></button>
