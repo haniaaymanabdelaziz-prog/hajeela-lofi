@@ -110,9 +110,23 @@ html:not(.full) .card{display:none}
 .full .top,.full .lede,.full .worlds,.full .draft,.full .enter{display:none!important}
 .full .stage{position:fixed;inset:0;z-index:20;max-width:none;margin:0;padding:0;height:100vh;height:100dvh;background:var(--wc,var(--sand));overflow:hidden;animation:enterw .6s cubic-bezier(.2,.9,.3,1)}
 @keyframes enterw{from{opacity:0}}
+/* Immersion layers (8 Dec 2026): particles that move with the camera, light that changes with depth or height, a live gauge */
+.fx,.tint,.gauge{display:none}
+.full .fx{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.full .tint{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;transition:background-color .2s linear}
+.full .gauge{display:flex;position:absolute;z-index:3;left:max(16px,env(safe-area-inset-left));top:50%;translate:0 -50%;flex-direction:column;align-items:flex-start;gap:6px;color:#fbfbf4;text-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:none}
+.gauge b{font:800 clamp(40px,7vw,84px)/.9 Manrope,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.gauge span{font:800 12px/1 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.08em;opacity:.9}
+.gauge i{display:block;width:4px;height:min(34vh,260px);border-radius:4px;background:rgba(251,251,244,.3);position:relative;margin:4px 0 0 6px;overflow:hidden}.gauge i::after{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--g,0) * 100%);background:#fbfbf4;border-radius:4px}
+.gauge.up i::after{top:auto;bottom:0}
+.full .scene svg{transform-origin:50% 50%;will-change:transform}
+@media(max-width:820px),(orientation:portrait){.full .gauge{top:calc(max(12px,env(safe-area-inset-top)) + 132px);translate:none}.gauge b{font-size:44px}.gauge i{height:18vh}}
 .full .scene{position:absolute;inset:0;aspect-ratio:auto;width:100%;height:100%;border-radius:0;box-shadow:none;background:var(--wc,var(--sand))}
 .full .title{position:absolute!important;left:20px;top:max(18px,env(safe-area-inset-top));margin:0;display:block;max-width:min(520px,calc(100vw - 120px));z-index:4}
 .full .badge{position:absolute;right:20px;top:calc(max(18px,env(safe-area-inset-top)) + 62px);margin:0;z-index:4;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.snd{display:none}
+.full .snd{display:grid;place-items:center;position:absolute;right:76px;top:max(16px,env(safe-area-inset-top));z-index:6;width:48px;height:48px;border-radius:50%;border:2px solid var(--brown);background:var(--card);color:var(--brown);padding:0}
+.snd svg{width:22px;height:22px}.snd .x{display:none}.snd[aria-pressed=false] .x{display:block}.snd[aria-pressed=false] .w{display:none}
+@media(max-width:820px),(orientation:portrait){.full .snd{right:64px;top:max(12px,env(safe-area-inset-top));width:44px;height:44px}}
 .full .badge.bump{transform:rotate(8deg) scale(1.12)}
 .full .leave{display:grid;place-items:center;position:absolute;right:18px;top:max(16px,env(safe-area-inset-top));z-index:6;width:48px;height:48px;border-radius:50%;border:2px solid var(--brown);background:var(--card);color:var(--brown);font-size:20px;font-weight:800;line-height:1}
 .full .card{position:absolute;z-index:5;margin:0;right:clamp(20px,4vw,64px);top:50%;translate:0 -50%;width:min(460px,38vw);max-height:calc(100dvh - 150px);overflow:auto;overscroll-behavior:contain;
@@ -138,7 +152,9 @@ html:not(.full) .card{display:none}
   <div class="title stk" id="title"></div>
   <div class="badge" id="badge"></div>
   <div class="scene" id="scene"></div>
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas><div class="tint" id="tint" aria-hidden="true"></div><div class="gauge" id="gauge" aria-hidden="true"></div>
   <button class="leave" id="leave" data-leave="1" aria-label="Leave this world">✕</button>
+  <button class="snd" id="snd" data-snd="1" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <article class="card" id="card" aria-live="polite"></article>
 </main>
 
@@ -261,14 +277,90 @@ function camTarget(){const sc=$('scene'),r=sc.getBoundingClientRect();if(!r.widt
   if(!isFull()){let x=0,y=0,w=1000,h=600;if(A<5/3){h=600;w=600*A;x=Math.min(Math.max(p[0]-w/2,0),1000-w)}else{w=1000;h=1000/A;y=Math.min(Math.max(p[1]-h*.55,0),600-h)}return [x,y,w,h]}
   /* full screen: zoom in a little so every step is felt, and keep the marker in the open part of the screen, clear of the card */
   const c=$('card').getBoundingClientRect(),side=c.width&&c.width<r.width*.6,onLeft=side&&c.left<r.width*.3;
-  const Z=side?.86:.9;let h=600*Z,w=h*A;if(w>1000){w=1000;h=1000/A}
+  const Z=st.w==='sea'?(side?.62:.56):st.w==='summit'?(side?.7:.72):(side?.86:.9);let h=600*Z,w=h*A;if(w>1000){w=1000;h=1000/A}
   let fx=.5,fy=.5;if(side){fx=onLeft?Math.min(.78,(c.right+(r.right-c.right)/2-r.left)/r.width):Math.max(.22,(c.left-r.left)/r.width/2)}else if(c.height){const open=Math.max(.3,(c.top-r.top)/r.height);fy=Math.min(.5,open*.56)}
   const x=Math.min(Math.max(p[0]-w*fx,0),1000-w),y=Math.min(Math.max(p[1]-h*fy,0),Math.max(0,600-h)+(side?0:420));return [x,y,w,h]}
-function cam(anim){const svg=$('scene').querySelector('svg');if(!svg)return;const T=camTarget();cancelAnimationFrame(raf);if(!anim||matchMedia('(prefers-reduced-motion: reduce)').matches){VB=T;svg.setAttribute('viewBox',VB.join(' '));return}const S=VB.slice(),t0=performance.now(),D=900;const step=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);VB=S.map((v,i)=>v+(T[i]-v)*e);svg.setAttribute('viewBox',VB.map(v=>v.toFixed(1)).join(' '));if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+const TRAVEL=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?0:(st.w==='sea'||st.w==='summit'?1700:1150);
+function cam(anim,D){const svg=$('scene').querySelector('svg');if(!svg)return;const T=camTarget();cancelAnimationFrame(raf);if(!anim||matchMedia('(prefers-reduced-motion: reduce)').matches){FX.travel=null;VB=T;svg.setAttribute('viewBox',VB.join(' '));return}
+  const S=VB.slice(),t0=performance.now();D=D||900;FX.travel={t0,D};
+  const step=n=>{const k=Math.min(1,(n-t0)/D),e=D>1000?(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2):1-Math.pow(1-k,3);VB=S.map((v,i)=>v+(T[i]-v)*e);svg.setAttribute('viewBox',VB.map(v=>v.toFixed(1)).join(' '));if(k<1)raf=requestAnimationFrame(step);else FX.travel=null};raf=requestAnimationFrame(step)}
+/* ---------- Immersion: you feel the dive and the climb ----------
+   Particles live in screen space but are pushed by the camera: when the view sinks, bubbles and specks rush up past you;
+   when you climb, dust falls away below. Light changes with depth (sea) or height (summit). The gauge counts as you move. */
+const FX={on:false,P:[],last:null,travel:null,raf:0,
+ cfg:{sea:{n:70,kind:'sea'},summit:{n:46,kind:'dust'},sand:{n:40,kind:'sand'},snow:{n:90,kind:'flake'}}};
+function fxReset(){const c=$('fx');if(!c)return;const r=c.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);c.width=r.width*dpr;c.height=r.height*dpr;FX.dpr=dpr;FX.W=r.width;FX.H=r.height;
+  const k=FX.cfg[st.w];FX.P=Array.from({length:k.n},()=>fxNew(k.kind,true));FX.last=null}
+function fxNew(kind,anyY){const W=FX.W||400,H=FX.H||800,z=.3+Math.random()*.9;const p={x:Math.random()*W,y:anyY?Math.random()*H:H+20,z,ph:Math.random()*6.28,kind};
+  if(kind==='sea'){p.bub=Math.random()<.35;p.r=p.bub?2+z*5:.8+z*1.6;p.vy=p.bub?-(.4+z*.9):-.05-Math.random()*.12}
+  else if(kind==='flake'){p.r=1+z*2.6;p.vy=.4+z*.9;if(!anyY)p.y=-10}
+  else if(kind==='dust'){p.r=.7+z*1.4;p.vy=-.05;p.vx=-(.6+z*1.8)}
+  else{p.r=.7+z*1.5;p.vy=-.02;p.vx=.3+z*.8}
+  return p}
+function fxLoop(now){if(!FX.on)return;FX.raf=requestAnimationFrame(fxLoop);const c=$('fx'),g=c.getContext('2d');if(!FX.W)fxReset();
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,W=FX.W,H=FX.H,kind=FX.cfg[st.w].kind;
+  /* how far the camera moved this frame, in screen pixels */
+  const sc=H/(VB[3]||600),dy=FX.last?(VB[1]-FX.last[1])*sc:0,dx=FX.last?(VB[0]-FX.last[0])*sc:0;FX.last=VB.slice();
+  g.setTransform(FX.dpr,0,0,FX.dpr,0,0);g.clearRect(0,0,W,H);
+  if(!RM)for(const p of FX.P){p.ph+=.02;p.y+=p.vy-dy*(.6+p.z*.8);p.x+=(p.vx||0)+Math.sin(p.ph)*(kind==='sea'&&p.bub?.5:.15)-dx*(.6+p.z*.8);
+    if(p.y<-20||p.y>H+20||p.x<-20||p.x>W+20){Object.assign(p,fxNew(kind,false));if(dy<0||kind==='flake')p.y=kind==='flake'&&dy>=0?-10:p.y;if(dy<-.5){p.y=-10}if(kind==='dust'||kind==='sand'){p.x=kind==='dust'?W+10:-10;p.y=Math.random()*H}}}
+  for(const p of FX.P){const a=kind==='sea'?(p.bub?.55:.35)*p.z+.1:kind==='flake'?.9:.35*p.z+.1;g.globalAlpha=Math.min(1,a);
+    if(kind==='sea'&&p.bub){g.strokeStyle='#fbfbf4';g.lineWidth=1.2;g.beginPath();g.arc(p.x,p.y,p.r,0,6.283);g.stroke()}
+    else if(kind==='dust'){g.strokeStyle='#fbfbf4';g.lineWidth=p.r;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x+8+p.z*14,p.y+1);g.stroke()}
+    else{const deep=kind==='sea'&&FX.deep>.45;g.fillStyle=kind==='sand'?'#f5eea4':deep?'#a8f0ff':'#fbfbf4';if(deep){g.shadowColor='#75cfe7';g.shadowBlur=6+p.z*8}g.beginPath();g.arc(p.x,p.y,p.r*(deep?1.2:1),0,6.283);g.fill();g.shadowBlur=0}}
+  g.globalAlpha=1;
+  /* light and gauge follow the camera, not the step, so they change smoothly while you travel */
+  const sv=$('scene').querySelector('svg'),mk=$('mk'),mm=mk?new DOMMatrixReadOnly(getComputedStyle(mk).transform):null,my=mm?mm.f:0,PT=PTS[st.w],y0=PT[0][1],y5=PT[5][1];
+  const mf=Math.max(0,Math.min(1,(my-y0)/(y5-y0)));FX.mf=mf;
+  if(st.w==='sea'){const d=mf;$('tint').style.backgroundColor=`rgba(5,10,20,${(Math.pow(d,1.3)*.86).toFixed(3)})`;gauge(Math.round(d*30)+' m',FX.travel?'descending…':'Depth',d,false);seaLife(g,d,sc)}
+  else if(st.w==='summit'){const h=mf;$('tint').style.backgroundColor=`rgba(${Math.round(40+215*h)},${Math.round(52+110*h)},${Math.round(96-10*h)},${(.34-.24*h).toFixed(3)})`;gauge('',FX.travel?'climbing…':'Altitude',h,true)}
+  else{$('tint').style.backgroundColor='transparent';$('gauge').innerHTML=''}
+  /* the body moves too: a slow float underwater, steps on the climb, bumps on the dunes, a sway on the lift */
+  if(sv&&!RM){const tr=FX.travel,k=tr?Math.min(1,(now-tr.t0)/tr.D):0,on=tr&&k<1,t=now/1000;let ty=0,rot=0;
+    if(st.w==='sea'){ty=Math.sin(t*1.1)*5;rot=Math.sin(t*.7)*.35}
+    else if(st.w==='summit'&&on){ty=-Math.abs(Math.sin(k*Math.PI*9))*7*Math.sin(k*Math.PI)}
+    else if(st.w==='sand'&&on){ty=(Math.sin(k*90)+Math.sin(k*53))*2.2*Math.sin(k*Math.PI)}
+    else if(st.w==='snow'){rot=Math.sin(t*.9)*.25}
+    sv.style.transform=`translateY(${ty.toFixed(2)}px) rotate(${rot.toFixed(3)}deg)`}}
+/* Sea life lives in the world, not on the glass: fish near the top, glowing jellyfish deep down, so you pass them as you sink */
+const LIFE=[{t:'f',x:180,y:210,s:1,v:.35,c:'#ed5f5f'},{t:'f',x:720,y:260,s:.8,v:-.28,c:'#f5eea4'},{t:'f',x:420,y:330,s:1.2,v:.22,c:'#ed5f5f'},{t:'f',x:860,y:380,s:.7,v:-.4,c:'#f5eea4'},
+ {t:'j',x:300,y:450,s:1,v:.05},{t:'j',x:640,y:520,s:1.3,v:-.04},{t:'j',x:520,y:610,s:.9,v:.06},{t:'j',x:200,y:640,s:1.1,v:-.05},{t:'f',x:780,y:560,s:.9,v:-.3,c:'#75cfe7'}];
+function seaLife(g,d,sc){FX.deep=d;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,t=performance.now()/1000;
+  for(const a of LIFE){if(!RM){a.x+=a.v;if(a.x>1060)a.x=-60;if(a.x<-60)a.x=1060}
+    const X=(a.x-VB[0])*sc,Y=(a.y-VB[1]+Math.sin(t*.8+a.x)*6)*sc,S=a.s*sc*1.4;if(Y<-80||Y>FX.H+80)continue;g.save();g.translate(X,Y);
+    if(a.t==='f'){g.scale(a.v<0?-S:S,S);g.globalAlpha=.9;g.fillStyle=a.c;g.beginPath();g.ellipse(0,0,14,6,0,0,6.283);g.fill();g.beginPath();g.moveTo(-12,0);g.lineTo(-22,-7);g.lineTo(-22,7);g.closePath();g.fill();g.fillStyle='#482813';g.beginPath();g.arc(7,-1.5,1.6,0,6.283);g.fill()}
+    else{const pulse=1+Math.sin(t*2+a.x)*.08;g.scale(S*pulse,S/pulse);g.globalAlpha=.25+d*.6;g.shadowColor='#a8f0ff';g.shadowBlur=18*d;g.fillStyle='#d7eff3';g.beginPath();g.arc(0,0,12,Math.PI,0);g.closePath();g.fill();
+      g.strokeStyle='#d7eff3';g.lineWidth=1.4;for(let k=-2;k<=2;k++){g.beginPath();g.moveTo(k*4,0);g.quadraticCurveTo(k*4+Math.sin(t*2+k)*4,10,k*4,22);g.stroke()}}
+    g.restore()}g.globalAlpha=1;g.shadowBlur=0}
+/* ---------- Sound: made live in the browser (Web Audio), no files ----------
+   Sea: a low underwater hum that darkens with depth, plus bubbles. Summit: wind, and footsteps while you climb.
+   Sand: wind, and an engine rumble while the car moves. Snow: soft wind. A chime for a right answer.
+   Browsers only allow sound after a tap, so it starts with your first tap in the world. The button mutes it. */
+const SND={on:true,ctx:null,nodes:null};try{SND.on=localStorage.getItem('hj-quiz-sound')!=='off'}catch(e){}
+function sndInit(){if(SND.ctx||!SND.on)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const c=SND.ctx=new AC();
+  const len=c.sampleRate*3,buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=last*3.5}
+  const src=c.createBufferSource();src.buffer=buf;src.loop=true;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=600;const g=c.createGain();g.gain.value=0;
+  const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=.15;lg.gain.value=180;lfo.connect(lg);lg.connect(f.frequency);lfo.start();
+  const eng=c.createOscillator();eng.type='sawtooth';eng.frequency.value=48;const ef=c.createBiquadFilter();ef.type='lowpass';ef.frequency.value=180;const eg=c.createGain();eg.gain.value=0;eng.connect(ef);ef.connect(eg);eg.connect(c.destination);eng.start();
+  src.connect(f);f.connect(g);g.connect(c.destination);src.start();SND.nodes={f,g,eg,eng};sndTick()}
+function sndTick(){const c=SND.ctx;if(!c)return;requestAnimationFrame(sndTick);const n=SND.nodes,live=SND.on&&isFull(),t=c.currentTime,mf=FX.mf||0,mv=!!FX.travel;
+  let vol=0,cut=600,eng=0;if(live){if(st.w==='sea'){vol=.5;cut=900-mf*700}else if(st.w==='summit'){vol=.22+mf*.18;cut=1400+mf*900}else if(st.w==='sand'){vol=.16;cut=1200;eng=mv?.09:0}else{vol=.14;cut=1800}}
+  n.g.gain.setTargetAtTime(vol,t,.4);n.f.frequency.setTargetAtTime(cut,t,.5);n.eg.gain.setTargetAtTime(eng,t,.15);n.eng.frequency.setTargetAtTime(mv?62:44,t,.3);
+  if(live&&!document.hidden){const r=Math.random();if(st.w==='sea'&&r<(mv?.09:.018))blip(700+Math.random()*900,.05,.08);
+    if(st.w==='summit'&&mv){const k=(performance.now()-FX.travel.t0)/FX.travel.D,step=Math.floor(k*9);if(step!==SND.step&&k<1){SND.step=step;thud()}}}}
+function blip(fr,dur,vol){const c=SND.ctx;if(!c||!SND.on)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type='sine';o.frequency.setValueAtTime(fr,t);o.frequency.exponentialRampToValueAtTime(fr*2.2,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.02)}
+function thud(){const c=SND.ctx;if(!c||!SND.on)return;const o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter(),t=c.currentTime;o.type='triangle';o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(55,t+.12);f.type='lowpass';f.frequency.value=300;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(f);f.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.2)}
+function chime(ok){const c=SND.ctx;if(!c||!SND.on)return;const t=c.currentTime;(ok?[659,988]:[330,247]).forEach((fr,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=ok?'sine':'triangle';o.frequency.value=fr;g.gain.setValueAtTime(0,t+i*.12);g.gain.linearRampToValueAtTime(ok?.18:.1,t+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.12+.6);o.connect(g);g.connect(c.destination);o.start(t+i*.12);o.stop(t+i*.12+.7)})}
+function sndSet(on){SND.on=on;try{localStorage.setItem('hj-quiz-sound',on?'on':'off')}catch(e){}$('snd').setAttribute('aria-pressed',on);if(on){sndInit();if(SND.ctx&&SND.ctx.state==='suspended')SND.ctx.resume()}}
+document.addEventListener('pointerdown',()=>{if(SND.on&&isFull()){sndInit();if(SND.ctx&&SND.ctx.state==='suspended')SND.ctx.resume()}},{capture:true});
+function gauge(v,label,f,up){const G=$('gauge'),key=v+'|'+label;if(G.dataset.v!==key){G.dataset.v=key;G.innerHTML=`<span>${label}</span>${v?`<b>${esc(v)}</b>`:''}<i></i>`}G.classList.toggle('up',up);G.style.setProperty('--g',f.toFixed(3))}
+function fxStart(){FX.on=true;FX.W=0;cancelAnimationFrame(FX.raf);FX.raf=requestAnimationFrame(fxLoop)}
+function fxStop(){FX.on=false;cancelAnimationFrame(FX.raf);const c=$('fx');if(c)c.getContext('2d').clearRect(0,0,c.width,c.height);const sv=$('scene').querySelector('svg');if(sv)sv.style.transform=''}
+addEventListener('resize',()=>{if(FX.on)FX.W=0});
 const isFull=()=>document.documentElement.classList.contains('full');
 function enter(){if(EMBED&&!/[?&]enter=1/.test(location.search)&&parent!==window){tell({open:st.w});return}
-  document.documentElement.classList.add('full');tell({full:true});card();cardSide();requestAnimationFrame(()=>{cam(true);const o=$('card').querySelector('.opt,[data-next],.btn');if(o)o.focus({preventScroll:true})})}
-function leave(){document.documentElement.classList.remove('full');tell({full:false});cam(false);const b=$('scene').querySelector('.enter');if(b)b.focus({preventScroll:true})}
+  document.documentElement.classList.add('full');tell({full:true});card();cardSide();fxStart();requestAnimationFrame(()=>{cam(true);const o=$('card').querySelector('.opt,[data-next],.btn');if(o)o.focus({preventScroll:true})})}
+function leave(){fxStop();document.documentElement.classList.remove('full');tell({full:false});cam(false);const b=$('scene').querySelector('.enter');if(b)b.focus({preventScroll:true})}
 function drawScene(){
   const w=st.w;
   VB=[0,0,1000,600];
@@ -281,14 +373,14 @@ function drawScene(){
 }
 function move(){
   const w=st.w,s=st.score,p=PTS[w][s],t=s/5;
-  $('mk').style.transform=`translate(${p[0]}px,${p[1]}px)`;
+  const TD=TRAVEL();$('mk').style.transition=`transform ${TD||900}ms cubic-bezier(.45,0,.25,1)`;$('mk').style.transform=`translate(${p[0]}px,${p[1]}px)`;
   const label=PLAY[w].steps[s],lw=label.length*10.5+26,up=w==='sea'?-70:-86;
   $('tag').innerHTML=`<g transform="translate(${-lw/2},${up}) rotate(-3 ${lw/2} 16)"><rect width="${lw}" height="32" rx="9" fill="#ebebdc" stroke="#482813" stroke-width="2.5"/><text x="${lw/2}" y="22" text-anchor="middle" fill="#482813">${esc(label)}</text></g>`;
   const set=(id,v)=>{const e=$(id);if(e)e.setAttribute('opacity',v)};
   if(w==='sand'){set('night',(t<.45?0:(t-.45)/.55*.85).toFixed(2));set('stars',t>.5?((t-.5)*2).toFixed(2):0);set('sun',(1-t).toFixed(2));set('fire',(.25+t*.75).toFixed(2))}
   if(w==='summit'){const sun=$('sun');if(sun)sun.style.transform=`translate(790px,${430-t*300}px)`;set('flag',s===5?1:0)}
   if(w==='snow'){set('win',(.35+t*.65).toFixed(2));set('smoke',s>=4?.9:0)}
-  requestAnimationFrame(()=>cam(true));
+  requestAnimationFrame(()=>cam(true,TD||900));
   $('badge').innerHTML=`<b>${s}/5</b><span>${esc(PLAY[w].label)}</span>`;
 }
 function card(){
@@ -328,17 +420,18 @@ function cardSide(){const c=$('card'),wide=innerWidth>820&&innerWidth>innerHeigh
 function advance(){if(st.busy)return;st.busy=true;const c=$('card'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,moved=st.score!==st.shown;
   const swap=()=>{st.i++;st.picked=null;st.opts=[];card();cardSide();c.classList.add('pre');c.classList.remove('out');c.scrollTop=0;
     if(moved){move();st.shown=st.score;const bd=$('badge');bd.classList.add('bump');setTimeout(()=>bd.classList.remove('bump'),520)}
-    c.getBoundingClientRect();setTimeout(()=>{c.classList.remove('pre');st.busy=false;const o=c.querySelector('.opt,[data-next],.btn');if(o)o.focus({preventScroll:true})},RM?0:(moved?620:220))};
+    c.getBoundingClientRect();setTimeout(()=>{c.classList.remove('pre');st.busy=false;const o=c.querySelector('.opt,[data-next],.btn');if(o)o.focus({preventScroll:true})},RM?0:(moved?Math.round(TRAVEL()*.8):220))};
   if(RM||!isFull()){swap();return}
   c.classList.add('out');setTimeout(swap,330)}
-function pick(w){st.w=w;st.i=0;st.score=0;st.shown=0;st.busy=false;st.picked=null;st.opts=[];$('card').classList.remove('out','pre','is-end');try{history.replaceState(null,'','#'+w)}catch(e){}worlds();drawScene();card()}
+function pick(w){st.w=w;st.i=0;st.score=0;st.shown=0;st.busy=false;st.picked=null;st.opts=[];$('card').classList.remove('out','pre','is-end');try{history.replaceState(null,'','#'+w)}catch(e){}worlds();drawScene();card();if(FX.on)FX.W=0;const sb=$('snd');if(sb)sb.setAttribute('aria-pressed',SND.on)}
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.w){const was=isFull();pick(b.dataset.w);if(!was)enter();return}
   if(b.dataset.enter){enter();return}
   if(b.dataset.leave){leave();return}
-  if(b.dataset.o!==undefined&&st.picked===null&&!st.busy){st.picked=+b.dataset.o;if(st.opts[st.picked].ok){st.score++;st.moved=false}card();return}
+  if(b.dataset.snd){sndSet(!SND.on);return}
+  if(b.dataset.o!==undefined&&st.picked===null&&!st.busy){st.picked=+b.dataset.o;const ok=st.opts[st.picked].ok;if(ok){st.score++;st.moved=false}chime(ok);card();return}
   if(b.dataset.next){advance();return}
   if(b.dataset.trips){tell({go:'trips-'+b.dataset.trips});return}
   if(b.dataset.again){pick(st.w)}
