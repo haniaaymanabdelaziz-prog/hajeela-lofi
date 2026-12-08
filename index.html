@@ -3123,7 +3123,7 @@ const TRIPS=[
  {id:'dahab',w:'sea',dest:'dahab',b:'Classic',t:'Dahab reef & desert weekend',kind:'weekend',dur:3,lvl:2,m:[2,2,4,2],price:6900,av:'live',dep:true,exps:['snorkelling','diving','camping'],dates:[D('Thu 10 Dec',9),D('Thu 14 Jan',14)],mo:['Dec','Jan']},
  {id:'marsa-alam',w:'sea',dest:'marsa-alam',b:'Adventurer',t:'Marsa Alam first-dive weekend',kind:'weekend',dur:4,lvl:4,m:[3,4,5,2],price:9500,av:'request',dep:true,exps:['diving','boat'],dates:[D('Wed 9 Dec',null),D('Wed 13 Jan',null)],mo:['Dec','Jan']},
  {id:'hurghada',w:'sea',dest:'hurghada',b:'Classic',t:'Hurghada boat weekend',kind:'weekend',dur:3,lvl:2,m:[1,2,4,1],price:6400,av:'live',dep:false,exps:['boat','snorkelling'],dates:[D('Thu 10 Dec',4),D('Thu 28 Jan',16)],mo:['Dec','Jan']},
- {id:'fayoum-day',w:'sand',dest:'fayoum',b:'Classic',t:'New Year\'s Bedouin party in Fayoum',kind:'weekend',dur:2,lvl:2,m:[3,3,0,1],price:4900,av:'live',dep:false,exps:['sandboarding','stargazing','culture'],dates:[D('Thu 31 Dec',20)],mo:['Dec']},
+ {id:'fayoum-day',w:'sand',dest:'fayoum',b:'Classic',t:'New Year\'s Bedouin party in Fayoum',kind:'weekend',dur:2,lvl:2,m:[3,3,0,1],price:4900,opts:[['Camp in the desert',4900],['A room in Tunis Village',6490]],av:'live',dep:false,exps:['sandboarding','stargazing','camping','culture'],dates:[D('Thu 31 Dec',20)],mo:['Dec']},
  {id:'fayoum-jan',w:'sand',dest:'fayoum',b:'Classic',t:'Fayoum day trip',kind:'day',dur:1,lvl:2,m:[3,3,0,1],price:3300,av:'live',dep:false,exps:['sandboarding','stargazing','culture'],dates:[D('Fri 8 Jan',20),D('Fri 29 Jan',20)],mo:['Jan']},
  {id:'aswan-eid',w:'sand',dest:'aswan',b:'Classic',t:'Eid in Aswan',kind:'long',dur:4,lvl:2,m:[2,3,2,3],price:16900,av:'live',dep:false,exps:['boat','culture'],dates:[D('Wed 10 Mar',20)],mo:['Mar']},
  {id:'white-desert',w:'sand',dest:'white-desert',b:'Uncharted',t:'White Desert camp night',kind:'weekend',dur:2,lvl:3,m:[2,3,0,4],price:4200,av:'request',dep:false,exps:['camping','stargazing'],dates:[D('Thu 3 Dec',null),D('Thu 7 Jan',null)],mo:['Dec','Jan']},
@@ -3147,12 +3147,12 @@ const TRIPX={'fayoum-jan':{
     ['Afternoon','The Fayoum lakes, then a 4x4 safari into the desert. Sandboarding as the sun goes down.','img/trips/fayoum-day/dune-ridge.jpg'],
     ['Evening','Dinner in the desert, a bonfire with marshmallows, and the stars. Then back to Cairo.','img/trips/fayoum-day/tea-by-the-fire.jpg']]},
 'fayoum-day':{
-  pop:['Sandboarding at sunset','A Bedouin party in the desert at midnight','A night in Tunis Village'],
-  stay:'One night in Tunis Village.',nights:'1 night',
+  pop:['Sandboarding at sunset','A Bedouin party in the desert at midnight','Camp in the desert, or sleep in Tunis Village'],
+  stay:'One night: camp in the desert for 4,900 EGP, or a room in Tunis Village for 6,490 EGP.',nights:'1 night',
   add:[['An hour on a quad bike',600],['Your pot fired and delivered',250]],
   exp:[['Thu 31 Dec · Morning','We leave Cairo at 8 am. Breakfast at 11 in Tunis Village, and pottery if you would like to try the wheel.','img/trips/fayoum/my-first-pot.jpg'],
     ['Thu 31 Dec · Afternoon','The Fayoum lakes, then 4x4s out into the desert. Sandboarding as the sun goes down.','img/trips/fayoum-day/4x4s-on-the-ridge.jpg'],
-    ['Thu 31 Dec · Night','Dinner in the desert, a bonfire with marshmallows, and the stars. Then a Bedouin party in the desert to count down to midnight together. 4x4s take us back to Tunis Village to sleep.','img/trips/fayoum-day/fire-torches.jpg'],
+    ['Thu 31 Dec · Night','Dinner in the desert, a bonfire with marshmallows, and the stars. Then a Bedouin party in the desert to count down to midnight together. Then sleep at camp in the desert, or 4x4s take you back to Tunis Village.','img/trips/fayoum-day/fire-torches.jpg'],
     ['Fri 1 Jan · Morning','The first sunrise of the year, breakfast, and we head back to Cairo at 11 am.','img/trips/fayoum/breakfast-table.jpg']]},
 'aswan-eid':{
   pop:['Philae Temple, with an optional kayak around the island','The temples of Ramses II and Queen Nefertari at Abu Simbel','The Nubian village, by boat on the Nile'],
@@ -3162,7 +3162,7 @@ const TRIPX={'fayoum-jan':{
     ['Day 2 · The High Dam and the old city','The High Dam, the Egyptian-Russian Friendship Monument for the view, the Nubian Museum, and the Unfinished Obelisk. Then a walk through Aswan market and lunch at El Dokka. An early night before Abu Simbel.','img/trips/aswan/high-dam-monument.jpg'],
     ['Day 3 · Abu Simbel and Heissa Island','An early start to Abu Simbel and the great temples of Ramses II and Queen Nefertari. Back to the hotel to rest, then out to Heissa Island, home to one of the oldest Nubian villages, for sunset.'],
     ['Day 4 · The Nile and Nubia','A day on the Nile by boat: the gardens of Botanical Island, the Tombs of the Nobles, and the colourful Nubian village. Then home, with Aswan still on your mind.','img/trips/aswan/nubian-house-walls.jpg']]}};
-const TONE={'fayoum-day':'Pottery in Tunis Village, the Fayoum lakes, 4x4s and sandboarding at sunset, then a Bedouin party in the desert to count down to midnight. We sleep in Tunis Village and head home on New Year\'s Day.','aswan-eid':'Four days in Aswan over Eid: Philae Temple, the temples of Abu Simbel, sunset on Heissa Island, and a Nile boat to the Nubian village.','fayoum-jan':'Breakfast in Tunis Village, the Fayoum lakes, a 4x4 safari and sandboarding at sunset, then dinner in the desert, a bonfire and the stars.'};
+const TONE={'fayoum-day':'Pottery in Tunis Village, the Fayoum lakes, 4x4s and sandboarding at sunset, then a Bedouin party in the desert to count down to midnight. Sleep at camp in the desert or in Tunis Village, and head home on New Year\'s Day.','aswan-eid':'Four days in Aswan over Eid: Philae Temple, the temples of Abu Simbel, sunset on Heissa Island, and a Nile boat to the Nubian village.','fayoum-jan':'Breakfast in Tunis Village, the Fayoum lakes, a 4x4 safari and sandboarding at sunset, then dinner in the desert, a bonfire and the stars.'};
 const CPI=["<path fill=\"currentColor\" d=\"M50 86C40 79 14 62 12 39C10 22 22 11 35 13C43 14 48 20 50 27C53 18 60 11 70 11C84 12 92 25 89 41C86 61 61 78 50 86Z\"/>", "<path fill=\"currentColor\" d=\"M34 15C41 15 46 21 46 27C46 34 40 39 34 39C27 39 22 33 22 27C22 20 28 15 34 15Z\"/><path fill=\"currentColor\" d=\"M12 86C11 68 18 46 34 45C49 44 57 64 56 86C50 89 18 89 12 86Z\"/><path fill=\"currentColor\" d=\"M70 26C76 26 80 31 80 36C80 42 75 46 70 46C64 46 60 41 60 36C60 30 65 26 70 26Z\"/><path fill=\"currentColor\" d=\"M58 86C58 72 62 53 71 52C81 51 89 69 89 86C82 89 64 89 58 86Z\"/>", "<path fill=\"currentColor\" d=\"M51 11C66 11 77 23 76 39C75 55 63 66 50 68C37 67 25 56 24 40C24 24 36 11 51 11Z\"/><path fill=\"currentColor\" d=\"M44 69C47 67 53 67 56 69C55 73 52 76 50 77C48 76 45 73 44 69Z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"5\" d=\"M50 78C43 84 57 88 50 95\"/>", "<path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M50 92C43 81 20 63 21 40C22 22 35 9 51 10C67 11 79 24 78 41C77 63 57 80 50 92ZM50 29C44 29 40 34 40 40C40 46 45 50 50 50C56 50 60 46 60 40C60 34 56 29 50 29Z\"/>", "<path fill=\"currentColor\" d=\"M16 79C16 73 30 70 46 70C62 70 76 73 76 79C76 86 62 90 46 90C30 90 16 86 16 79Z\"/><path fill=\"currentColor\" d=\"M20 62C20 56 33 53 47 53C61 53 72 56 72 62C72 68 61 71 47 71C33 71 20 68 20 62Z\" transform=\"translate(-1 -2)\"/><path fill=\"currentColor\" d=\"M18 45C18 39 31 36 45 36C59 36 70 39 70 45C70 51 59 54 45 54C31 54 18 51 18 45Z\" transform=\"translate(3 -4)\"/><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M78 8C88 8 95 16 95 26C95 36 88 43 78 43C68 43 61 36 61 26C61 16 68 8 78 8ZM78 17C73 17 70 21 70 26C70 31 73 35 78 35C83 35 86 31 86 26C86 21 83 17 78 17Z\"/>"];
 const byId=id=>TRIPS.find(x=>x.id===id);
 const destOf=id=>DESTS.find(d=>d.id===id);
@@ -4006,7 +4006,7 @@ V.book=(id)=>{
   const t=byId(id)||TRIPS[0],b=state.bk,av=availOf(t);const an=b.anim||'';b.anim=null;
   const live=false;
   const labels=['Your trip','Travellers','Preferences','Review and send','Done'];
-  const price=t.price,sub=price*b.n,dep=Math.round(sub*.3);
+  const price=t.opts?t.opts[b.opt||0][1]:t.price,sub=price*b.n,dep=Math.round(sub*.3);
   const payNow=b.mode==='deposit'?dep:sub;
   const er=b.err||{};const fe=k=>er[k]?`<span class="ferr" id="${k}-e" role="alert">${er[k]}</span>`:'';
   const ai=k=>er[k]?`aria-invalid="true" aria-describedby="${k}-e"`:'';
@@ -4015,7 +4015,7 @@ V.book=(id)=>{
   const dietNames=i=>{const a=(b.diet||{})[i]||[];return a.length?a.join(', '):'None noted'};
   const ids=Object.values(b.ids||{});const idU=ids.filter(x=>x==='up').length,idL=ids.filter(x=>x==='link').length,idMiss=b.n-idU-idL;
   const sum=b.dep!=null?`<aside class="bk-sum" aria-label="Your trip"><span class="eyebrow">Your trip</span><h2 class="bk-st">${esc(t.t)}</h2><dl>
-    <div><dt>Departure</dt><dd>${t.dates[b.dep].d}</dd></div><div><dt>Duration</dt><dd>${t.dur===1?'1 day':t.dur+' days'}</dd></div><div><dt>Travellers</dt><dd>${b.n}</dd></div>
+    <div><dt>Departure</dt><dd>${t.dates[b.dep].d}</dd></div><div><dt>Duration</dt><dd>${t.dur===1?'1 day':t.dur+' days'}</dd></div><div><dt>Travellers</dt><dd>${b.n}</dd></div>${t.opts?`<div><dt>Stay</dt><dd>${t.opts[b.opt||0][0]}</dd></div>`:''}
     <div><dt>${b.n} × ${money(price)}</dt><dd>${money(sub)}</dd></div>
     <div class="tot"><dt>Estimated total</dt><dd>${money(sub)}</dd></div>
     ${live&&depositOK(t)&&b.step>=4?`<div><dt>Due today</dt><dd>${money(payNow)}</dd></div>${b.mode==='deposit'?`<div><dt>Balance, 14 days before</dt><dd>${money(sub-dep)}</dd></div>`:''}`:''}</dl>
@@ -4023,6 +4023,7 @@ V.book=(id)=>{
   let body='';
   if(b.step===1)body=`<header class="bk-q"><h2>Choose your departure.</h2><p class="muted">Pick a date and tell us how many of you are coming. We check availability and get back to you. Nothing is paid on the website.</p></header>
     <div class="bk-rows" role="radiogroup" aria-label="Departures">${t.dates.map((x,i)=>{const full=live&&x.left===0;return `<button class="bk-row ${b.dep===i?'on':''}" role="radio" aria-checked="${b.dep===i}" data-bdep="${i}" ${full?'disabled':''}><i aria-hidden="true"></i><b>${x.d}</b><span>${dst(x)}</span><span class="mono">${money(price)}</span></button>`}).join('')}</div>
+    ${t.opts?`<div class="bk-q" style="margin-top:var(--sp3)"><b>Where do you want to sleep?</b></div><div class="bk-rows" role="radiogroup" aria-label="Where you sleep">${t.opts.map((o,i)=>`<button class="bk-row ${(b.opt||0)===i?'on':''}" role="radio" aria-checked="${(b.opt||0)===i}" data-bopt="${i}"><i aria-hidden="true"></i><b>${o[0]}</b><span></span><span class="mono">${money(o[1])}</span></button>`).join('')}</div>`:''}
     ${t.dates.some(x=>live&&x.left===0)?'<p class="small muted">The fully booked date has a waitlist: we message you if a place opens up.</p>':''}
     <div class="bk-count"><div><b>How many travellers?</b><span class="small muted">${b.dep!=null?b.n+' × '+money(price).replace(/<[^>]+>/g,'')+' = '+money(sub).replace(/<[^>]+>/g,''):'Choose a date to see the price'}</span></div><div class="counter"><button data-bn="-1" aria-label="Fewer travellers">−</button><output aria-live="polite">${b.n}</output><button data-bn="1" aria-label="More travellers">+</button></div></div>
     ${er.dep?`<span class="ferr" role="alert">${er.dep}</span>`:''}`;
@@ -4961,6 +4962,7 @@ document.addEventListener('click',e=>{
   const b=state.bk;
   if(d.bid!=null){const [i,v]=d.bid.split(':');b.ids=b.ids||{};b.ids[i]=v||null;keepInputs(rerender);return}
   if(d.bdiet){const k=d.bdiet.indexOf(':'),i=d.bdiet.slice(0,k),x=d.bdiet.slice(k+1);b.diet=b.diet||{};let a=b.diet[i]||[];if(x==='No restrictions')a=a.includes(x)?[]:[x];else{a=a.filter(y=>y!=='No restrictions');a=a.includes(x)?a.filter(y=>y!==x):a.concat(x)}b.diet[i]=a;keepInputs(rerender);return}
+  if(d.bopt!=null){b.opt=+d.bopt;rerender();return}
   if(d.bdep!=null){b.dep=+d.bdep;if(b.err)b.err=null;rerender();return}
   if(d.bn){b.n=Math.max(1,Math.min(10,b.n+ +d.bn));rerender();return}
   if(d.bmode){b.mode=d.bmode;rerender();return}
@@ -4971,7 +4973,7 @@ document.addEventListener('click',e=>{
   if(d.sendreq){if(b.busy)return;b.terms=!!($('#terms')&&$('#terms').checked);if(!b.terms){b.err={terms:'Please tick the box to send your request.'};rerender();const f=document.getElementById('terms');if(f)f.focus();return}
     const t=byId(b.id),fv=state.fv||{},note=val('bnote');(state.fv=state.fv||{}).bnote=note;b.ref=b.ref||newRef();
     const trav=Array.from({length:b.n},(_,i)=>i?[(fv['tn'+i]||'Traveller '+(i+1))+(fv['tp'+i]?' · '+fv['tp'+i]:'')+(fv['ta'+i]?' · '+fv['ta'+i]:''),(b.diet&&b.diet[i]||[]).join(', ')||'No dietary notes']:[(fv.ln||'')+' (lead)',(b.diet&&b.diet[0]||[]).join(', ')||'No dietary notes']);
-    const rows=[['Request reference',b.ref],['Trip',t.t],['Departure',t.dates[b.dep].d],['Travellers',b.n],['Price shown','From '+t.price.toLocaleString()+' EGP per person · estimated total '+(t.price*b.n).toLocaleString()+' EGP'],['Lead traveller',fv.ln||''],['Email',fv.le||''],['Phone',fv.lp||''],['Pickup',fv.lpk||'Tagamoa'],['Trip updates on WhatsApp',b.wa!==false?'Yes':'No']].concat(trav.map((x,i)=>['Traveller '+(i+1),x[0]+' · '+x[1]])).concat([['Note',note||'None']]);
+    const rows=[['Request reference',b.ref],['Trip',t.t],['Departure',t.dates[b.dep].d],['Travellers',b.n]].concat(t.opts?[['Stay',t.opts[b.opt||0][0]]]:[]).concat([['Price shown',(t.opts?t.opts[b.opt||0][1]:t.price).toLocaleString()+' EGP per person · estimated total '+((t.opts?t.opts[b.opt||0][1]:t.price)*b.n).toLocaleString()+' EGP'],['Lead traveller',fv.ln||''],['Email',fv.le||''],['Phone',fv.lp||''],['Pickup',fv.lpk||'Tagamoa'],['Trip updates on WhatsApp',b.wa!==false?'Yes':'No']]).concat(trav.map((x,i)=>['Traveller '+(i+1),x[0]+' · '+x[1]])).concat([['Note',note||'None']]);
     b.busy=true;b.sendErr=false;keepInputs(rerender);
     sendRequest('booking','Booking request: '+t.t+' · '+t.dates[b.dep].d,rows,{name:fv.ln,email:fv.le,phone:fv.lp})
       .then(()=>{b.busy=false;b.status='request';b.step=5;b.err=null;rerender();scrollTo({top:0,behavior:'smooth'})})
