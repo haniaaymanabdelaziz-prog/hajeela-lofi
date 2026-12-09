@@ -2960,6 +2960,8 @@ html:not(.over-hero) .nav{background:rgba(244,244,234,.96)!important;border-bott
 @media (max-width:760px){.tx-gal{grid-template-columns:1fr!important;grid-auto-rows:auto!important}
  .tx-gal figure,.tx-gal .g0,.tx-gal .g1,.tx-gal .g2,.tx-gal .g3,.tx-gal .g4,.tx-gal .g5{grid-column:1!important;grid-row:auto!important;aspect-ratio:4/3}
  .tx-gal .g0{aspect-ratio:4/5}}
+svg.hb-stk{width:clamp(150px,16vw,230px)!important}
+@media(max-width:640px){svg.hb-stk{width:120px!important}}
 </style>
 </head>
 <body>
@@ -4340,7 +4342,7 @@ V.world=()=>`
 <section class="sec"><div class="sec-head"><div class="stack"><h2>From the road</h2></div><div class="row"><button class="btn ghost sm" data-go="favs">Hajeela favs</button><button class="btn sm" data-go="reads">All stories</button></div></div><div class="grid g3">${READS.slice(4,7).map(readCard).join('')}</div></section>
 ${homeFavs()}
 ${homeJournal()}
-<section class="sec"><button class="hostband" data-host="1" aria-haspopup="dialog">${stkSvg('meet-me-out-there','hb-stk')}<span class="hb-k">Host with us <span class="hb-st">No open roles right now</span></span><span class="hb-t">No open roles at the moment, but we're always happy to meet interesting people who share our love for exploring.</span><span class="hb-s">Whether you're a host, guide, photographer or simply have something special to bring to Hajeela, we'd love to hear from you.</span><span class="hb-go">Get in touch <i aria-hidden="true">→</i></span></button></section>`;
+<section class="sec"><button class="hostband" data-host="1" aria-haspopup="dialog">${stkSvg('better-when-shared','hb-stk')}<span class="hb-k">Host with us <span class="hb-st">No open roles right now</span></span><span class="hb-t">No open roles at the moment, but we're always happy to meet interesting people who share our love for exploring.</span><span class="hb-s">Whether you're a host, guide, photographer or simply have something special to bring to Hajeela, we'd love to hear from you.</span><span class="hb-go">Get in touch <i aria-hidden="true">→</i></span></button></section>`;
 
 /* Help */
 V.help=()=>`
