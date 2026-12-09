@@ -21,6 +21,9 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .stk{position:relative;border-radius:16px;box-shadow:0 10px 24px rgba(72,40,19,.22)}
 .stk::after{content:"";position:absolute;inset:7px;border:2px dashed currentColor;border-radius:11px;opacity:.55;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* while the character travels: only the world and the movement, no stickers */
+#title,#badge,#tag,#gauge{transition:opacity .35s ease}
+html.moving #title,html.moving #badge,html.moving #tag,html.moving #gauge{opacity:0!important;pointer-events:none}
 </style>
 </head>
 <body>
@@ -299,14 +302,14 @@ function camTarget(){const sc=$('scene'),r=sc.getBoundingClientRect();if(!r.widt
 const TRAVEL=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?0:1700;
 function cam(anim,D){const svg=$('scene').querySelector('svg');if(!svg)return;const T=camTarget();cancelAnimationFrame(raf);if(!anim||matchMedia('(prefers-reduced-motion: reduce)').matches){FX.travel=null;VB=T;svg.setAttribute('viewBox',VB.join(' '));return}
   const S=VB.slice(),t0=performance.now();D=D||900;FX.travel={t0,D};
-  const step=n=>{const k=Math.min(1,(n-t0)/D),e=D>1000?(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2):1-Math.pow(1-k,3);VB=S.map((v,i)=>v+(T[i]-v)*e);svg.setAttribute('viewBox',VB.map(v=>v.toFixed(1)).join(' '));if(k<1)raf=requestAnimationFrame(step);else FX.travel=null};raf=requestAnimationFrame(step)}
+  const step=n=>{const k=Math.min(1,(n-t0)/D),e=D>1000?(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2):1-Math.pow(1-k,3);VB=S.map((v,i)=>v+(T[i]-v)*e);const z=D>1000?1-.16*Math.sin(Math.PI*k):1,vb=[VB[0]+VB[2]*(1-z)/2,VB[1]+VB[3]*(1-z)*.55,VB[2]*z,VB[3]*z];svg.setAttribute('viewBox',vb.map(v=>v.toFixed(1)).join(' '));if(k<1)raf=requestAnimationFrame(step);else FX.travel=null};raf=requestAnimationFrame(step)}
 /* ---------- Immersion: you feel the dive and the climb ----------
    Particles live in screen space but are pushed by the camera: when the view sinks, bubbles and specks rush up past you;
    when you climb, dust falls away below. Light changes with depth (sea) or height (summit). The gauge counts as you move. */
 const FX={on:false,P:[],last:null,travel:null,raf:0,
  cfg:{sea:{n:70,kind:'sea'},summit:{n:46,kind:'dust'},sand:{n:40,kind:'sand'},snow:{n:90,kind:'flake'}}};
 const COL={a:0,from:0,to:0,t0:0,D:0,last:null};
-const isCol=()=>isFull();
+const isCol=()=>isFull()&&(st.w==='sea'||st.w==='summit'||innerWidth<=820);
 function colGo(to,D){COL.from=colNow(performance.now());COL.to=to;COL.t0=performance.now();COL.D=D||1;FX.travel=D>0?{t0:COL.t0,D}:null;if(!D)COL.a=to}
 function colNow(n){if(!COL.D||n>=COL.t0+COL.D){return COL.to}const k=(n-COL.t0)/COL.D,e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;return COL.from+(COL.to-COL.from)*e}
 const lerpC=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const rgb=c=>`rgb(${c[0]},${c[1]},${c[2]})`;
@@ -427,7 +430,7 @@ function fxNew(kind,anyY){const W=FX.W||400,H=FX.H||800,z=.3+Math.random()*.9;co
 function fxLoop(now){if(!FX.on)return;FX.raf=requestAnimationFrame(fxLoop);const c=$('fx'),g=c.getContext('2d');if(!FX.W)fxReset();
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,W=FX.W,H=FX.H,kind=FX.cfg[st.w].kind;
   /* how far the camera moved this frame, in screen pixels */
-  const COLW=isCol();document.documentElement.classList.toggle('colw',COLW);if(COLW){FX.camDY=0;drawCol(now)}
+  const COLW=isCol();document.documentElement.classList.toggle('colw',COLW);document.documentElement.classList.toggle('moving',!!FX.travel&&!RM);if(COLW){FX.camDY=0;drawCol(now)}
   const sc=H/(VB[3]||600),dy=COLW?(FX.camDY||0):FX.last?(VB[1]-FX.last[1])*sc:0,dx=COLW?0:FX.last?(VB[0]-FX.last[0])*sc:0;FX.last=VB.slice();
   g.setTransform(FX.dpr,0,0,FX.dpr,0,0);g.clearRect(0,0,W,H);
   if(!RM)for(const p of FX.P){p.ph+=.02;p.y+=p.vy-dy*(.6+p.z*.8);p.x+=(p.vx||0)+Math.sin(p.ph)*(kind==='sea'&&p.bub?.5:.15)-dx*(.6+p.z*.8);
