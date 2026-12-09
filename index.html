@@ -2923,6 +2923,8 @@ html:not(.over-hero) .nav{background:rgba(244,244,234,.96)!important;border-bott
 /* board: marshmallow clip added (10 Dec 2026) */
 @media (max-width:1000px){.memed .m-i{grid-column:1/-1;aspect-ratio:16/8!important}}
 @media (max-width:700px){.memed .m-i{aspect-ratio:4/3!important}}
+/* Ask Hajeela chat removed for now (10 Dec 2026): two boxes left */
+@media (min-width:981px){.help3{grid-template-columns:1.4fr 1fr!important}}
 </style>
 </head>
 <body>
@@ -3530,7 +3532,8 @@ function startCycle(){clearInterval(heroTimer);if(state.world||matchMedia('(pref
 
 /* ---------- Views ---------- */
 const V={};
-const HEAD={sand:['Dunes & oases','Go where it goes quiet.'],sea:['Boats & reefs','Life looks better from the water.'],summit:['Peaks & sunrises','Earn the view.'],snow:['Slopes & cedars','Cold air, warm cabins.']};
+const HEAD={sand:['Dunes & oases','Go where it goes quiet.'],sea:['Boats & reefs','Find your way to the blue.'],summit:['Peaks & sunrises','Somewhere closer to the sky.'],snow:['Slopes & cedars','Make room for a little wonder.']};
+const HEROLINE={sand:'Open landscapes, endless skies and nights under the stars.',sea:'Clear waters, warm sunshine and long days by the sea.',summit:'Open trails, fresh air and views that stretch for miles.',snow:'White landscapes, crisp mornings and cosy evenings.'};
 /* Brand stickers (from the explorer's notebook board) */
 /* Stickers from the Hajeela sticker sheet: a light touch, photos stay first */
 const STK=(n,c)=>`<img class="stk ${c}" src="img/stickers/${n}.png" alt="" aria-hidden="true" loading="lazy" draggable="false">`;
@@ -3543,7 +3546,7 @@ function heroCopy(){
     <button class="hero-film" data-scroll="memories"><span class="hplay" aria-hidden="true"><i></i></span><span>See what a trip feels like</span></button>`;
   const i=ORDER.indexOf(w)+1;
   return `<h1>${HEAD[w][1]}</h1>
-    <p class="lead">${WORLDS[w].line}</p>
+    <p class="lead">${HEROLINE[w]}</p>
     <div class="row"><button class="btn solid" data-go="trips-${w}">See ${WORLDS[w].name} trips</button><button class="btn" data-hqenter="${w}">Play ${WORLDS[w].name} quiz</button></div>`;
 }
 function heroCap(){return ''}
@@ -3946,8 +3949,8 @@ function noResults(active){
   const f=state.f,q=(f.q||'').trim(),near=nearMisses(),nr=state.nr;
   const ask=(q?'“'+q+'”'+(active.length?', ':''):'')+active.join(', ');
   return `<div class="nores reveal">
-  <div class="nores-head">${N('E','Empty state: nothing matches, so we help instead of stopping')}<h2>${q&&!active.length?`We couldn't find “${esc(q)}”.`:`We don't have that exact trip yet.`} Let's work it out together.</h2>
-    <p class="muted">That is not a dead end. Tell us what you had in mind and a real person from the team will come back with ideas, or plan it with you from scratch.</p>
+  <div class="nores-head">${N('E','Empty state: nothing matches, so we help instead of stopping')}<h2>${q&&!active.length?`We couldn't find “${esc(q)}”.`:`Can't find the trip you're looking for?`} Let's create it together.</h2>
+    <p class="muted">Have something else in mind? Tell us about it, and our team will get back to you with ideas or help plan a trip from scratch. Your next adventure starts with a conversation.</p>
     <div class="asked">${q?`<span>“${esc(q)}”</span>`:''}${active.map(a=>`<span>${a}</span>`).join('')}<button class="btn ghost sm" data-clearf="1">Start over</button></div>
   </div>
   ${near.length?`<div class="stack"><h3>Close to what you asked for</h3><div class="row" style="gap:8px 16px">${near.map(([t,why])=>`<span class="why">${esc(t.t)}: ${why}</span>`).join('')}</div><div class="lsgrid">${near.map(([t])=>tripCard(t)).join('')}</div></div>`:''}
@@ -3964,11 +3967,6 @@ function noResults(active){
       <div class="who"><i></i><span class="small"><b>The Hajeela team</b><br><span class="muted">Sun to Thu, 10 am to 6 pm</span></span></div>
       <p class="muted small">Send a message or a voice note. We will ask a couple of questions to understand what you want, then suggest something.</p>
       ${nr.call?`<span class="status neutral">Call back requested</span>`:`<div class="row"><a class="btn solid sm" href="https://wa.me/201277113337" target="_blank" rel="noopener">WhatsApp us</a><a class="btn sm" href="mailto:info@hajeela.com">Email us</a></div><p class="small muted" style="margin:0">+20 127 711 3337 · info@hajeela.com</p>`}
-    </div>
-    <div class="box" style="border-style:dashed"><div class="row between"><span class="eyebrow">Ask Hajeela</span><span class="soon">Coming later</span></div><h3>Chat it through, any time</h3>
-      <div class="chat"><p class="me">Somewhere quiet by the sea for two days in January, small budget.</p><p class="bot">Nothing on the calendar for that in January yet. I can show you a day by the sea that month, or pass this to the team to plan it with you.</p></div>
-      <div class="chat-in"><span>Type what you have in mind…</span><b>↑</b></div>
-      <p class="muted small">A future phase: an AI guide that understands plain language, suggests trips, and hands over to a person when it should.</p>
     </div>
   </div></div>
   <div class="row"><span class="mono muted">Want something fully your own?</span><button class="btn sm" data-go="create">Create your trip</button></div>
