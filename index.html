@@ -2955,11 +2955,11 @@ html:not(.over-hero) .nav{background:rgba(244,244,234,.96)!important;border-bott
       runs.push(el.animate([{transform:f(x0,y0,deg-12)},{transform:f(mx,my,deg+12)},{transform:f(x1,y1,deg-6)}],{duration:dur,delay:delay,easing:'cubic-bezier(.45,.05,.55,.95)',iterations:Infinity,fill:'both'}));
     }
   }
-  function hide(){var wait=Math.max(0,1300-(performance.now()-t0));setTimeout(function(){L.classList.add('off');setTimeout(function(){if(L.classList.contains('off')){runs.forEach(function(a){a.cancel()});runs=[];L.innerHTML=''}},500)},wait)}
+  function hide(){var wait=Math.max(0,2800-(performance.now()-t0));setTimeout(function(){L.classList.add('off');setTimeout(function(){if(L.classList.contains('off')){runs.forEach(function(a){a.cancel()});runs=[];L.innerHTML=''}},500)},wait)}
   window.hoshiLoad={show:function(){t0=performance.now();L.classList.remove('off');swarm()},hide:hide};
   swarm();
   if(document.readyState==='complete')hide();else addEventListener('load',hide);
-  setTimeout(function(){if(!L.classList.contains('off'))hide()},4000);
+  setTimeout(function(){if(!L.classList.contains('off'))hide()},6000);
 })();
 </script>
 
