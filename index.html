@@ -3188,15 +3188,15 @@ function rateBlock(t){const r=TRATE[t.id],x=expNeed(t),first=TRIPS.filter(o=>o.w
   <p class="small muted" style="margin:0">${x.line}${x.need?' No badge yet? Message us and we will talk it through'+(first?', or start here:':'.'):''}</p>
   ${x.need&&first?`<div><button class="btn sm" data-go="trip-${first.id}">${first.t}</button></div>`:''}</div>
   <span class="mono muted" style="font-size:.66rem">Illustrative scoring. Real ratings are set per trip against clear criteria.</span></div>`}
-const D=(d,left)=>({d,left});
+const D=(d,left,few)=>({d,left,few:!!few});
 const TRIPS=[
  {id:'ras-mohamed',w:'sea',dest:'ras-mohammed',b:'Classic',t:'Ras Mohammed island hopping',kind:'weekend',dur:3,lvl:3,m:[2,3,5,2],price:7900,av:'live',dep:true,exps:['snorkelling','diving','boat'],dates:[D('Thu 3 Dec',6),D('Thu 17 Dec',0),D('Thu 7 Jan',11)],mo:['Dec','Jan']},
  {id:'dahab',w:'sea',dest:'dahab',b:'Classic',t:'Dahab reef & desert weekend',kind:'weekend',dur:3,lvl:2,m:[2,2,4,2],price:6900,av:'live',dep:true,exps:['snorkelling','diving','camping'],dates:[D('Thu 10 Dec',9),D('Thu 14 Jan',14)],mo:['Dec','Jan']},
  {id:'marsa-alam',w:'sea',dest:'marsa-alam',b:'Adventurer',t:'Marsa Alam first-dive weekend',kind:'weekend',dur:4,lvl:4,m:[3,4,5,2],price:9500,av:'request',dep:true,exps:['diving','boat'],dates:[D('Wed 9 Dec',null),D('Wed 13 Jan',null)],mo:['Dec','Jan']},
  {id:'hurghada',w:'sea',dest:'hurghada',b:'Classic',t:'Hurghada boat weekend',kind:'weekend',dur:3,lvl:2,m:[1,2,4,1],price:6400,av:'live',dep:false,exps:['boat','snorkelling'],dates:[D('Thu 10 Dec',4),D('Thu 28 Jan',16)],mo:['Dec','Jan']},
- {id:'fayoum-day',w:'sand',dest:'fayoum',b:'Classic',t:'New Year\'s Bedouin party in Fayoum',kind:'weekend',dur:2,lvl:2,m:[3,3,0,1],price:4900,opts:[['Camp in the desert',4900],['A room in Tunis Village',6490]],av:'live',dep:false,exps:['sandboarding','stargazing','camping','culture'],dates:[D('Thu 31 Dec',20)],mo:['Dec']},
- {id:'fayoum-jan',w:'sand',dest:'fayoum',b:'Classic',t:'Fayoum day trip',kind:'day',dur:1,lvl:2,m:[3,3,0,1],price:3300,av:'live',dep:false,exps:['sandboarding','stargazing','culture'],dates:[D('Fri 8 Jan',20),D('Fri 29 Jan',20)],mo:['Jan']},
- {id:'aswan-eid',w:'sand',dest:'aswan',b:'Classic',t:'Eid in Aswan',kind:'long',dur:4,lvl:2,m:[2,3,2,3],price:16900,av:'live',dep:false,exps:['boat','culture'],dates:[D('Wed 10 Mar',20)],mo:['Mar']},
+ {id:'fayoum-day',w:'sand',dest:'fayoum',b:'Classic',t:'New Year\'s Bedouin party in Fayoum',kind:'weekend',dur:2,lvl:2,m:[3,3,0,1],price:4900,opts:[['Camp in the desert',4900],['A room in Tunis Village',6490]],av:'live',dep:false,exps:['sandboarding','stargazing','camping','culture'],dates:[D('Thu 31 Dec',20,1)],mo:['Dec']},
+ {id:'fayoum-jan',w:'sand',dest:'fayoum',b:'Classic',t:'Fayoum day trip',kind:'day',dur:1,lvl:2,m:[3,3,0,1],price:3300,av:'live',dep:false,exps:['sandboarding','stargazing','culture'],dates:[D('Fri 8 Jan',22),D('Fri 29 Jan',25)],mo:['Jan']},
+ {id:'aswan-eid',w:'sand',dest:'aswan',b:'Classic',t:'Eid in Aswan',kind:'long',dur:4,lvl:2,m:[2,3,2,3],price:16900,av:'live',dep:false,exps:['boat','culture'],dates:[D('Wed 10 Mar',11)],mo:['Mar']},
  {id:'white-desert',w:'sand',dest:'white-desert',b:'Uncharted',t:'White Desert camp night',kind:'weekend',dur:2,lvl:3,m:[2,3,0,4],price:4200,av:'request',dep:false,exps:['camping','stargazing'],dates:[D('Thu 3 Dec',null),D('Thu 7 Jan',null)],mo:['Dec','Jan']},
  {id:'siwa',w:'sand',dest:'siwa',b:'Uncharted',t:'Siwa, four slow days',kind:'long',dur:4,lvl:2,m:[2,2,2,2],price:8200,av:'request',dep:true,exps:['culture','camping'],dates:[D('Thu 28 Jan',null),D('Tue 9 Mar',null)],mo:['Jan','Mar']},
  {id:'sinai-sunrise',w:'summit',dest:'st-catherine',b:'Adventurer',t:'Mount Sinai sunrise climb',kind:'weekend',dur:3,lvl:4,m:[4,5,0,3],price:5600,av:'live',dep:true,exps:['hiking','stargazing'],dates:[D('Thu 10 Dec',7),D('Thu 22 Apr',18)],mo:['Dec','Apr']},
@@ -3421,15 +3421,15 @@ function qr(seed){
 }
 function availLine(t){
   if(availOf(t)==='request')return '<span class="mono muted">Request to book · we confirm within 24 h</span>';
-  const open=t.dates.filter(d=>d.left!==0);return open.length?`<span class="mono muted">Next: ${open[0].d}${open[0].left!=null&&open[0].left<=8?` · ${open[0].left} places left`:''}</span>`:'<span class="mono muted">Fully booked</span>';
+  const open=t.dates.filter(d=>d.left!==0);return open.length?`<span class="mono muted">Next: ${open[0].d}${open[0].few?' · Few spots left':open[0].left!=null&&open[0].left<=8?` · ${open[0].left} spots left`:''}</span>`:'<span class="mono muted">Fully booked</span>';
 }
 const MOMENT={'lebanon-cedars':'The first snowfall of the trip','switzerland-alps':'Fondue after the last run','austria-tyrol':'Hot chocolate at the top of the lift','greece-islands':'Swimming off the boat, anchor down','ras-mohamed':'Jumping off the top deck, all at once','dahab':'Tea on the shore after the last swim','marsa-alam':'The first breath underwater','hurghada':'Pizza on the boat between two islands','fayoum-day':'Counting down to midnight around the fire','fayoum-jan':'Everyone falling off the sandboard, laughing','aswan-eid':'Sunset over Heissa Island','white-desert':'The whole camp lying back to watch the stars','siwa':'Floating in the salt lake, not trying','sinai-sunrise':'The first light at the top, with new friends','st-catherine':'Bedouin tea halfway up'};
 const KINDB={Adventurer:['▲','Adventure'],Uncharted:['✦','Uncharted'],'Snow chaser':['❄','Snow chaser'],Classic:null};
 function badgesOf(t){const out=[];if(FAVS.some(f=>f.trip===t.id))out.push(`<span class="bdg hf"><i>♥</i>Hajeela fav</span>`);out.push(`<span class="bdg">${sym(t.w,18)}${WORLDS[t.w].name} badge</span>`);const k=KINDB[t.b];if(k)out.push(`<span class="bdg"><i>${k[0]}</i>${k[1]}</span>`);return out.join('')}
 function departures(w){if(!departures.c){const out=[];TRIPS.forEach(t=>t.dates.forEach(x=>{const p=(x.s||x.d).split(' '),m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(p[2]),y=m>=10?2026:2027;out.push({t,x,wd:p[0],day:+p[1],mon:p[2],k:y*10000+(m+1)*100+ +p[1]})}));departures.c=out.filter(d=>d.k>=20261113).sort((a,b)=>a.k-b.k)}return w?departures.c.filter(d=>d.t.w===w):departures.c}
-function depState(d){const l=d.x.left;const go=l===0||l==null?`data-go="trip-${d.t.id}"`:`data-book="${d.t.id}" data-bdep="${d.t.dates.indexOf(d.x)}"`;return l===0?['Full · join the waitlist','Waitlist',go]:l==null?['On request · we confirm in 24 h','Request',go]:[l<=8?`Only ${l} places left`:`${l} places left`,'Request to book',go]}
+function depState(d){const l=d.x.left;const go=l===0||l==null?`data-go="trip-${d.t.id}"`:`data-book="${d.t.id}" data-bdep="${d.t.dates.indexOf(d.x)}"`;return l===0?['Full · join the waitlist','Waitlist',go]:l==null?['On request · we confirm in 24 h','Request',go]:[d.x.few?'Few spots left':l<=8?`Only ${l} spots left`:`${l} spots left`,'Request to book',go]}
 function depRow(d){const t=d.t,st=depState(d);return `<button class="dep ${d.x.left===0?'full':''}" ${st[2]}><span class="dd"><small>${d.wd}</small><b>${d.day}</b><small>${d.mon}</small></span><span class="dph" aria-hidden="true"></span><span class="di"><b>${esc(t.t)}</b><span class="small muted">${sym(t.w,14)} ${destOf(t.dest).n} · ${t.dur===1?'1 day':t.dur+' days'} · from ${money(t.price)}</span><span class="mono ds">${st[0]}</span></span><span class="btn sm ${st[1]!=='Full'?'solid':''}">${st[1]}</span></button>`}
-function nextBar(){const d=departures().find(x=>x.x.left);if(!d)return '';return `<button class="nextbar" ${depState(d)[2]}><span class="mono">Next trip out</span><b>${esc(d.t.t)}</b><span>${d.wd} ${d.day} ${d.mon} · ${d.x.left} places left</span><span class="nb-go">Request to book</span></button>`}
+function nextBar(){const d=departures().find(x=>x.x.left);if(!d)return '';return `<button class="nextbar" ${depState(d)[2]}><span class="mono">Next trip out</span><b>${esc(d.t.t)}</b><span>${d.wd} ${d.day} ${d.mon} · ${d.x.few?'Few spots left':d.x.left+' spots left'}</span><span class="nb-go">Request to book</span></button>`}
 const ENVS={desert:{n:'Desert',line:'Dunes, canyons and long quiet roads.',feel:'Wide open, golden, and quieter than you expect.',dests:['white-desert','fayoum','st-catherine'],trips:['fayoum-day','white-desert','sinai-sunrise','st-catherine']},
  sea:{n:'Sea',line:'Reefs, boats and salt on your skin.',feel:'Clear water, slow mornings, and the reef right below you.',dests:['ras-mohammed','dahab','hurghada','marsa-alam'],trips:['ras-mohamed','dahab','marsa-alam','hurghada']},
  oasis:{n:'Oasis',line:'Springs, palms and old mud-brick towns.',feel:'Green in the middle of nowhere, and nobody is in a hurry.',dests:['siwa','fayoum'],trips:['siwa','fayoum-day']},
@@ -3817,7 +3817,7 @@ function sentence(hub){
     return `<div class="ticket tkf"><div class="ticket-main"><div class="row between"><span class="eyebrow">Your Hajeela ticket</span><span class="mono muted">${un?'Traveller card unlocked':`Pick ${3-n} more for your traveller card`}</span></div>
       <div class="fbar">${keys.map(fb).join('')}${hub?'':`<button class="btn solid fgo" data-scroll="results">Show ${total} trip${total===1?'':'s'}</button>`}</div>${tray}</div>
       <div class="ticket-stub">${un?`<span class="stampc sm solid reveal">${w?sym(w,22):'<span style="font-size:1.1rem">✦</span>'}${name}</span><b>You're a ${name}.</b>${best?`<button class="btn sm" data-go="trip-${best.id}">Your best match</button>`:''}`:`<span class="stampc sm" style="opacity:.45">${n}/3</span><span class="small muted">Your traveller card</span>`}</div></div>`})()}
-    <div class="row between"><div class="row"><button class="chip ${f.open?'on':''}" data-f="open:true">Only trips with places left</button>${any?'<button class="btn ghost sm" data-clearf="1">Clear filters</button>':''}</div>
+    <div class="row between"><div class="row"><button class="chip ${f.open?'on':''}" data-f="open:true">Only trips with spots left</button>${any?'<button class="btn ghost sm" data-clearf="1">Clear filters</button>':''}</div>
     ${hub?`<button class="btn solid" data-go-keep="trips">${n?`Show ${n} trip${n===1?'':'s'}`:'Nothing for that yet · tell us what you want'}</button>`:`<span class="count">${n?`<b>${n}</b> trip${n===1?'':'s'} match`:'<b>0</b> trips yet · see below'}</span>`}</div>
   </div>`;
 }
@@ -3988,7 +3988,7 @@ V.trip=(id)=>{
   const tot=d.pocket.reduce((a,b)=>a+b[1],0);
   const next=t.dates.find(x=>x.left!==0)||t.dates[0];
   const SEC=[['overview','Overview'],['itinerary','Itinerary'],['included',"What's included"],['expect','What to expect'],['practical','The essentials'],['gallery','Postcards']].filter(x=>!(d.noExpect&&x[0]==='expect'));
-  const st=x=>av==='live'?(x.left===0?['Sold out','out']:x.left<=8?[x.left+' places left','few']:['Open','open']):['On request','req'];
+  const st=x=>av==='live'?(x.left===0?['Sold out','out']:x.few?['Few spots left','few']:x.left<=8?[x.left+' spots left','few']:['Open','open']):['On request','req'];
   const dur=t.dur===1?'1 day':t.dur+' days';
   const sh=state.share,shareSheet=sh?`<button class="sheet-bg" data-share="close" aria-label="Close"></button><div class="sheet reveal" role="dialog" aria-label="Share this trip">${N('H','Share: friends get the itinerary as a file plus a link')}
     <div class="row between"><div class="stack" style="gap:2px"><span class="eyebrow">Share with friends</span><h3>Bring your people.</h3></div><button class="round" style="width:40px;height:40px;font-size:1rem" data-share="close" aria-label="Close">✕</button></div>
@@ -4085,7 +4085,7 @@ V.book=(id)=>{
   const er=b.err||{};const fe=k=>er[k]?`<span class="ferr" id="${k}-e" role="alert">${er[k]}</span>`:'';
   const ai=k=>er[k]?`aria-invalid="true" aria-describedby="${k}-e"`:'';
   const fv=state.fv||{};const nm=i=>(i?fv['tn'+i]:fv.ln)||(i?'Traveller '+(i+1):'Lead traveller');
-  const dst=x=>live?(x.left===0?'Fully booked · join the waitlist':x.left<=8?x.left+' places left':'Places available'):'We confirm availability within 24 hours';
+  const dst=x=>live?(x.left===0?'Fully booked · join the waitlist':x.few?'Few spots left':x.left<=8?x.left+' spots left':'Places available'):'We confirm availability within 24 hours';
   const dietNames=i=>{const a=(b.diet||{})[i]||[];return a.length?a.join(', '):'None noted'};
   const ids=Object.values(b.ids||{});const idU=ids.filter(x=>x==='up').length,idL=ids.filter(x=>x==='link').length,idMiss=b.n-idU-idL;
   const sum=b.dep!=null?`<aside class="bk-sum" aria-label="Your trip"><span class="eyebrow">Your trip</span><h2 class="bk-st">${esc(t.t)}</h2><dl>
