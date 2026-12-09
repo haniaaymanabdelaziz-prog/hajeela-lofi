@@ -659,7 +659,13 @@ function blip(fr,dur,vol){const c=SND.ctx;if(!c||!SND.on)return;const o=c.create
 function thud(){const c=SND.ctx;if(!c||!SND.on)return;const o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter(),t=c.currentTime;o.type='triangle';o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(55,t+.12);f.type='lowpass';f.frequency.value=300;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(f);f.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.2)}
 function chime(ok){const c=SND.ctx;if(!c||!SND.on)return;const t=c.currentTime;(ok?[659,988]:[330,247]).forEach((fr,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=ok?'sine':'triangle';o.frequency.value=fr;g.gain.setValueAtTime(0,t+i*.12);g.gain.linearRampToValueAtTime(ok?.18:.1,t+i*.12+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.12+.6);o.connect(g);g.connect(c.destination);o.start(t+i*.12);o.stop(t+i*.12+.7)})}
 function sndSet(on){SND.on=on;try{localStorage.setItem('hj-quiz-sound',on?'on':'off')}catch(e){}$('snd').setAttribute('aria-pressed',on);if(on){sndInit();if(SND.ctx&&SND.ctx.state==='suspended')SND.ctx.resume()}}
-document.addEventListener('pointerdown',()=>{if(SND.on&&isFull()){sndInit();if(SND.ctx&&SND.ctx.state==='suspended')SND.ctx.resume()}},{capture:true});
+/* Phones: audio may only start inside a real tap (touchend/click on iOS), and iOS mutes web audio on silent mode unless the page says it's media playback (9 Dec 2026) */
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+function sndUnlock(){if(!SND.on)return;sndInit();const c=SND.ctx;if(!c)return;if(c.state!=='running')c.resume().catch(()=>{});
+  if(!SND.unlocked){SND.unlocked=true;try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}
+    try{const a=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');a.setAttribute('playsinline','');a.play().catch(()=>{})}catch(e){}}}
+['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,sndUnlock,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SND.ctx&&SND.on&&SND.ctx.state!=='running')SND.ctx.resume().catch(()=>{})});
 function gauge(v,label,f,up){const G=$('gauge'),key=v+'|'+label;if(G.dataset.v!==key){G.dataset.v=key;G.innerHTML=`<span>${label}</span>${v?`<b>${esc(v)}</b>`:''}<i></i>`}G.classList.toggle('up',up);G.style.setProperty('--g',f.toFixed(3))}
 function fxStart(){FX.on=true;FX.W=0;cancelAnimationFrame(FX.raf);FX.raf=requestAnimationFrame(fxLoop)}
 function fxStop(){FX.on=false;document.documentElement.classList.remove('colw');cancelAnimationFrame(FX.raf);const c=$('fx');if(c)c.getContext('2d').clearRect(0,0,c.width,c.height);const sv=$('scene').querySelector('svg');if(sv)sv.style.transform=''}
