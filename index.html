@@ -1670,6 +1670,7 @@ h1.pg.mq{font-size:1.05rem;font-weight:400;letter-spacing:0;color:var(--ink-2)}
 .memed .m-h{grid-column:4;grid-row:2;--rot:-1.5deg}
 .memed .m-f{grid-column:4;grid-row:3;--rot:1deg}
 .memed .m-b{grid-column:5;grid-row:2/4;--rot:-1deg}
+.memed .m-i{grid-column:2;grid-row:3;--rot:2deg}
 .mbadge{display:grid;place-items:center;align-content:center;gap:8px;width:clamp(88px,8.5vw,120px);aspect-ratio:1;justify-self:center;align-self:center;border:1px solid rgba(255,255,255,.3);border-radius:50%;color:#e9e9ea;font:500 .7rem/1 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;z-index:1;position:relative}
 .mbadge::after{content:"";position:absolute;inset:6px;border:1px dashed rgba(255,255,255,.22);border-radius:50%}
 }
@@ -1772,7 +1773,7 @@ body .cp-head p{font-size:1.15rem}
 @media (min-width:1001px) and (prefers-reduced-motion:no-preference){
 .memed .mem{animation:msway var(--d,9s) ease-in-out var(--dl,0s) infinite}
 .memed .mem:hover,.memed .mem:focus-visible{animation:none;rotate:0deg}
-.memed .m-a{--d:10s;--dl:-1s}.memed .m-g{--d:8s;--dl:-3s}.memed .m-c{--d:9s;--dl:-5s}.memed .m-d{--d:11s;--dl:-2s}.memed .m-e{--d:8.5s;--dl:-4s}.memed .m-h{--d:10.5s;--dl:-6s}.memed .m-f{--d:9.5s;--dl:-1.5s}.memed .m-b{--d:12s;--dl:-7s}
+.memed .m-a{--d:10s;--dl:-1s}.memed .m-g{--d:8s;--dl:-3s}.memed .m-c{--d:9s;--dl:-5s}.memed .m-d{--d:11s;--dl:-2s}.memed .m-e{--d:8.5s;--dl:-4s}.memed .m-h{--d:10.5s;--dl:-6s}.memed .m-i{--d:9s;--dl:-3.5s}.memed .m-f{--d:9.5s;--dl:-1.5s}.memed .m-b{--d:12s;--dl:-7s}
 }
 
 /* on a phone there is nothing to scan: show the store buttons instead of the QR */
@@ -2215,7 +2216,7 @@ body h1.ostory-q{max-width:none}
 .memed .mem{box-shadow:0 30px 60px -28px rgba(0,0,0,.22),0 2px 10px rgba(0,0,0,.05)}
 .memed .mem:hover,.memed .mem:focus-visible{box-shadow:0 40px 80px -30px rgba(0,0,0,.28),0 2px 12px rgba(0,0,0,.06)}
 @keyframes msway{0%,100%{rotate:calc(var(--rot,0deg) - .7deg)}50%{rotate:calc(var(--rot,0deg) + .7deg)}}
-.memed .m-a{--rot:-3.5deg}.memed .m-g{--rot:4.5deg}.memed .m-c{--rot:-2.5deg}.memed .m-d{--rot:3.2deg}.memed .m-e{--rot:-5deg}.memed .m-h{--rot:2deg}.memed .m-f{--rot:-3deg}.memed .m-b{--rot:5deg}
+.memed .m-a{--rot:-3.5deg}.memed .m-g{--rot:4.5deg}.memed .m-c{--rot:-2.5deg}.memed .m-d{--rot:3.2deg}.memed .m-e{--rot:-5deg}.memed .m-h{--rot:2deg}.memed .m-f{--rot:-3deg}.memed .m-b{--rot:5deg}.memed .m-i{--rot:-2deg}
 .mpin{position:absolute;translate:-50% -50%;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--site);border:1px solid var(--ink-2);color:var(--ink);z-index:3;pointer-events:none}
 .mpin .wsym{width:22px;height:22px}
 @media (max-width:700px){.mpin{display:none}}
@@ -2919,6 +2920,9 @@ html:not(.over-hero) .nav{background:rgba(244,244,234,.96)!important;border-bott
   #moodpick button h3{font-size:11px!important}
   .hq-e2{font-size:12px}
 }
+/* board: marshmallow clip added (10 Dec 2026) */
+@media (max-width:1000px){.memed .m-i{grid-column:1/-1;aspect-ratio:16/8!important}}
+@media (max-width:700px){.memed .m-i{aspect-ratio:4/3!important}}
 </style>
 </head>
 <body>
@@ -3610,7 +3614,7 @@ ${worldPanel()}
   <div class="memed-head">${N('F','Memories: real photos and films from real trips, shot by travellers')}<h2>This is what<br>a <em>Hajeela</em><br>looks like.</h2>
     <p>Arrive as strangers, leave with stories to tell.</p>
     <button class="btn lg" data-go="trips">Explore the trips</button></div>
-  ${[['Fayoum','On the roof rack','fayoum-day','Photo · laughing on the roof rack','a','img/trips/fayoum-day/laughing-on-the-roof.webp'],['Hurghada','Glow night','hurghada','Photo · glow glasses at the boat party','b','img/memories/people/glow-night.webp'],['Ras Mohammed','Laughing on deck','ras-mohamed','Photo · friends laughing on deck','c','img/memories/people/laughing-on-deck.webp'],['Fayoum','At the pottery wheel','fayoum-jan','Video · shaping clay at the pottery wheel','d','img/memories/video/at-the-pottery-wheel.webp','img/memories/video/at-the-pottery-wheel.mp4'],['The Alps','Sitting in fresh snow','austria-tyrol','Video · sitting in fresh snow','e','img/memories/video/sitting-in-the-snow.webp','img/memories/video/sitting-in-the-snow.mp4'],['Aswan','At the High Dam','aswan-eid','Video · at the Friendship Monument, High Dam','f','img/memories/video/at-the-high-dam.webp','img/memories/video/at-the-high-dam.mp4'],['Red Sea','Floating together','hurghada','Photo · friends on floats','g','img/memories/people/floating-together.webp'],['The Alps','Sliding the rail','austria-tyrol','Video · sliding the rail','h','img/memories/video/ski-rail.webp','img/memories/video/ski-rail.mp4']].map(x=>`<button class="mem m-${x[4]}" data-go="trip-${x[2]}" aria-label="${x[0]}, ${x[1]}. See the trip">${x[6]?`<div class="ph ph-img mvid"><video src="${x[6]}" poster="${x[5]}" muted loop playsinline preload="none" data-lazyvid aria-hidden="true"></video></div>`:ph(x[3],100,x[5])}<span class="figc">${(()=>{const T=TRIPS.find(t=>t.id===x[2]);return T?`<i class="figc-ic" style="background:var(--c-${T.w})">${wicon(T.w,13)}</i>`:''})()}<b>${x[0]}</b><span>${x[1]}</span></span><span class="mdesc" aria-hidden="true"><b>${x[1]}</b></span></button>`).join('')}
+  ${[['Fayoum','On the roof rack','fayoum-day','Photo · laughing on the roof rack','a','img/trips/fayoum-day/laughing-on-the-roof.webp'],['Hurghada','Glow night','hurghada','Photo · glow glasses at the boat party','b','img/memories/people/glow-night.webp'],['Ras Mohammed','Laughing on deck','ras-mohamed','Photo · friends laughing on deck','c','img/memories/people/laughing-on-deck.webp'],['Fayoum','At the pottery wheel','fayoum-jan','Video · shaping clay at the pottery wheel','d','img/memories/video/at-the-pottery-wheel.webp','img/memories/video/at-the-pottery-wheel.mp4'],['The Alps','Sitting in fresh snow','austria-tyrol','Video · sitting in fresh snow','e','img/memories/video/sitting-in-the-snow.webp','img/memories/video/sitting-in-the-snow.mp4'],['Aswan','At the High Dam','aswan-eid','Video · at the Friendship Monument, High Dam','f','img/memories/video/at-the-high-dam.webp','img/memories/video/at-the-high-dam.mp4'],['Red Sea','Floating together','hurghada','Photo · friends on floats','g','img/memories/people/floating-together.webp'],['The Alps','Sliding the rail','austria-tyrol','Video · sliding the rail','h','img/memories/video/ski-rail.webp','img/memories/video/ski-rail.mp4'],['Fayoum','Marshmallows by the fire','fayoum-day','Video · marshmallows over the campfire','i','img/memories/video/marshmallows-by-the-fire.webp','img/memories/video/marshmallows-by-the-fire.mp4']].map(x=>`<button class="mem m-${x[4]}" data-go="trip-${x[2]}" aria-label="${x[0]}, ${x[1]}. See the trip">${x[6]?`<div class="ph ph-img mvid"><video src="${x[6]}" poster="${x[5]}" muted loop playsinline preload="none" data-lazyvid aria-hidden="true"></video></div>`:ph(x[3],100,x[5])}<span class="figc">${(()=>{const T=TRIPS.find(t=>t.id===x[2]);return T?`<i class="figc-ic" style="background:var(--c-${T.w})">${wicon(T.w,13)}</i>`:''})()}<b>${x[0]}</b><span>${x[1]}</span></span><span class="mdesc" aria-hidden="true"><b>${x[1]}</b></span></button>`).join('')}
   ${bstk()}
   ${[['sand',35.5,18.5],['snow',60,22],['sand',62.8,63.8],['snow',82,56],['sea',38.7,78.5],['summit',64.3,72.5]].map(x=>`<span class="mpin" style="left:${x[1]}%;top:${x[2]}%" aria-hidden="true">${sym(x[0],22)}</span>`).join('')}
 </section>
