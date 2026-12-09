@@ -2940,7 +2940,6 @@ html:not(.over-hero) .nav{background:rgba(244,244,234,.96)!important;border-bott
 .cv-card.on span{color:#6b4a32!important;opacity:1!important}
 .cv-card.on i{background:#482813!important;border-color:#482813!important;color:#f5eea4!important}
 .cv-card.world.on svg{filter:none!important}
-.cv .cv-prog li:last-child:not(.cur):not(.done) i{background:#f5eea4!important;border-color:#482813!important;color:#482813!important}
 .cv .chip.on{background:#f5eea4!important;color:#482813!important;border-color:#482813!important}
 /* from an idea to a trip: fine dashed brown line (10 Dec 2026) */
 .createpath .cp-line{display:none}
@@ -2964,6 +2963,8 @@ html:not(.over-hero) .nav{background:rgba(244,244,234,.96)!important;border-bott
 svg.hb-stk{width:clamp(150px,16vw,230px)!important}
 @media(max-width:640px){svg.hb-stk{width:120px!important}}
 svg.stk,svg.hb-stk{overflow:visible}
+/* 'Let's plan it together' as a real Hajeela sticker: pill, cream die-cut edge, soft shadow (10 Dec 2026) */
+.cv-tag{border:0!important;outline:0!important;border-radius:999px!important;background:#f5eea4!important;padding:14px 26px 12px!important;box-shadow:0 0 0 7px #f8f7ef,0 10px 18px -6px rgba(72,40,19,.28)!important;transform:rotate(-3deg)!important;margin:12px 0 10px 10px!important}
 </style>
 </head>
 <body>
@@ -4971,7 +4972,7 @@ function route(){
   const [base,...rest]=h.split('-');const arg=rest.join('-');
   let html;
   if(h==='create-form')html=V.createForm();
-  else if(h==='create-team')html=V.createTeam();
+  else if(h==='create-team'||h==='groups')html=V.createTeam();
   else if(h==='sent')html=V.sent();
   else if(base==='trips'){if(WORLDS[arg])setWorld(arg);html=V.trips(arg||null)}
   else if(base==='trip'){const t=byId(arg);if(state.lastTrip!==arg){state.tripTab='overview';state.addons=[];state.lastTrip=arg}if(t)setWorld(t.w);html=V.trip(arg)}
