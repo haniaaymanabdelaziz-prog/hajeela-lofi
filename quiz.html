@@ -309,12 +309,20 @@ function cam(anim,D){const svg=$('scene').querySelector('svg');if(!svg)return;co
 const FX={on:false,P:[],last:null,travel:null,raf:0,
  cfg:{sea:{n:70,kind:'sea'},summit:{n:46,kind:'dust'},sand:{n:40,kind:'sand'},snow:{n:90,kind:'flake'}}};
 const COL={a:0,from:0,to:0,t0:0,D:0,last:null};
-const isCol=()=>isFull()&&(st.w==='sea'||st.w==='summit'||innerWidth<=820);
+const isCol=()=>isFull()&&(st.w==='sea'||st.w==='summit'||innerWidth<=820||innerHeight>innerWidth||matchMedia('(pointer:coarse)').matches);
 function colGo(to,D){COL.from=colNow(performance.now());COL.to=to;COL.t0=performance.now();COL.D=D||1;FX.travel=D>0?{t0:COL.t0,D}:null;if(!D)COL.a=to}
 function colNow(n){if(!COL.D||n>=COL.t0+COL.D){return COL.to}const k=(n-COL.t0)/COL.D,e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;return COL.from+(COL.to-COL.from)*e}
 const lerpC=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const rgb=c=>`rgb(${c[0]},${c[1]},${c[2]})`;
 function ramp(stops,t){for(let i=1;i<stops.length;i++){if(t<=stops[i][0]){const k=(t-stops[i-1][0])/(stops[i][0]-stops[i-1][0]);return lerpC(hex(stops[i-1][1]),hex(stops[i][1]),Math.max(0,Math.min(1,k)))}}return hex(stops[stops.length-1][1])}
-function anchor(W,H){const c=$('card').getBoundingClientRect(),side=c.width&&c.width<W*.6;if(side)return [c.left<W*.3?W*.68:W*.3,H*.52];return [W*.5,Math.max(Math.min(230,H*.3),(c.top||H*.55)*.6)]}
+const ANC={x:null,y:null,tx:0,ty:0,t:0};
+function anchorTarget(W,H){const el=$('card'),c=el.getBoundingClientRect(),side=c.width&&c.width<W*.6;if(side)return [c.left<W*.3?W*.68:W*.3,H*.52];return [W*.5,Math.max(Math.min(230,H*.3),(c.top||H*.55)*.6)]}
+/* the scene anchor eases to where the card rests, so nothing jumps while the card slides in and out */
+function anchor(W,H){const el=$('card'),moving=el.classList.contains('out')||el.classList.contains('pre');
+  if(!moving||ANC.x===null){const [x,y]=anchorTarget(W,H);ANC.tx=x;ANC.ty=y}
+  const now=performance.now(),dt=ANC.t?Math.min(.034,(now-ANC.t)/1000):1;ANC.t=now;
+  if(ANC.x===null||Math.abs(ANC.W-W)>40||Math.abs(ANC.H-H)>120){ANC.x=ANC.tx;ANC.y=ANC.ty;ANC.W=W;ANC.H=H}
+  else{const k=1-Math.exp(-dt*3.5);ANC.x+=(ANC.tx-ANC.x)*k;ANC.y+=(ANC.ty-ANC.y)*k}
+  return [ANC.x,ANC.y]}
 function drawCol(now){const cv=$('col');if(!cv)return;const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),W=r.width,H=r.height;if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
   const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);const a=COL.a=colNow(now);if(COL.D&&now>=COL.t0+COL.D){COL.D=0;FX.travel=null}
   const [ax,ay]=anchor(W,H),t=now/1000;({sea:drawSea,summit:drawSummit,sand:drawSand,snow:drawSnow})[st.w](g,W,H,a,ax,ay,t)}
@@ -554,7 +562,7 @@ function advance(){if(st.busy)return;st.busy=true;const c=$('card'),RM=matchMedi
     c.getBoundingClientRect();setTimeout(()=>{c.classList.remove('pre');st.busy=false;const o=c.querySelector('.opt,[data-next],.btn');if(o)o.focus({preventScroll:true})},RM?0:(moved?Math.round(TRAVEL()*.8):220))};
   if(RM||!isFull()){swap();return}
   c.classList.add('out');setTimeout(swap,330)}
-function pick(w){st.w=w;st.i=0;st.score=0;st.shown=0;st.busy=false;st.picked=null;st.opts=[];$('card').classList.remove('out','pre','is-end');try{history.replaceState(null,'','#'+w)}catch(e){}worlds();drawScene();card();COL.D=0;COL.a=COL.to=COL.from=0;COL.last=null;FX.travel=null;if(FX.on)FX.W=0;const sb=$('snd');if(sb)sb.setAttribute('aria-pressed',SND.on)}
+function pick(w){ANC.x=null;st.w=w;st.i=0;st.score=0;st.shown=0;st.busy=false;st.picked=null;st.opts=[];$('card').classList.remove('out','pre','is-end');try{history.replaceState(null,'','#'+w)}catch(e){}worlds();drawScene();card();COL.D=0;COL.a=COL.to=COL.from=0;COL.last=null;FX.travel=null;if(FX.on)FX.W=0;const sb=$('snd');if(sb)sb.setAttribute('aria-pressed',SND.on)}
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
