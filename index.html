@@ -2966,9 +2966,11 @@ svg.stk,svg.hb-stk{overflow:visible}
 /* 'Let's plan it together' as a real Hajeela sticker: pill, cream die-cut edge, soft shadow (10 Dec 2026) */
 .cv-tag{border:0!important;outline:0!important;border-radius:999px!important;background:#482813!important;color:#ebebdc!important;padding:14px 26px 12px!important;box-shadow:0 0 0 7px #f8f7ef,0 10px 18px -6px rgba(72,40,19,.28)!important;transform:rotate(-3deg)!important;margin:12px 0 10px 10px!important}
 /* header: no bar, just the logo and buttons pinned (10 Dec 2026) */
-html .nav{transition:transform .35s cubic-bezier(.2,.7,.2,1)!important}html.nav-hid .nav{transform:translateY(-120%)}
+
 html .nav,html.over-hero .nav,html:not(.over-hero) .nav{background:transparent!important;box-shadow:none!important;border-bottom-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none}
 html .nav>*{pointer-events:auto}
+html .nav{transition:transform .35s cubic-bezier(.2,.7,.2,1),background-color .25s,box-shadow .25s!important}html.nav-hid .nav{transform:translateY(-120%)}html.nav-hid{--navh:0px}.tx-nav{transition:top .35s cubic-bezier(.2,.7,.2,1)}
+html:not(.over-hero) .nav{background:#ebebdc!important;box-shadow:0 1px 0 rgba(72,40,19,.08),0 8px 20px -12px rgba(72,40,19,.25)!important;pointer-events:auto}
 </style>
 </head>
 <body>
