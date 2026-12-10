@@ -3000,6 +3000,13 @@ html .nav>*{pointer-events:auto}
 .tx-scenes li{align-items:center!important}
 .tx-rail .mono{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px dashed rgba(72,40,19,.5);font:800 11px/1 var(--display);color:#482813}
 .tx-rail button{align-items:center!important}
+/* included / not included marks in the Hajeela style (10 Dec 2026) */
+.tx-incl li{grid-template-columns:34px 1fr!important;column-gap:14px!important;align-items:start}
+.tx-incl li>i{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#482813;color:#ebebdc;font:800 13px/1 var(--display);font-style:normal;margin-top:2px}
+.tx-incl li>i::after{content:"";position:absolute;inset:3px;border:1.5px dashed rgba(235,235,220,.55);border-radius:50%}
+.tx-incl li>i{font-size:0!important;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='%23ebebdc' d='M17 52C21 45 29 44 34 49L44 60L67 27C71 21 79 20 84 25C88 29 88 35 85 40L52 82C48 87 41 87 37 83L19 64C16 61 15 56 17 52Z'/></svg>")!important;background-size:15px 15px!important;background-repeat:no-repeat!important;background-position:center!important}
+.tx-incl .no li>i{background:transparent!important;font-size:14px!important;color:rgba(72,40,19,.6);border:1.5px dashed rgba(72,40,19,.4)}
+.tx-incl .no li>i::after{display:none}
 .cv-tagw{position:relative;display:inline-block;margin:34px 0 44px;padding-right:44px}
 .cv-tagw .cv-tag{position:relative;z-index:1}
 svg.tg-s{position:absolute;z-index:2;height:auto;overflow:visible;filter:drop-shadow(0 6px 10px rgba(72,40,19,.2));pointer-events:none}
