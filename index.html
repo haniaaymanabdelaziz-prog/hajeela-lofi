@@ -3070,12 +3070,7 @@ html:not(.routed) #frame>footer.foot{display:none}
   #frame .foot-col{row-gap:0}
 }
 
-/* Phones (10 Dec 2026): card rows swipe sideways instead of stacking; form fields at 16px so iPhones don't zoom in; 44px fields and store buttons */
-@media (max-width:560px){
- .lsgrid.lsrow{display:flex!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:10px!important;margin-inline:calc(var(--edge) * -1);padding-inline:var(--edge);scroll-padding-inline:var(--edge);height:auto!important;clip-path:none!important;scrollbar-width:none}
- .lsgrid.lsrow::-webkit-scrollbar{display:none}
- .lsgrid.lsrow>.ls{flex:0 0 84%;scroll-snap-align:start;min-height:440px;border-radius:var(--r-m)!important}
-}
+/* Phones (10 Dec 2026): form fields at 16px so iPhones don't zoom in; 44px fields and store buttons */
 /* contact links people tap on phones: full 44px height, same look */
 .tap-link{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:760px){
@@ -3652,7 +3647,7 @@ function featDeps(list){const ids=new Set(list.map(t=>t.id)),all=departures().fi
   const seen=new Set();return all.filter(d=>!seen.has(d.t.id)&&seen.add(d.t.id)).slice(0,4)}
 /* Only the trips that are really open: the same four as the homepage (Hania, 8 Dec 2026) */
 function upRows(list){const ds=featDeps(list);if(state.tsort==='price')ds.sort((x,y)=>(x.t.price??1e12)-(y.t.price??1e12));return ds.length?`<div class="lsgrid">${ds.map(lsCard).join('')}</div>`:''}
-function tripRows(list,per,keep){per=per||4;let ds=list.map(t=>departures().find(d=>d.t.id===t.id)||{t,wd:'',day:'',mon:'',x:{left:0},k:0});if(!keep)ds=ds.sort((a,b)=>(a.k||9e9)-(b.k||9e9));const rows=[];for(let i=0;i<ds.length;i+=per)rows.push(ds.slice(i,i+per));return rows.map(r=>`<div class="lsgrid lsrow">${r.map(lsCard).join('')}</div>`).join('')}
+function tripRows(list,per,keep){per=per||4;let ds=list.map(t=>departures().find(d=>d.t.id===t.id)||{t,wd:'',day:'',mon:'',x:{left:0},k:0});if(!keep)ds=ds.sort((a,b)=>(a.k||9e9)-(b.k||9e9));const rows=[];for(let i=0;i<ds.length;i+=per)rows.push(ds.slice(i,i+per));return rows.map(r=>`<div class="lsgrid">${r.map(lsCard).join('')}</div>`).join('')}
 function pcard(o){return `<button class="tcard pcard ${o.cls||''}" ${o.go?`data-go="${o.go}"`:''} ${o.attrs||''} aria-label="${esc(o.title)}"><div class="tcard-img">${ph(o.img,260)}${o.tag?`<span class="tcard-tag">${o.tag}</span>`:''}${o.cta?`<span class="tc-cta">${/soon/i.test(o.cta)?o.cta:'Explore '+ARW('ne')}</span>`:''}</div><div class="tc-row"><h3>${o.title}</h3>${o.pills&&o.pills.length?`<span class="tc-pills">${o.pills.map(x=>`<span>${x}</span>`).join('')}</span>`:''}</div>${o.desc?`<p class="muted small" style="margin:0">${o.desc}</p>`:''}</button>`}
 const depOf=t=>departures().find(d=>d.t.id===t.id)||{t,wd:'',day:'',mon:'',x:{left:0},k:0};
 function tripCard(t){return lsCard(depOf(t))}
@@ -3797,7 +3792,7 @@ const ls=featDeps(TRIPS).slice(0,4);return `
 <section class="takeover" id="takeover" aria-label="Upcoming trips"><div class="to-stick"><div class="to-img">${ph('Photo · the convoy heading into the dunes',100,'img/trips/fayoum-day/dune-ridge.webp')}<div class="to-copy"><h2>Upcoming trips</h2></div></div></div></section>
 <section class="sec upc" id="upcoming">
   <div class="sec-head"><div class="stack">${N(3,'Leaving soon: the trips you can book now, soonest first')}<h2 class="upc-h">Leaving soon</h2></div><button class="btn ghost" data-go="${state.world?'trips-'+state.world:'trips'}">See all upcoming trips</button></div>
-  <div class="lsgrid lsrow">${ls.map(lsCard).join('')}</div>
+  <div class="lsgrid">${ls.map(lsCard).join('')}</div>
   <div class="row"><button class="btn ghost sm" data-go="weekends">See them on the calendar</button></div>
 </section>
 
@@ -4254,7 +4249,7 @@ ${d.noExpect?'':`<section class="tx-s" id="t-expect">${sh_(null,'What to expect'
   <div class="box" style="grid-template-columns:1fr auto;align-items:center;background:var(--band);border:0;padding:24px">
     <div class="stack">${N(10,'Community, not a guest list')}<h3>Every trip has a group chat in the app.</h3><p class="muted small">Once you've booked, you're in. Say hello, ask what to pack, swap photos after. Join in as much or as little as you like.</p></div><button class="btn sm" data-go="app">Get the app</button></div>
 </section>
-<section class="sec"><div class="sec-head"><div class="stack"><h2>More from ${WORLDS[t.w].name}</h2></div></div><div class="lsgrid lsrow">${TRIPS.filter(x=>x.w===t.w&&x.id!==t.id).slice(0,3).map(tripCard).join('')}</div></section>`;
+<section class="sec"><div class="sec-head"><div class="stack"><h2>More from ${WORLDS[t.w].name}</h2></div></div><div class="lsgrid">${TRIPS.filter(x=>x.w===t.w&&x.id!==t.id).slice(0,3).map(tripCard).join('')}</div></section>`;
 };
 
 /* ---------- Path 01: checkout ---------- */
@@ -5145,7 +5140,7 @@ V.privacy=()=>LEGAL('Privacy policy',"This page explains what we collect through
  ['Changes to this policy',["We may update this policy. The date at the top of this page shows the latest version."]]]);
 /* B9/B10 (10 Dec 2026): one not-found view, with the next three trips so nobody hits a dead end */
 V.notfound=()=>{const up=featDeps(TRIPS).slice(0,3);return `<section class="sec"><div class="stack" style="gap:8px;max-width:60ch"><span class="eyebrow">Page not found</span><h1 class="pg">We couldn't find that page.</h1><p class="muted" style="margin:0">The link may be old, or the trip may have finished. Here is what is leaving next.</p></div></section>
-<section class="sec">${up.length?`<div class="lsgrid lsrow">${up.map(lsCard).join('')}</div>`:'<p class="muted">New dates are coming soon.</p>'}<div class="row" style="margin-top:var(--sp3)"><button class="btn solid" data-go="trips">Upcoming trips</button><button class="btn ghost" data-go="home">Home</button></div></section>`};
+<section class="sec">${up.length?`<div class="lsgrid">${up.map(lsCard).join('')}</div>`:'<p class="muted">New dates are coming soon.</p>'}<div class="row" style="margin-top:var(--sp3)"><button class="btn solid" data-go="trips">Upcoming trips</button><button class="btn ghost" data-go="home">Home</button></div></section>`};
 /* B11 (10 Dec 2026): a document title for every route, e.g. 'Fayoum day trip · 8 Jan · Hajeela' */
 const TITLES={explore:'Explore',destinations:'Destinations',experiences:'Experiences',weekends:'Calendar of long weekends',create:'Create your own trip','create-form':'Plan your trip with us','create-team':'Trips for companies, universities and schools',groups:'Trips for companies, universities and schools',world:'About us',favs:'Hajeela favs',reads:'Travel journal',help:'Help',manage:'Manage your booking',app:'The Hajeela app','app-preview':'What the app will do',terms:'Terms and Conditions',privacy:'Privacy Policy',match:'Find your travel match',sent:'Request sent'};
 function pageTitle(h,base,arg){const S=' · Hajeela';if(state.nf)return 'Page not found'+S;if(h==='home')return 'Hajeela · Group trips in Egypt and beyond';
