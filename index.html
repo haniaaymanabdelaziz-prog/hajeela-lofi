@@ -5103,6 +5103,13 @@ V.privacy=()=>LEGAL('Privacy policy',"This page explains what we collect through
 /* B9/B10 (10 Dec 2026): one not-found view, with the next three trips so nobody hits a dead end */
 V.notfound=()=>{const up=featDeps(TRIPS).slice(0,3);return `<section class="sec"><div class="stack" style="gap:8px;max-width:60ch"><span class="eyebrow">Page not found</span><h1 class="pg">We couldn't find that page.</h1><p class="muted" style="margin:0">The link may be old, or the trip may have finished. Here is what is leaving next.</p></div></section>
 <section class="sec">${up.length?`<div class="lsgrid">${up.map(lsCard).join('')}</div>`:'<p class="muted">New dates are coming soon.</p>'}<div class="row" style="margin-top:var(--sp3)"><button class="btn solid" data-go="trips">Upcoming trips</button><button class="btn ghost" data-go="home">Home</button></div></section>`};
+/* B11 (10 Dec 2026): a document title for every route, e.g. 'Fayoum day trip · 8 Jan · Hajeela' */
+const TITLES={explore:'Explore',destinations:'Destinations',experiences:'Experiences',weekends:'Calendar of long weekends',create:'Create your own trip','create-form':'Plan your trip with us','create-team':'Trips for companies, universities and schools',groups:'Trips for companies, universities and schools',world:'About us',favs:'Hajeela favs',reads:'Travel journal',help:'Help',manage:'Manage your booking',app:'The Hajeela app','app-preview':'What the app will do',terms:'Terms and Conditions',privacy:'Privacy Policy',match:'Find your travel match',sent:'Request sent'};
+function pageTitle(h,base,arg){const S=' · Hajeela';if(state.nf)return 'Page not found'+S;if(h==='home')return 'Hajeela · Group trips in Egypt and beyond';
+  const t=(base==='trip'||base==='book')&&byId(arg);if(t){const n=departures().find(d=>d.t.id===t.id);return (base==='book'?'Request to book: ':'')+t.t+(n?' · '+n.day+' '+n.mon:'')+S}
+  if(base==='trips')return (arg?WORLDS[arg].name+' trips':'Upcoming trips')+S;
+  if(base==='dest')return destOf(arg).n+S;if(base==='exp')return EXPS.find(x=>x[0]===arg)[1]+S;if(base==='read')return READS.find(x=>x.id===arg).t+S;
+  if(TITLES[h])return TITLES[h]+S;const h1=document.querySelector('#view h1');return (h1&&h1.textContent.trim()?h1.textContent.trim():'Hajeela')+S}
 /* B9: internal pages (UX flows, states, sitemap, proposal) only with ?dev; in production they are not found */
 const INTERNAL=['flows','states','sitemap','proposal'];
 function route(){
@@ -5128,6 +5135,7 @@ function route(){
   else if(h==='home')html=V.home();
   else {html=V.notfound();state.nf=true}
   view.innerHTML=html;cleanDev(view);
+  document.title=pageTitle(h,base,arg);
   /* U-NAV1: the header button is 'Upcoming trips', or 'Request to book' on a trip page. Get the app lives in the menu and footer. */
   {const c=$('#navCta'),t=base==='trip'&&byId(arg);if(c){if(t){c.textContent='Request to book';c.removeAttribute('data-go');c.dataset.book=t.id}else{c.textContent='Upcoming trips';delete c.dataset.book;c.dataset.go='trips'}}}
   $('#nextbar').innerHTML='';
