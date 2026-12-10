@@ -3684,7 +3684,7 @@ ${worldPanel()}
 
 <section class="sec createpath" id="createband">
   ${N(2,'Create your experience: the second conversion path, drawn as a path with five stops')}
-  <div class="stack cp-head"><h2>Your people. Your idea. We make it happen.</h2><p>Tell us five things and we come back with a plan built around you.</p></div>
+  <div class="stack cp-head"><h2>Your people. Your idea. We make it happen.</h2><p>Tell us five things and we come back with a plan built just for you.</p></div>
   <div class="cpath" role="list">
     <svg class="cp-svg" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path class="cp-base" d="M80 136 C185 136,185 62,290 62 C395 62,395 136,500 136 C605 136,605 62,710 62 C815 62,815 136,920 136"/><path class="cp-line" pathLength="1" d="M80 136 C185 136,185 62,290 62 C395 62,395 136,500 136 C605 136,605 62,710 62 C815 62,815 136,920 136"/></svg>
     ${[['What you love','Sand, sea, snow, food, culture, quiet or loud.'],['Who is coming','Friends, family, a partner or a whole team.'],['The occasion','A birthday, a honeymoon, an away day, just because.'],['Where','Egypt or abroad. Or tell us to surprise you.'],['Budget','A range is fine. We build around it.']].map((x,i)=>`<div class="cp-stop" role="listitem" style="--i:${i}" data-go="create-form" tabindex="0"><i class="cp-dot" style="--cc:${['var(--c-sand)','var(--c-sea)','var(--c-summit)','var(--c-snow)','#482813'][i]};--cr:${[-8,6,-4,8,-6][i]}deg"><svg class="cpi" viewBox="0 0 100 100" aria-hidden="true">${CPI[i]}</svg><em>${i+1}</em></i><b>${x[0]}</b><span class="cp-hint">${x[1]}</span></div>`).join('')}
