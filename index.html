@@ -3430,17 +3430,17 @@ const CARDS=[
  {t:'Waking up on a boat, with the sea right outside',w:'sea',img:'img/memories/back-on-deck.webp',pos:'50% 65%',alt:'Friends sitting on the deck of a boat above the sea'},
  {t:'Sliding down a dune at sunrise',w:'sand',img:'img/trips/fayoum-day/dune-ridge.webp',pos:'50% 50%',alt:'A golden dune ridge in the Fayoum desert'},
  {t:'A 2 am start for a sunrise at the top',w:'summit',img:'img/created/st-catherine/02.webp',pos:'50% 55%',alt:'Watching the sunrise from the top of a mountain in Sinai'},
- {t:'Dinner cooked by a local family',w:'sand',img:'img/trips/fayoum/breakfast-table.webp',pos:'50% 55%',alt:'A group sharing a home-cooked meal at a long table'},
+ {t:'A whole day out on the slopes',w:'snow',img:'img/exp/snow/a-group-hug-in-the-snow.webp',pos:'50% 65%',alt:'Friends in ski suits hugging in the snow'},
  {t:'A first dive, with an instructor beside you',w:'sea',img:'img/trips/marsa-alam/first-dive-together.webp',pos:'50% 60%',alt:'Divers underwater together in clear blue water'},
- {t:"A night under more stars than you've ever seen",w:'sand',img:'img/trips/fayoum/tea-by-the-fire.webp',pos:'50% 45%',alt:'Pouring tea by the fire at night in the desert'},
+ {t:"A night under more stars than you've ever seen",w:'sand',img:'img/memories/video/marshmallows-by-the-fire.webp',pos:'50% 20%',alt:'Toasting marshmallows over a fire at night in the desert'},
  {t:'A long trail with a guide who knows every stone',w:'summit',img:'img/created/st-catherine/05.webp',pos:'50% 50%',alt:'Walking through a narrow canyon in Sinai'},
- {t:"An old town you'd never heard of",w:'sand',img:'img/trips/aswan/nubian-house-walls.webp',pos:'50% 50%',alt:'Painted walls of a Nubian house in Aswan'}
+ {t:'A walk in fresh snow as the light turns blue',w:'snow',img:'img/exp/snow/walking-into-the-blue-hour.webp',pos:'50% 60%',alt:'Two people walking across fresh snow below the mountains at dusk'}
 ];
 const cardPh=c=>`<div class="ph ph-img swipe-ph"><img src="${c.img}"${SS(c.img)} alt="${c.alt.replace(/"/g,'&quot;')}" decoding="async" style="object-position:${c.pos}" draggable="false"></div>`;
 const RESULTS={
- Classic:{w:'sea',trip:'ras-mohamed',line:"You love the trips people come back from talking about: the sea, the dunes, the sunsets. Here's one to start with."},
+ Classic:{w:'sea',trip:'ras-mohamed',line:"You're happiest by the water: mornings on a boat, a reef below you and the sea right outside. Here's one to start with."},
  Adventurer:{w:'summit',trip:'sinai-sunrise',line:"You'd rather earn the view. Early starts and long trails sound good to you."},
- Uncharted:{w:'sand',trip:'white-desert',line:"Familiar places aren't your thing. You want to go where few people have been."},
+ Uncharted:{w:'sand',trip:'white-desert',line:"You want quiet places few people reach: open desert, a fire at night and nothing but stars."},
  'Snow chaser':{w:'snow',trip:'lebanon-cedars',line:'For you, the best days are cold, bright and ended by something warm.'}
 };
 const PLANS=[
@@ -3702,8 +3702,8 @@ function swipeDoor(){
   if(m.i>=CARDS.length){
     const sc={sand:0,sea:0,summit:0,snow:0};m.likes.forEach(w=>sc[w]++);
     const vals=Object.values(sc),mx=Math.max(...vals);
-    let res;if(mx===0||vals.filter(v=>v===mx).length>2)res='Uncharted';else if(sc.summit===mx)res='Adventurer';else if(sc.snow===mx)res='Snow chaser';else res='Classic';
-    const R=RESULTS[res],top=ORDER.slice().sort((a,b)=>sc[b]-sc[a])[0],w=mx?top:R.w,places=DESTS.filter(d=>d.w===w).slice(0,3);
+    const tied=ORDER.filter(k=>sc[k]===mx),lastW=[...m.likes].reverse().find(k=>tied.includes(k))||tied[0];const BADGE={sea:'Classic',summit:'Adventurer',sand:'Uncharted',snow:'Snow chaser'};let res=mx===0?'Uncharted':BADGE[lastW];
+    const R=RESULTS[res],w=mx?lastW:R.w,places=DESTS.filter(d=>d.w===w).slice(0,3);
     state.persona={res,w};const trips=TRIPS.filter(t=>t.w===w).slice(0,3);
     return `<div class="xresult reveal"><div class="stack" style="justify-items:center;text-align:center;gap:6px"><span class="stampc solid">${sym(w,30)}${res}</span><h2>You're ${res==='Adventurer'||res==='Uncharted'?'an':'a'} ${res}.</h2><span class="muted" style="max-width:44ch">${R.line}</span></div>
       <div class="stack"><span class="eyebrow">Trips that match you</span>${tripRows(trips)}</div>
