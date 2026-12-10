@@ -3321,27 +3321,28 @@ function rateBlock(t){const r=TRATE[t.id],x=expNeed(t),first=TRIPS.filter(o=>o.w
   <span class="mono muted" style="font-size:.66rem">Illustrative scoring. Real ratings are set per trip against clear criteria.</span></div>`}
 const D=(d,left,few)=>({d,left,few:!!few});
 const TRIPS=[
- {id:'ras-mohamed',w:'sea',dest:'ras-mohammed',b:'Classic',t:'Ras Mohammed island hopping',kind:'weekend',dur:3,lvl:3,m:[2,3,5,2],price:7900,av:'live',dep:true,exps:['snorkelling','diving','boat'],dates:[D('Thu 3 Dec',6),D('Thu 17 Dec',0),D('Thu 7 Jan',11)],mo:['Dec','Jan']},
- {id:'dahab',w:'sea',dest:'dahab',b:'Classic',t:'Dahab reef & desert weekend',kind:'weekend',dur:3,lvl:2,m:[2,2,4,2],price:6900,av:'live',dep:true,exps:['snorkelling','diving','camping'],dates:[D('Thu 10 Dec',9),D('Thu 14 Jan',14)],mo:['Dec','Jan']},
- {id:'marsa-alam',w:'sea',dest:'marsa-alam',b:'Adventurer',t:'Marsa Alam first-dive weekend',kind:'weekend',dur:4,lvl:4,m:[3,4,5,2],price:9500,av:'request',dep:true,exps:['diving','boat'],dates:[D('Wed 9 Dec',null),D('Wed 13 Jan',null)],mo:['Dec','Jan']},
- {id:'hurghada',w:'sea',dest:'hurghada',b:'Classic',t:'Hurghada boat weekend',kind:'weekend',dur:3,lvl:2,m:[1,2,4,1],price:6400,av:'live',dep:false,exps:['boat','snorkelling'],dates:[D('Thu 10 Dec',4),D('Thu 28 Jan',16)],mo:['Dec','Jan']},
- {id:'fayoum-day',w:'sand',dest:'fayoum',b:'Classic',t:'New Year\'s Bedouin party in Fayoum',kind:'weekend',dur:2,lvl:2,m:[3,3,0,1],price:4900,opts:[['Camp in the desert',4900],['A room in Tunis Village',6490]],av:'live',dep:false,exps:['sandboarding','stargazing','camping','culture'],dates:[D('Thu 31 Dec',20,1)],mo:['Dec']},
- {id:'fayoum-jan',w:'sand',dest:'fayoum',b:'Classic',t:'Fayoum day trip',kind:'day',dur:1,lvl:2,m:[3,3,0,1],price:3300,av:'live',dep:false,exps:['sandboarding','stargazing','culture'],dates:[D('Fri 8 Jan',22),D('Fri 29 Jan',25)],mo:['Jan']},
- {id:'aswan-eid',w:'sand',dest:'aswan',b:'Classic',t:'Eid in Aswan',kind:'long',dur:4,lvl:2,m:[2,3,2,3],price:16900,av:'live',dep:false,exps:['boat','culture'],dates:[D('Wed 10 Mar',11)],mo:['Mar']},
- {id:'white-desert',w:'sand',dest:'white-desert',b:'Uncharted',t:'White Desert camp night',kind:'weekend',dur:2,lvl:3,m:[2,3,0,4],price:4200,av:'request',dep:false,exps:['camping','stargazing'],dates:[D('Thu 3 Dec',null),D('Thu 7 Jan',null)],mo:['Dec','Jan']},
- {id:'siwa',w:'sand',dest:'siwa',b:'Uncharted',t:'Siwa, four slow days',kind:'long',dur:4,lvl:2,m:[2,2,2,2],price:8200,av:'request',dep:true,exps:['culture','camping'],dates:[D('Thu 28 Jan',null),D('Tue 9 Mar',null)],mo:['Jan','Mar']},
- {id:'sinai-sunrise',w:'summit',dest:'st-catherine',b:'Adventurer',t:'Mount Sinai sunrise climb',kind:'weekend',dur:3,lvl:4,m:[4,5,0,3],price:5600,av:'live',dep:true,exps:['hiking','stargazing'],dates:[D('Thu 10 Dec',7),D('Thu 22 Apr',18)],mo:['Dec','Apr']},
- {id:'st-catherine',w:'summit',dest:'st-catherine',b:'Adventurer',t:'St Catherine three-peak trek',kind:'long',dur:4,lvl:5,m:[5,5,0,4],price:8800,av:'request',dep:true,exps:['hiking','camping'],dates:[D('Thu 7 Jan',null),D('Fri 14 May',null)],mo:['Jan','May']},
- {id:'lebanon-cedars',w:'snow',dest:'lebanon',b:'Snow chaser',t:'Lebanon snow weekend',kind:'long',dur:4,lvl:2,m:[2,3,2,1],price:14500,av:'live',dep:true,exps:['snow','hiking'],dates:[D('Thu 28 Jan',12),D('Wed 10 Mar',20)],mo:['Jan','Mar']},
- {id:'switzerland-alps',w:'snow',dest:'switzerland',b:'Snow chaser',t:'The Swiss Alps',kind:'long',dur:7,lvl:3,m:[3,4,3,3],price:68000,av:'request',dep:true,exps:['snow','hiking'],dates:[D('Sat 6 Feb',null)],mo:['Feb']},
- {id:'austria-tyrol',w:'snow',dest:'austria',b:'Snow chaser',t:'Tyrol, Austria',kind:'long',dur:6,lvl:3,m:[3,4,3,3],price:59000,av:'request',dep:true,exps:['snow'],dates:[D('Sat 20 Feb',null)],mo:['Feb']},
- {id:'greece-islands',w:'sea',dest:'greece',b:'Classic',t:'Greek islands by boat',kind:'long',dur:6,lvl:1,m:[1,2,4,1],price:46000,av:'request',dep:true,exps:['boat','snorkelling'],dates:[D('Sat 16 May',null)],mo:['May']}
+ {id:'ras-mohamed',w:'sea',dest:'ras-mohammed',b:'Classic',t:'Ras Mohammed island hopping',kind:'weekend',dur:3,lvl:3,m:[2,3,5,2],price:7900,av:'live',dep:true,exps:['snorkelling','diving','boat'],dates:[D('2026-12-03',6),D('2026-12-17',0),D('2027-01-07',11)],mo:['Dec','Jan']},
+ {id:'dahab',w:'sea',dest:'dahab',b:'Classic',t:'Dahab reef & desert weekend',kind:'weekend',dur:3,lvl:2,m:[2,2,4,2],price:6900,av:'live',dep:true,exps:['snorkelling','diving','camping'],dates:[D('2026-12-10',9),D('2027-01-14',14)],mo:['Dec','Jan']},
+ {id:'marsa-alam',w:'sea',dest:'marsa-alam',b:'Adventurer',t:'Marsa Alam first-dive weekend',kind:'weekend',dur:4,lvl:4,m:[3,4,5,2],price:9500,av:'request',dep:true,exps:['diving','boat'],dates:[D('2026-12-09',null),D('2027-01-13',null)],mo:['Dec','Jan']},
+ {id:'hurghada',w:'sea',dest:'hurghada',b:'Classic',t:'Hurghada boat weekend',kind:'weekend',dur:3,lvl:2,m:[1,2,4,1],price:6400,av:'live',dep:false,exps:['boat','snorkelling'],dates:[D('2026-12-10',4),D('2027-01-28',16)],mo:['Dec','Jan']},
+ {id:'fayoum-day',w:'sand',dest:'fayoum',b:'Classic',t:'New Year\'s Bedouin party in Fayoum',kind:'weekend',dur:2,lvl:2,m:[3,3,0,1],price:4900,opts:[['Camp in the desert',4900],['A room in Tunis Village',6490]],av:'live',dep:false,exps:['sandboarding','stargazing','camping','culture'],dates:[D('2026-12-31',20,1)],mo:['Dec']},
+ {id:'fayoum-jan',w:'sand',dest:'fayoum',b:'Classic',t:'Fayoum day trip',kind:'day',dur:1,lvl:2,m:[3,3,0,1],price:3300,av:'live',dep:false,exps:['sandboarding','stargazing','culture'],dates:[D('2027-01-08',22),D('2027-01-29',25)],mo:['Jan']},
+ {id:'aswan-eid',w:'sand',dest:'aswan',b:'Classic',t:'Eid in Aswan',kind:'long',dur:4,lvl:2,m:[2,3,2,3],price:16900,av:'live',dep:false,exps:['boat','culture'],dates:[D('2027-03-10',11)],mo:['Mar']},
+ {id:'white-desert',w:'sand',dest:'white-desert',b:'Uncharted',t:'White Desert camp night',kind:'weekend',dur:2,lvl:3,m:[2,3,0,4],price:4200,av:'request',dep:false,exps:['camping','stargazing'],dates:[D('2026-12-03',null),D('2027-01-07',null)],mo:['Dec','Jan']},
+ {id:'siwa',w:'sand',dest:'siwa',b:'Uncharted',t:'Siwa, four slow days',kind:'long',dur:4,lvl:2,m:[2,2,2,2],price:8200,av:'request',dep:true,exps:['culture','camping'],dates:[D('2027-01-28',null),D('2027-03-09',null)],mo:['Jan','Mar']},
+ {id:'sinai-sunrise',w:'summit',dest:'st-catherine',b:'Adventurer',t:'Mount Sinai sunrise climb',kind:'weekend',dur:3,lvl:4,m:[4,5,0,3],price:5600,av:'live',dep:true,exps:['hiking','stargazing'],dates:[D('2026-12-10',7),D('2027-04-22',18)],mo:['Dec','Apr']},
+ {id:'st-catherine',w:'summit',dest:'st-catherine',b:'Adventurer',t:'St Catherine three-peak trek',kind:'long',dur:4,lvl:5,m:[5,5,0,4],price:8800,av:'request',dep:true,exps:['hiking','camping'],dates:[D('2027-01-07',null),D('2027-05-14',null)],mo:['Jan','May']},
+ {id:'lebanon-cedars',w:'snow',dest:'lebanon',b:'Snow chaser',t:'Lebanon snow weekend',kind:'long',dur:4,lvl:2,m:[2,3,2,1],price:14500,av:'live',dep:true,exps:['snow','hiking'],dates:[D('2027-01-28',12),D('2027-03-10',20)],mo:['Jan','Mar']},
+ {id:'switzerland-alps',w:'snow',dest:'switzerland',b:'Snow chaser',t:'The Swiss Alps',kind:'long',dur:7,lvl:3,m:[3,4,3,3],price:68000,av:'request',dep:true,exps:['snow','hiking'],dates:[D('2027-02-06',null)],mo:['Feb']},
+ {id:'austria-tyrol',w:'snow',dest:'austria',b:'Snow chaser',t:'Tyrol, Austria',kind:'long',dur:6,lvl:3,m:[3,4,3,3],price:59000,av:'request',dep:true,exps:['snow'],dates:[D('2027-02-20',null)],mo:['Feb']},
+ {id:'greece-islands',w:'sea',dest:'greece',b:'Classic',t:'Greek islands by boat',kind:'long',dur:6,lvl:1,m:[1,2,4,1],price:46000,av:'request',dep:true,exps:['boat','snorkelling'],dates:[D('2027-05-16',null)],mo:['May']}
 ];
 const _MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],_DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 /* B2 (10 Dec 2026): today is the real date in Cairo, never a hard-coded one. Past departures are dropped once, here, so every list uses the same dates. */
 function cairoToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
 const TODAY_K=+cairoToday().replace(/-/g,'');
-TRIPS.forEach(t=>t.dates.forEach(x=>{x.s=x.d;{const p=x.s.split(' '),m=_MN.indexOf(p[2]),y=m>=10?2026:2027;x.k=y*10000+(m+1)*100+ +p[1]}if(t.dur>1){const p=x.s.split(' '),m=_MN.indexOf(p[2]),y=m>=10?2026:2027,e=new Date(y,m,+p[1]+t.dur-1,12);x.d=p[0]+' '+p[1]+(e.getMonth()===m?'':' '+p[2])+' to '+_DN[e.getDay()]+' '+e.getDate()+' '+_MN[e.getMonth()]}}));
+/* B3 (10 Dec 2026): dates in the data are full ISO dates (YYYY-MM-DD), so the year is never guessed. x.iso is the date, x.s the short label ('Thu 3 Dec'), x.d the label with the end day. A year is added only when it is not this year. */
+TRIPS.forEach(t=>t.dates.forEach(x=>{x.iso=x.d;const p=x.iso.split('-').map(Number),st=new Date(p[0],p[1]-1,p[2],12),ty=+cairoToday().slice(0,4);x.y=p[0];x.k=p[0]*10000+p[1]*100+p[2];x.s=_DN[st.getDay()]+' '+p[2]+' '+_MN[p[1]-1];x.d=x.s;if(t.dur>1){const e=new Date(p[0],p[1]-1,p[2]+t.dur-1,12);x.d=x.s+(e.getFullYear()!==p[0]?' '+p[0]:'')+' to '+_DN[e.getDay()]+' '+e.getDate()+' '+_MN[e.getMonth()]+(e.getFullYear()!==ty?' '+e.getFullYear():'')}else if(p[0]!==ty)x.d+=' '+p[0]}));
 TRIPS.forEach(t=>{t.dates=t.dates.filter(x=>x.k>=TODAY_K)});
 
 const TRIPX={'fayoum-jan':{
@@ -3565,7 +3566,7 @@ function availLine(t){
 const MOMENT={'lebanon-cedars':'The first snowfall of the trip','switzerland-alps':'A hot lunch after a cold morning','austria-tyrol':'Hot chocolate at the top','greece-islands':'The first swim in clear Aegean water','ras-mohamed':'Jumping off the top deck together','dahab':'Tea on the shore after swimming','marsa-alam':'The first breath underwater','hurghada':'Pizza on the boat between two islands','fayoum-day':'Counting down to midnight around the fire','fayoum-jan':'Everyone falling off the sandboard, laughing','aswan-eid':'The whole group at Abu Simbel','white-desert':'The whole camp lying back to watch the stars','siwa':'Floating in the salt lake, not trying','sinai-sunrise':'First light at the top, with friends','st-catherine':'Bedouin tea halfway up'};
 const KINDB={Adventurer:['▲','Adventure'],Uncharted:['✦','Uncharted'],'Snow chaser':['❄','Snow chaser'],Classic:null};
 function badgesOf(t){const out=[];if(FAVS.some(f=>f.trip===t.id))out.push(`<span class="bdg hf"><i>♥</i>Hajeela fav</span>`);out.push(`<span class="bdg">${sym(t.w,18)}${WORLDS[t.w].name} badge</span>`);const k=KINDB[t.b];if(k)out.push(`<span class="bdg"><i>${k[0]}</i>${k[1]}</span>`);return out.join('')}
-function departures(w){if(!departures.c){const out=[];TRIPS.forEach(t=>t.dates.forEach(x=>{const p=(x.s||x.d).split(' '),m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(p[2]),y=m>=10?2026:2027;out.push({t,x,wd:p[0],day:+p[1],mon:p[2],k:y*10000+(m+1)*100+ +p[1]})}));departures.c=out.filter(d=>d.k>=TODAY_K).sort((a,b)=>a.k-b.k)}return w?departures.c.filter(d=>d.t.w===w):departures.c}
+function departures(w){if(!departures.c){const out=[];TRIPS.forEach(t=>t.dates.forEach(x=>{const p=x.s.split(' ');out.push({t,x,wd:p[0],day:+p[1],mon:p[2],y:x.y,k:x.k})}));departures.c=out.sort((a,b)=>a.k-b.k)}const c=departures.c.filter(d=>d.k>=TODAY_K);return w?c.filter(d=>d.t.w===w):c}
 function depState(d){const l=d.x.left;const go=l===0||l==null?`data-go="trip-${d.t.id}"`:`data-book="${d.t.id}" data-bdep="${d.t.dates.indexOf(d.x)}"`;return l===0?['Full · join the waitlist','Waitlist',go]:l==null?['On request · we confirm in 24 h','Request',go]:[d.x.few?'Few spots left':l<=8?`Only ${l} spots left`:`${l} spots left`,'Request to book',go]}
 function depRow(d){const t=d.t,st=depState(d);return `<button class="dep ${d.x.left===0?'full':''}" ${st[2]}><span class="dd"><small>${d.wd}</small><b>${d.day}</b><small>${d.mon}</small></span><span class="dph" aria-hidden="true"></span><span class="di"><b>${esc(t.t)}</b><span class="small muted">${sym(t.w,14)} ${destOf(t.dest).n} · ${t.dur===1?'1 day':t.dur+' days'} · ${t.price==null?'price on request':'from '+money(t.price)}</span><span class="mono ds">${st[0]}</span></span><span class="btn sm ${st[1]!=='Full'?'solid':''}">${st[1]}</span></button>`}
 function nextBar(){const d=departures().find(x=>x.x.left);if(!d)return '';return `<button class="nextbar" ${depState(d)[2]}><span class="mono">Next trip out</span><b>${esc(d.t.t)}</b><span>${d.wd} ${d.day} ${d.mon} · ${d.x.few?'Few spots left':d.x.left+' spots left'}</span><span class="nb-go">Request to book</span></button>`}
@@ -4679,19 +4680,22 @@ V.play=(w)=>{
 V.match=()=>`<section class="sec xmap-sec"><div class="stack" style="justify-items:center;text-align:center;gap:4px">${N(9,'Discover yourself: the mood test, front and centre')}${state.match.i>=CARDS.length?'<h1 class="pg">Here is your kind of trip.</h1>':''}</div>
   ${swipeDoor()}</section>`;
 
-const CALM=Array.from({length:12},(_,i)=>new Date(2026,10+i,1,12));
+/* B3: the calendar runs 12 months from the current month in Cairo */
+const CALM=(()=>{const t=cairoToday().split('-').map(Number);return Array.from({length:12},(_,i)=>new Date(t[0],t[1]-1+i,1,12))})();
 const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MNF=['January','February','March','April','May','June','July','August','September','October','November','December'],DNS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const TODAY='2026-11-13';
+const TODAY=cairoToday();
 function calData(){if(calData.c)return calData.c;const days={},get=k=>days[k]||(days[k]={trips:[]});
   LW.forEach((l,i)=>{const d0=new Date(l.start+'T12:00:00');l.days.forEach((k,j)=>{const d=new Date(d0);d.setDate(d.getDate()+j);const c=get(iso(d));c.lw=i;if(k==='off')c.hol=l.name;if(k==='bridge')c.take=true})});
-  TRIPS.forEach(t=>t.dates.forEach(x=>{const p=(x.s||x.d).split(' '),m=MN.indexOf(p[2]),y=m>=10?2026:2027,start=iso(new Date(y,m,+p[1],12)),off=[];
+  TRIPS.forEach(t=>t.dates.forEach(x=>{const p=x.iso.split('-').map(Number),y=p[0],m=p[1]-1,start=x.iso,off=[];
     const run={t,x,start,off};
-    for(let j=0;j<t.dur;j++){const d=new Date(y,m,+p[1]+j,12),c=get(iso(d)),wd=d.getDay();c.trips.push({run,first:j===0});if(t.dur>1&&wd!==5&&wd!==6&&!c.hol){c.take=true;off.push(DNS[wd]+' '+d.getDate())}}}));
+    for(let j=0;j<t.dur;j++){const d=new Date(y,m,p[2]+j,12),c=get(iso(d)),wd=d.getDay();c.trips.push({run,first:j===0});if(t.dur>1&&wd!==5&&wd!==6&&!c.hol){c.take=true;off.push(DNS[wd]+' '+d.getDate())}}}));
   return calData.c=days}
 function calTrip(run){const t=run.t;return `<button class="calrow" data-go="trip-${t.id}">${sym(t.w,26)}<span><b>${t.t}</b><span class="mono muted">${run.x.d} · ${t.dur===1?'1 day':t.dur+' days'} · ${run.off.length?'take '+run.off.join(' + ')+' off':'no leave needed'}</span></span></button>`}
 function calLW(i){const l=LW[i];return `<div class="box" style="gap:8px"><span class="eyebrow">National holiday${l.est?' · estimate':''}</span><h3 style="margin:0">${l.name}</h3><div class="daystrip">${strip(l)}</div><span class="mono muted">${l.days.length} days in a row · ${l.note}</span><div><button class="btn sm" data-go="create-form" data-lwpick="${i}">Customise your own for these days</button></div></div>`}
-V.weekends=()=>{const D_=calData(),mi=state.calM,m0=CALM[mi],y=m0.getFullYear(),mo=m0.getMonth(),n=new Date(y,mo+1,0).getDate(),lead=new Date(y,mo,1).getDay(),sel=state.calD;
+/* B3: open on the current month; if it has no trips left, on the next month that has some, with a note */
+function calStart(){const has=i=>{const m=CALM[i];return departures().some(d=>d.x.y===m.getFullYear()&&_MN.indexOf(d.mon)===m.getMonth())};if(has(0))return [0,''];for(let i=1;i<CALM.length;i++)if(has(i))return [i,`No trips left in ${MNF[CALM[0].getMonth()]}, so we opened on ${MNF[CALM[i].getMonth()]}.`];return [0,'']}
+V.weekends=()=>{if(state.calM==null){const c=calStart();state.calM=c[0];state.calNote=c[1]}const D_=calData(),mi=state.calM,m0=CALM[mi],y=m0.getFullYear(),mo=m0.getMonth(),n=new Date(y,mo+1,0).getDate(),lead=new Date(y,mo,1).getDay(),sel=state.calD;
   let cells='';for(let i=0;i<lead;i++)cells+='<span></span>';
   const lws=new Set(),runs=[];
   for(let dd=1;dd<=n;dd++){const d=new Date(y,mo,dd,12),k=iso(d),c=D_[k]||{trips:[]},wd=d.getDay(),we=wd===5||wd===6;
@@ -4715,7 +4719,7 @@ V.weekends=()=>{const D_=calData(),mi=state.calM,m0=CALM[mi],y=m0.getFullYear(),
 <div class="calpills" role="tablist" aria-label="Month">${CALM.map((m,i)=>`<button class="calpill ${i===mi?'on':''}" role="tab" aria-selected="${i===mi}" data-calmi="${i}">${MN[m.getMonth()]}${m.getMonth()===0?' <small>'+m.getFullYear()+'</small>':''}</button>`).join('')}</div>
 
 <div class="cal"><div style="display:grid;gap:10px;min-width:0">
-  <div class="calhead" style="justify-content:flex-end"><button class="btn sm" data-calnext="1">Next long weekend</button></div>
+  ${state.calNote&&mi===calStart()[0]?`<p class="small muted" role="status" style="margin:0">${state.calNote}</p>`:''}<div class="calhead" style="justify-content:flex-end"><button class="btn sm" data-calnext="1">Next long weekend</button></div>
   <div class="calgrid">${DNS.map(x=>`<span class="dow">${x}</span>`).join('')}${cells}</div>
   <p class="mono muted" style="font-size:.68rem;margin:0">Islamic holidays depend on the moon sighting, and some holidays move to Thursday. Dates update when announced.</p>
 </div><aside class="calside">${side}</aside></div></section>`};
@@ -5042,7 +5046,7 @@ function madeCard(m){return pcard({go:'made-'+m.id,img:'Photo · '+m.mems[0][0],
 
 /* ---------- State + router ---------- */
 const state={nr:{sent:false,call:false,notify:false},world:'sand',cur:'EGP',rules:{avail:'request',pay:'full',prop:'call',cur:'egp'},
- env:null,tripView:'list',calM:0,calW:null,calD:null,readW:'sea',packed:{},
+ env:null,tripView:'list',calM:null,calW:null,calD:null,readW:'sea',packed:{},
  f:{q:'',w:null,kind:null,dest:null,exp:null,mo:'',dur:'',max:1000000,lvl:0,open:false},moreOpen:false,
  bk:{},mg:{open:false},cr:{step:1,plan:null,occ:null,w:null,acts:[],flex:false,lw:null,n:6,budget:6000,per:true,via:'WhatsApp',sent:false},
  prop:{opts:[false,false],status:null},gr:{sent:false,step:1},fv:{},match:{i:0,likes:[]},play:{},readTag:'All',favK:'All'};
@@ -5336,7 +5340,7 @@ document.addEventListener('click',e=>{
   if(d.calw!=null){state.calW=d.calw||null;rerender();return}
   if(d.calm){state.calM=Math.max(0,Math.min(CALM.length-1,state.calM+(d.calm==='next'?1:-1)));state.calD=null;rerender();return}
   if(d.calday!=null&&!d.go){state.calD=d.calday||null;rerender();return}
-  if(d.calnext){const cur=state.calD||iso(CALM[state.calM]);const l=LW.find(l=>l.start>cur&&l.start<'2027-11')||LW[0];const dt=new Date(l.start+'T12:00:00');state.calM=CALM.findIndex(m=>m.getFullYear()===dt.getFullYear()&&m.getMonth()===dt.getMonth());state.calD=l.start;rerender();return}
+  if(d.calnext){const cur=state.calD||iso(CALM[state.calM]);const l=LW.find(l=>l.start>cur&&l.start<iso(new Date(CALM[11].getFullYear(),CALM[11].getMonth()+1,1,12)))||LW[0];const dt=new Date(l.start+'T12:00:00');state.calM=CALM.findIndex(m=>m.getFullYear()===dt.getFullYear()&&m.getMonth()===dt.getMonth());state.calD=l.start;rerender();return}
   if(d.rw){pkWorld(d.rw);return}
   if(d.pk){state.packed[d.pk]=!state.packed[d.pk];pkSync();return}
   if(d.nrcall){state.nr.call=true;rerender();return}
