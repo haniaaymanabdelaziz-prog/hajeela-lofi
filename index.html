@@ -108,7 +108,7 @@ dialog.hostdlg[open]{animation:hdin .35s cubic-bezier(.2,.9,.3,1)}@keyframes hdi
 .cv .cv-prog li.done button{color:#ebebdc;cursor:pointer}.cv .cv-prog li.done i{background:#ebebdc;color:#482813;border-color:#ebebdc}
 .cv .cv-prog li.done button:hover{background:rgba(235,235,220,.12)}.cv .cv-prog li.done button:hover span{text-decoration:none}
 .cv .cv-prog li.cur button{background:var(--sc,var(--c-sand));color:#482813;transform:rotate(-1.5deg)}.cv .cv-prog li.cur i{background:#482813;color:#ebebdc;border-color:#482813}
-.cv .cv-prog button:focus-visible{outline:3px solid var(--sc,#f5eea4);outline-offset:2px}
+.cv .cv-prog button:focus-visible{outline:3px solid var(--sc,#482813);outline-offset:2px}
 .cv .bk-of{font:800 12px/1 var(--display);text-transform:uppercase;letter-spacing:.06em;color:#482813;opacity:.7;white-space:nowrap}
 @media(max-width:700px){.cv .cv-prog{flex-direction:column;align-items:flex-start}.cv .cv-prog li:not(.cur) span{display:none}.cv .cv-prog li:not(.cur) button{padding:6px}.cv .bk-of{align-self:flex-start}}
 /* Hero on phones (9 Dec 2026): the landscapes end in a dark ground band that read as an off-brand brown under the mood picker.
@@ -2933,14 +2933,14 @@ html:not(.over-hero) .nav{background:rgba(244,244,234,.96)!important;border-bott
 .cv .cv-prog li.done button{color:#482813!important}
 .cv .cv-prog li.done i{background:transparent!important;color:#482813!important;border-color:#482813!important}
 .cv .cv-prog li.done button:hover{background:rgba(72,40,19,.06)!important}
-.cv .cv-prog li.cur button{background:#f5eea4!important;color:#482813!important;box-shadow:inset 0 0 0 1.5px #482813}
-.cv .cv-prog li.cur i{background:#482813!important;color:#f5eea4!important;border-color:#482813!important}
+.cv .cv-prog li.cur button{background:#482813!important;color:#ebebdc!important;box-shadow:none}
+.cv .cv-prog li.cur i{background:#ebebdc!important;color:#482813!important;border-color:#ebebdc!important}
 .cv-card{border:1.5px solid transparent}
-.cv-card.on{background:#f5eea4!important;color:#482813!important;border-color:#482813!important}
+.cv-card.on{background:#fbfaf3!important;box-shadow:0 0 0 1px #482813,0 10px 22px -14px rgba(72,40,19,.45)!important;color:#482813!important;border-color:#482813!important}
 .cv-card.on span{color:#6b4a32!important;opacity:1!important}
-.cv-card.on i{background:#482813!important;border-color:#482813!important;color:#f5eea4!important}
+.cv-card.on i{background:#482813!important;border-color:#482813!important;color:#ebebdc!important}
 .cv-card.world.on svg{filter:none!important}
-.cv .chip.on{background:#f5eea4!important;color:#482813!important;border-color:#482813!important}
+.cv .chip.on{background:#482813!important;color:#ebebdc!important;border-color:#482813!important}
 /* from an idea to a trip: fine dashed brown line (10 Dec 2026) */
 .createpath .cp-line{display:none}
 .createpath .cp-base{stroke:#482813!important;stroke-dasharray:5 7!important;stroke-width:1.5px!important;vector-effect:non-scaling-stroke;opacity:.8}
@@ -2964,7 +2964,7 @@ svg.hb-stk{width:clamp(150px,16vw,230px)!important}
 @media(max-width:640px){svg.hb-stk{width:120px!important}}
 svg.stk,svg.hb-stk{overflow:visible}
 /* 'Let's plan it together' as a real Hajeela sticker: pill, cream die-cut edge, soft shadow (10 Dec 2026) */
-.cv-tag{border:0!important;outline:0!important;border-radius:999px!important;background:#f5eea4!important;padding:14px 26px 12px!important;box-shadow:0 0 0 7px #f8f7ef,0 10px 18px -6px rgba(72,40,19,.28)!important;transform:rotate(-3deg)!important;margin:12px 0 10px 10px!important}
+.cv-tag{border:0!important;outline:0!important;border-radius:999px!important;background:#482813!important;color:#ebebdc!important;padding:14px 26px 12px!important;box-shadow:0 0 0 7px #f8f7ef,0 10px 18px -6px rgba(72,40,19,.28)!important;transform:rotate(-3deg)!important;margin:12px 0 10px 10px!important}
 /* header: no bar, just the logo and buttons pinned (10 Dec 2026) */
 html .nav{transition:transform .35s cubic-bezier(.2,.7,.2,1)!important}html.nav-hid .nav{transform:translateY(-120%)}
 html .nav,html.over-hero .nav,html:not(.over-hero) .nav{background:transparent!important;box-shadow:none!important;border-bottom-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none}
