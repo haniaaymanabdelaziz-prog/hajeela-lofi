@@ -534,8 +534,10 @@ html.tv-lock,html.tv-lock body{overflow:hidden}
 .arrow span{font-family:var(--mono);font-size:.74rem;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
 .swipe{text-align:left}
 @media (max-width:640px){.deck-row{grid-template-columns:1fr 1fr;row-gap:16px}.deck-row .deck{grid-column:1/-1;grid-row:1;justify-self:center}.arrow.no{justify-self:end;margin-right:10px}.arrow.yes{justify-self:start;margin-left:10px}.arrow{grid-auto-flow:column;align-items:center}.arrow.yes span{order:2}.arrow i{width:56px;height:56px}}
-.nores{display:grid;gap:28px}
-.nores-head{display:grid;gap:10px;max-width:62ch}
+.nores{display:grid;gap:14px;justify-items:start;max-width:46ch;padding:clamp(40px,8vw,96px) 0}
+.nores p{margin:0 0 10px}
+.nores-link{background:none;border:0;padding:0;min-height:44px;color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.nores-link:hover{text-decoration-thickness:2px}
 .asked{display:flex;flex-wrap:wrap;gap:6px}
 .asked span{border:1px dashed var(--line);border-radius:999px;padding:4px 10px;font-size:.8rem;color:var(--ink-2)}
 .near{display:grid;gap:8px;min-width:0}
@@ -4072,29 +4074,11 @@ function nearMisses(){
   state.f=f;return out;
 }
 function noResults(active){
-  const f=state.f,q=(f.q||'').trim(),near=nearMisses(),nr=state.nr;
-  const ask=(q?'“'+q+'”'+(active.length?', ':''):'')+active.join(', ');
-  return `<div class="nores reveal">
-  <div class="nores-head">${N('E','Empty state: nothing matches, so we help instead of stopping')}<h2>${q&&!active.length?`We couldn't find “${esc(q)}”.`:`Can't find the trip you're looking for?`} Let's create it together.</h2>
-    <p class="muted">Have something else in mind? Tell us and we'll plan it with you.</p>
-  </div>
-  ${near.length?`<div class="stack"><h3>You might also like</h3><div class="lsgrid">${near.map(([t])=>tripCard(t)).join('')}</div></div>`:''}
-  <div class="stack"><h3>Or tell us what you are looking for</h3>
-  <div class="help3">
-    <div class="box">${nr.sent?`<span class="status neutral">Sent</span><h3>Your request is on its way!</h3><p class="muted small">Thanks for reaching out. The Hajeela team will get back to you soon, on WhatsApp or email, whichever you gave us.${nr.notify?' We will also tell you the moment a trip like this opens.':''}</p><div class="row"><button class="btn sm" data-go="home">Back to home</button><button class="btn sm" data-clearf="1">Keep exploring</button></div>`
-      :`<span class="eyebrow">Fill a short form</span><h3>Tell us in a few lines</h3>
-      <div class="field"><label for="nrwhat">What you have in mind</label><textarea id="nrwhat">${esc(ask?'I was looking for: '+ask+'. ':'')}</textarea></div>
-      <div class="grid g2" style="gap:10px"><div class="field"><label for="nrname">Your name</label><input id="nrname" ${fai(nr.err,'nrname')}>${ferr(nr.err,'nrname')}</div><div class="field"><label for="nrvia">WhatsApp or email</label><input id="nrvia" placeholder="+20 or name@email.com" ${fai(nr.err,'nrvia')}>${ferr(nr.err,'nrvia')}</div></div>
-      <label class="row small"><input type="checkbox" id="nrnotify" ${nr.notify?'checked':''}> Tell me when a trip like this opens</label>
-      ${nr.sendErr?reqFail():''}<div class="row"><button class="btn solid sm" data-nrsend="1" ${nr.busy?'disabled aria-busy="true"':''}>${nr.busy?'Sending…':'Send to the team'}</button><span class="mono muted">No account needed</span></div>`}
-    </div>
-    <div class="box"><span class="eyebrow">Talk to a person</span><h3>Rather just ask someone?</h3>
-      <div class="who"><i></i><span class="small"><b>The Hajeela team</b><br><span class="muted">Sun to Thu, 10 am to 6 pm</span></span></div>
-      <p class="muted small">Send a message or a voice note. We will ask a couple of questions to understand what you want, then suggest something.</p>
-      ${nr.call?`<span class="status neutral">Call back requested</span>`:`<div class="row"><a class="btn solid sm" href="https://wa.me/201277113337" target="_blank" rel="noopener">WhatsApp us</a><a class="btn sm" href="mailto:info@hajeela.com">Email us</a></div><p class="small muted" style="margin:0">+20 127 711 3337 · info@hajeela.com</p>`}
-    </div>
-  </div></div>
-  <div class="row"><span class="mono muted">Want something fully your own?</span><button class="btn sm" data-go="create">Create your trip</button></div>
+  return `<div class="nores reveal">${N('E','Empty state: one message, one action')}
+  <h2>Can't find your trip?</h2>
+  <p class="muted">Tell us what you have in mind. We'll help you make it happen.</p>
+  <button class="btn solid" data-go="create">Create your own trip</button>
+  <button class="nores-link" data-clearf="1">Clear filters and explore all upcoming trips.</button>
 </div>`;
 }
 /* Listing */
@@ -5292,7 +5276,7 @@ document.addEventListener('click',e=>{
   if(d.f){const [k,v]=d.f.split(':');const val=k==='max'||k==='lvl'?+v:k==='open'?true:v;const off=k==='max'?1000000:k==='lvl'?0:k==='open'?false:k==='mo'?'':null;state.f[k]=String(state.f[k])===String(val)?off:val;if(k==='w'){state.f.dest=null;setWorld(state.f.w)}if(k==='dest'){state.f.w=null;setWorld(null)}if(k!=='open')state.fslot=null;rerender();say();return}
   if(d.fw){const w=d.fw==='all'||state.f.w===d.fw?null:d.fw;state.f.w=w;state.f.dest=null;state.fslot=null;setWorld(w);const h=location.hash.slice(1);if(/^trips-(sand|sea|summit|snow)$/.test(h))go(w?'trips-'+w:'trips');else rerender();return}
   if(el.id==='moreBtn'){state.moreOpen=!state.moreOpen;rerender();return}
-  if(d.clearf){state.mapSel=null;state.xtab=null;state.nr={sent:false,call:false,notify:false};state.fslot=null;setWorld(null);state.f={q:'',w:null,kind:null,dest:null,exp:null,mo:'',dur:'',max:1000000,lvl:0,open:false};rerender();return}
+  if(d.clearf){state.mapSel=null;state.xtab=null;state.nr={sent:false,call:false,notify:false};state.fslot=null;setWorld(null);state.f={q:'',w:null,kind:null,dest:null,exp:null,mo:'',dur:'',max:1000000,lvl:0,open:false};if(/^#trips-/.test(location.hash)){go('trips');return}rerender();return}
   if(d.ans!=null){const s=state.play;if(s.picked==null){s.prev=s.score;s.picked=+d.ans;if(+d.ans===PLAY[s.w].qs[s.i][2]){s.score++;s.last='right'}else s.last='wrong'}if(!stageUpdate('answer'))rerender();return}
   if(d.next){const s=state.play;s.i++;s.picked=null;s.prev=s.score;s.last=null;if(!stageUpdate('next'))rerender();return}
   if(d.retryq){const s=state.play;s.picked=null;s.last=null;const el=stageSync();if(el)el.classList.remove('wrong');else rerender();return}
