@@ -2981,6 +2981,15 @@ svg.stk,svg.hb-stk{overflow:visible}
 
 html .nav,html.over-hero .nav,html:not(.over-hero) .nav{background:transparent!important;box-shadow:none!important;border-bottom-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none}
 html .nav>*{pointer-events:auto}
+/* numbers in the Hajeela path style: brown circle, dashed inner ring, dotted connectors (10 Dec 2026) */
+.tx-when .mono,.tx-scenes li>.mono,.ab-steps .art-n{position:relative;display:grid!important;place-items:center;width:48px!important;height:48px!important;border-radius:50%;background:#482813!important;color:#ebebdc!important;border:0!important;font:800 14px/1 var(--display)!important;letter-spacing:0;font-style:normal!important;box-shadow:0 6px 14px -6px rgba(72,40,19,.45);z-index:1}
+.tx-when .mono::after,.tx-scenes li>.mono::after,.ab-steps .art-n::after{content:"";position:absolute;inset:4px;border:2px dashed rgba(235,235,220,.55);border-radius:50%}
+.tx-days li:nth-child(odd) .tx-when .mono,.tx-scenes li:nth-child(odd)>.mono,.ab-steps li:nth-child(odd) .art-n{transform:rotate(-6deg)}
+.tx-days li:nth-child(even) .tx-when .mono,.tx-scenes li:nth-child(even)>.mono,.ab-steps li:nth-child(even) .art-n{transform:rotate(5deg)}
+.tx-days::before{border-left:3px dotted rgba(72,40,19,.4)!important;left:22px!important}
+.tx-scenes li{align-items:center!important}
+.tx-rail .mono{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px dashed rgba(72,40,19,.5);font:800 11px/1 var(--display);color:#482813}
+.tx-rail button{align-items:center!important}
 .cv-tagw{position:relative;display:inline-block;margin:34px 0 44px;padding-right:44px}
 .cv-tagw .cv-tag{position:relative;z-index:1}
 svg.tg-s{position:absolute;z-index:2;height:auto;overflow:visible;filter:drop-shadow(0 6px 10px rgba(72,40,19,.2));pointer-events:none}
