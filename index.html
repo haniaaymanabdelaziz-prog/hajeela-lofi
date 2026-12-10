@@ -3338,7 +3338,11 @@ const TRIPS=[
  {id:'greece-islands',w:'sea',dest:'greece',b:'Classic',t:'Greek islands by boat',kind:'long',dur:6,lvl:1,m:[1,2,4,1],price:46000,av:'request',dep:true,exps:['boat','snorkelling'],dates:[D('Sat 16 May',null)],mo:['May']}
 ];
 const _MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],_DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-TRIPS.forEach(t=>t.dates.forEach(x=>{x.s=x.d;if(t.dur>1){const p=x.s.split(' '),m=_MN.indexOf(p[2]),y=m>=10?2026:2027,e=new Date(y,m,+p[1]+t.dur-1,12);x.d=p[0]+' '+p[1]+(e.getMonth()===m?'':' '+p[2])+' to '+_DN[e.getDay()]+' '+e.getDate()+' '+_MN[e.getMonth()]}}));
+/* B2 (10 Dec 2026): today is the real date in Cairo, never a hard-coded one. Past departures are dropped once, here, so every list uses the same dates. */
+function cairoToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+const TODAY_K=+cairoToday().replace(/-/g,'');
+TRIPS.forEach(t=>t.dates.forEach(x=>{x.s=x.d;{const p=x.s.split(' '),m=_MN.indexOf(p[2]),y=m>=10?2026:2027;x.k=y*10000+(m+1)*100+ +p[1]}if(t.dur>1){const p=x.s.split(' '),m=_MN.indexOf(p[2]),y=m>=10?2026:2027,e=new Date(y,m,+p[1]+t.dur-1,12);x.d=p[0]+' '+p[1]+(e.getMonth()===m?'':' '+p[2])+' to '+_DN[e.getDay()]+' '+e.getDate()+' '+_MN[e.getMonth()]}}));
+TRIPS.forEach(t=>{t.dates=t.dates.filter(x=>x.k>=TODAY_K)});
 
 const TRIPX={'fayoum-jan':{
   pop:['Sandboarding at sunset','A 4x4 safari through the desert','Dinner, a bonfire and the stars'],
@@ -3561,7 +3565,7 @@ function availLine(t){
 const MOMENT={'lebanon-cedars':'The first snowfall of the trip','switzerland-alps':'A hot lunch after a cold morning','austria-tyrol':'Hot chocolate at the top','greece-islands':'The first swim in clear Aegean water','ras-mohamed':'Jumping off the top deck together','dahab':'Tea on the shore after swimming','marsa-alam':'The first breath underwater','hurghada':'Pizza on the boat between two islands','fayoum-day':'Counting down to midnight around the fire','fayoum-jan':'Everyone falling off the sandboard, laughing','aswan-eid':'The whole group at Abu Simbel','white-desert':'The whole camp lying back to watch the stars','siwa':'Floating in the salt lake, not trying','sinai-sunrise':'First light at the top, with friends','st-catherine':'Bedouin tea halfway up'};
 const KINDB={Adventurer:['▲','Adventure'],Uncharted:['✦','Uncharted'],'Snow chaser':['❄','Snow chaser'],Classic:null};
 function badgesOf(t){const out=[];if(FAVS.some(f=>f.trip===t.id))out.push(`<span class="bdg hf"><i>♥</i>Hajeela fav</span>`);out.push(`<span class="bdg">${sym(t.w,18)}${WORLDS[t.w].name} badge</span>`);const k=KINDB[t.b];if(k)out.push(`<span class="bdg"><i>${k[0]}</i>${k[1]}</span>`);return out.join('')}
-function departures(w){if(!departures.c){const out=[];TRIPS.forEach(t=>t.dates.forEach(x=>{const p=(x.s||x.d).split(' '),m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(p[2]),y=m>=10?2026:2027;out.push({t,x,wd:p[0],day:+p[1],mon:p[2],k:y*10000+(m+1)*100+ +p[1]})}));departures.c=out.filter(d=>d.k>=20261113).sort((a,b)=>a.k-b.k)}return w?departures.c.filter(d=>d.t.w===w):departures.c}
+function departures(w){if(!departures.c){const out=[];TRIPS.forEach(t=>t.dates.forEach(x=>{const p=(x.s||x.d).split(' '),m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(p[2]),y=m>=10?2026:2027;out.push({t,x,wd:p[0],day:+p[1],mon:p[2],k:y*10000+(m+1)*100+ +p[1]})}));departures.c=out.filter(d=>d.k>=TODAY_K).sort((a,b)=>a.k-b.k)}return w?departures.c.filter(d=>d.t.w===w):departures.c}
 function depState(d){const l=d.x.left;const go=l===0||l==null?`data-go="trip-${d.t.id}"`:`data-book="${d.t.id}" data-bdep="${d.t.dates.indexOf(d.x)}"`;return l===0?['Full · join the waitlist','Waitlist',go]:l==null?['On request · we confirm in 24 h','Request',go]:[d.x.few?'Few spots left':l<=8?`Only ${l} spots left`:`${l} spots left`,'Request to book',go]}
 function depRow(d){const t=d.t,st=depState(d);return `<button class="dep ${d.x.left===0?'full':''}" ${st[2]}><span class="dd"><small>${d.wd}</small><b>${d.day}</b><small>${d.mon}</small></span><span class="dph" aria-hidden="true"></span><span class="di"><b>${esc(t.t)}</b><span class="small muted">${sym(t.w,14)} ${destOf(t.dest).n} · ${t.dur===1?'1 day':t.dur+' days'} · ${t.price==null?'price on request':'from '+money(t.price)}</span><span class="mono ds">${st[0]}</span></span><span class="btn sm ${st[1]!=='Full'?'solid':''}">${st[1]}</span></button>`}
 function nextBar(){const d=departures().find(x=>x.x.left);if(!d)return '';return `<button class="nextbar" ${depState(d)[2]}><span class="mono">Next trip out</span><b>${esc(d.t.t)}</b><span>${d.wd} ${d.day} ${d.mon} · ${d.x.few?'Few spots left':d.x.left+' spots left'}</span><span class="nb-go">Request to book</span></button>`}
@@ -3582,7 +3586,7 @@ const PRICED=['fayoum-day','fayoum-jan','aswan-eid'];TRIPS.forEach(t=>{if(!PRICE
 const FEAT=[['fayoum-day',31,'Dec'],['fayoum-jan',8,'Jan'],['fayoum-jan',29,'Jan'],['aswan-eid',10,'Mar']];
 /* Upcoming trips page = the homepage's 'Leaving soon', continued (8 Dec 2026): the same card, the same four-up rows,
    the same featured departures first, then every other trip's next departure. Past dates never show. */
-function featDeps(list){const today=+iso(new Date()).replace(/-/g,''),ids=new Set(list.map(t=>t.id)),deps=departures().filter(d=>ids.has(d.t.id)&&d.k>=today);
+function featDeps(list){const today=TODAY_K,ids=new Set(list.map(t=>t.id)),deps=departures().filter(d=>ids.has(d.t.id)&&d.k>=today);
   return FEAT.map(f=>deps.find(d=>d.t.id===f[0]&&+d.day===f[1])).filter(Boolean)}
 /* Only the trips that are really open: the same four as the homepage (Hania, 8 Dec 2026) */
 function upRows(list){const ds=featDeps(list);if(state.tsort==='price')ds.sort((x,y)=>(x.t.price??1e12)-(y.t.price??1e12));return ds.length?`<div class="lsgrid">${ds.map(lsCard).join('')}</div>`:''}
@@ -3982,7 +3986,7 @@ function destInfo(id){
     <div class="months">${MON.map((m,k)=>`<i class="${I.best.includes(k)?'on':''}">${m}</i>`).join('')}</div>
     <div class="xloved">${I.loved.map(x=>`<span>${x[0]}</span>`).join('')}</div>
     <button class="btn solid lgb" data-go="dest-${id}">Explore ${short}</button>
-    <span class="small muted" style="text-align:center">${list.length} trip${list.length===1?'':'s'} you can book${list[0]?' · next '+list[0].dates[0].d:''}</span></aside>`;
+    <span class="small muted" style="text-align:center">${list.length} trip${list.length===1?'':'s'} you can book${list[0]&&list[0].dates[0]?' · next '+list[0].dates[0].d:''}</span></aside>`;
 }
 const GX=lo=>(lo+10)*17.857,GY=la=>(49-la)*23.2;
 const eLo=x=>25.5+(x-48)*0.02086,eLa=y=>31.26-(y-40)*0.02037;
@@ -4122,7 +4126,7 @@ V.trip=(id)=>{
   const t=byId(id);if(!t)return V.trips();
   const d=Object.assign({},DEST[t.w],TRIPX[t.id]||{},TONE[t.id]?{one:TONE[t.id]}:{}),av=availOf(t);
   const tot=d.pocket.reduce((a,b)=>a+b[1],0);
-  const next=t.dates.find(x=>x.left!==0)||t.dates[0];
+  const next=t.dates.find(x=>x.left!==0)||t.dates[0]||{d:'New dates coming soon',left:null};
   const SEC=[['overview','Overview'],['itinerary','Itinerary'],['included',"What's included"],['expect','What to expect'],['practical','The essentials'],['gallery','Postcards']].filter(x=>!(d.noExpect&&x[0]==='expect'));
   const st=x=>av==='live'?(x.left===0?['Sold out','out']:x.few?['Few spots left','few']:x.left<=8?[x.left+' spots left','few']:['Open','open']):['On request','req'];
   const dur=t.dur===1?'1 day':t.dur+' days';
@@ -4141,7 +4145,7 @@ V.trip=(id)=>{
         <span class="small muted">No account needed, for you or for them. Booking together? Each friend books their own place on the same date.</span>
       </div></div></div>`:'';
   const sh_=(n,h,sub)=>`<header class="tx-sh"><h2>${h}</h2>${sub?`<p class="muted">${sub}</p>`:''}</header>`;
-  const dateRows=t.dates.map(x=>{const q=st(x);return `<li class="tx-dep ${q[1]}"><b>${x.d}</b><span>${q[0]}</span></li>`}).join('');
+  const dateRows=t.dates.map(x=>{const q=st(x);return `<li class="tx-dep ${q[1]}"><b>${x.d}</b><span>${q[0]}</span></li>`}).join('')||'<li class="tx-dep req"><b>New dates coming soon</b><span>Message us</span></li>';
   return `${shareSheet}
 <section class="tx-hero">
   <div class="tx-crumb"><button class="tx-back" data-go="trips">${ARW('w')} All trips</button><span class="small muted">Explore / ${destOf(t.dest).n}</span></div>
@@ -4232,7 +4236,7 @@ V.book=(id)=>{
     <span class="small muted">No account and no payment here. We confirm availability first, then arrange payment with you directly.</span></aside>`:'';
   let body='';
   if(b.step===1)body=`<header class="bk-q"><h2>Choose your departure.</h2><p class="muted">Pick a date and tell us how many of you are coming. We check availability and get back to you. Nothing is paid on the website.</p></header>
-    <div class="bk-rows" role="radiogroup" aria-label="Departures">${t.dates.map((x,i)=>{const full=live&&x.left===0;return `<button class="bk-row ${b.dep===i?'on':''}" role="radio" aria-checked="${b.dep===i}" data-bdep="${i}" ${full?'disabled':''}><i aria-hidden="true"></i><b>${x.d}</b><span>${dst(x)}</span><span class="mono">${money(price)}</span></button>`}).join('')}</div>
+    ${t.dates.length?'':'<p class="muted">No dates are open for this trip yet. Message us and we tell you when the next one is set.</p>'}<div class="bk-rows" role="radiogroup" aria-label="Departures">${t.dates.map((x,i)=>{const full=live&&x.left===0;return `<button class="bk-row ${b.dep===i?'on':''}" role="radio" aria-checked="${b.dep===i}" data-bdep="${i}" ${full?'disabled':''}><i aria-hidden="true"></i><b>${x.d}</b><span>${dst(x)}</span><span class="mono">${money(price)}</span></button>`}).join('')}</div>
     ${t.opts?`<div class="bk-q" style="margin-top:var(--sp3)"><b>Where do you want to sleep?</b></div><div class="bk-rows" role="radiogroup" aria-label="Where you sleep">${t.opts.map((o,i)=>`<button class="bk-row ${(b.opt||0)===i?'on':''}" role="radio" aria-checked="${(b.opt||0)===i}" data-bopt="${i}"><i aria-hidden="true"></i><b>${o[0]}</b><span></span><span class="mono">${money(o[1])}</span></button>`).join('')}</div>`:''}
     ${t.dates.some(x=>live&&x.left===0)?'<p class="small muted">The fully booked date has a waitlist: we message you if a place opens up.</p>':''}
     <div class="bk-count"><div><b>How many travellers?</b><span class="small muted">${b.dep!=null&&price!=null?b.n+' × '+money(price).replace(/<[^>]+>/g,'')+' = '+money(sub).replace(/<[^>]+>/g,''):'Choose a date to see the price'}</span></div><div class="counter"><button data-bn="-1" aria-label="Fewer travellers">−</button><output aria-live="polite">${b.n}</output><button data-bn="1" aria-label="More travellers">+</button></div></div>
