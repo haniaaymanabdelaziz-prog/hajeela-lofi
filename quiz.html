@@ -694,9 +694,18 @@ function move(){
   requestAnimationFrame(()=>cam(true,TD||900));colGo(s,isFull()?(TD||0):0);
   $('badge').className='badge bg-'+w+($('badge').classList.contains('bump')?' bump':'');$('badge').innerHTML=`<span class="bg-ic">${ICON[w]||''}</span><b>${s}/5</b><span>${esc(BLAB[w])}</span>`;
 }
+/* B14 (10 Dec 2026): a 5/5 gets a code from the server (one per phone per quiz), shown here, instead of 'screenshot this' */
+function devId(){try{let d=localStorage.getItem('hj-dev');if(!d){const a=new Uint8Array(12);crypto.getRandomValues(a);d=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('hj-dev',d)}return d}catch(e){return devId.s||(devId.s=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join(''))}}
+async function claimCode(w){const box=$('winCode');if(!box)return;const P=PLAY[w],day=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  const show=c=>{box.innerHTML=`<p class="win-how">Your code</p><p class="win-c" style="font:700 1.5rem/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;margin:4px 0">${esc(c)}</p><p class="win-how">Quote it when you book, or send it to us. One code per phone for each quiz.</p>`;const a=$('winAct');if(a&&!a.querySelector('.wa'))a.insertAdjacentHTML('afterbegin',`<a class="btn wa" href="https://wa.me/201277113337?text=${encodeURIComponent('Hi Hajeela! I got 5/5 in the '+P.name+' quiz. My code is '+c+'.')}" target="_blank" rel="noopener">WhatsApp it</a>`)};
+  let c=null;try{c=localStorage.getItem('hj-code-'+w)}catch(e){}if(c){show(c);return}
+  try{const r=await fetch('/api/reward',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({world:w,device:devId(),score:5})});const j=await r.json().catch(()=>null);
+    if(!r.ok||!j||!j.ok||!j.code)throw 0;try{localStorage.setItem('hj-code-'+w,j.code)}catch(e){}show(j.code)}
+  catch(e){box.innerHTML=`<p class="win-how">We couldn't make your code just now. Screenshot this and send it to us on WhatsApp or at info@hajeela.com, and we'll add your 5% off by hand.</p>`;const a=$('winAct');if(a&&!a.querySelector('.wa'))a.insertAdjacentHTML('afterbegin',`<a class="btn wa" href="https://wa.me/201277113337?text=${encodeURIComponent('Hi Hajeela! I got 5/5 in the '+P.name+' quiz ('+day+'). Screenshot attached.')}" target="_blank" rel="noopener">WhatsApp it</a>`)}}
 function card(){
   /* B15: tell the page once the first question is on screen, so it can drop its loader */
   requestAnimationFrame(()=>{if(!card.told&&st.i<5&&$('card').querySelector('.opt')){card.told=1;tell({ready:1})}});
+  requestAnimationFrame(()=>{const b=$('winCode');if(st.i>=5&&st.score===5&&b&&!b.dataset.c){b.dataset.c='1';claimCode(st.w)}});
   const P=PLAY[st.w],pips=`<div class="pips" aria-label="${st.i} of 5 answered">${[0,1,2,3,4].map(i=>`<i class="${i<st.i?'f':''}"></i>`).join('')}</div>`;
   $('card').classList.toggle('is-end',st.i>=5);$('card').classList.toggle('is-win',st.i>=5&&st.score===5);$('card').style.setProperty('--wc',P.c);
   if(st.i>=5){
@@ -707,9 +716,8 @@ function card(){
       <h3>5/5! You got<br>Hoshi there!</h3>
       <div class="ticket tk tk-${st.w}"><span class="t-ic" style="color:${P.c}">${ICON[st.w]}</span><span class="t-off">5% off</span><span class="t-next">your next trip</span><span class="t-meta">${esc(P.name)} quiz · ${day}</span></div>
       <p class="win-l">Hoshi says thank you. Here's 5% off your next trip.</p>
-      <p class="win-how">Screenshot this and send it to us on WhatsApp or at info@hajeela.com. We'll add your 5% off by hand. (Rewards will live in the Hajeela app, coming soon.)</p>
-      <div class="row" style="margin-top:12px"><a class="btn" href="https://wa.me/201277113337?text=${encodeURIComponent('Hi Hajeela! I got 5/5 in the '+P.name+' quiz ('+day+'). Screenshot attached.')}" target="_blank" rel="noopener">WhatsApp it</a>${trips}</div>
-      <p class="win-alt">Or email it to <b>info@hajeela.com</b></p>
+      <div class="win-code" id="winCode" role="status" aria-live="polite"><p class="win-how">Getting your code…</p></div>
+      <div class="row" style="margin-top:12px" id="winAct">${trips}</div>
       <div class="row" style="margin-top:6px">${others.map(w=>`<button class="btn ghost sm" data-w="${w}">Try ${PLAY[w].name}</button>`).join('')}</div></div>`
     :`<div class="end">${pips}<h3>${esc(P.end(st.score))}</h3>
       <p class="score-l"><b>${st.score}/5</b> ${st.score>=3?'So close. The rest you learn on the way.':'Every Hajeela starts somewhere.'}</p>
