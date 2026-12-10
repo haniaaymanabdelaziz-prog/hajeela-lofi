@@ -4077,7 +4077,7 @@ function noResults(active){
   return `<div class="nores reveal">${N('E','Empty state: one message, one action')}
   <h2>Can't find your trip?</h2>
   <p class="muted">Tell us what you have in mind. We'll help you make it happen.</p>
-  <button class="btn solid" data-go="create">Create your own trip</button>
+  <button class="btn solid" data-go="create-form">Create your own trip</button>
   <button class="nores-link" data-clearf="1">Clear filters and explore all upcoming trips.</button>
 </div>`;
 }
@@ -4096,7 +4096,7 @@ V.trips=(pre)=>{
   <div class="tl-refine ${state.tlOpen?'open':''}"><button class="tl-rb" data-trefine="1" aria-expanded="${!!state.tlOpen}"><b>Refine your search</b><span class="muted">When · Duration · Activity · Budget</span></button>${state.tlOpen?`<div class="filters tl-filters">${sentence(false)}</div>`:''}</div>
 </section>
 <section class="sec" id="results">
-  <div class="row between tl-count"><span class="muted">${featDeps(list).length} trip${featDeps(list).length===1?'':'s'} leaving soon${active.length?' · '+active.join(' · '):''}${active.length?' <button class="btn ghost sm" data-clearf="1">Clear all</button>':''}</span><label class="tl-sort"><span>Sort:</span><select id="tsort" aria-label="Sort trips"><option value="soon" ${sort==='soon'?'selected':''}>Soonest first</option><option value="price" ${sort==='price'?'selected':''}>Price, low to high</option></select></label></div>
+  <div class="row between tl-count"><span class="muted">${featDeps(list).length} trip${featDeps(list).length===1?'':'s'} leaving soon${active.length?' · '+active.join(' · '):''}${active.length&&featDeps(list).length?' <button class="btn ghost sm" data-clearf="1">Clear all</button>':''}</span><label class="tl-sort"><span>Sort:</span><select id="tsort" aria-label="Sort trips"><option value="soon" ${sort==='soon'?'selected':''}>Soonest first</option><option value="price" ${sort==='price'?'selected':''}>Price, low to high</option></select></label></div>
   ${featDeps(list).length?`<div class="upc">${upRows(sort==='soon'?list:list)}</div>`:noResults(active)}
 </section>`;
 };
