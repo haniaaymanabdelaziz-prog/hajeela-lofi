@@ -3054,6 +3054,14 @@ html body .tc-cta{display:none!important}
   #frame .nav .links button::after,#frame .nav .links button::before{content:none}
   #frame .nav .navpill{margin-left:0}
 }
+/* U-TRIP1 (10 Dec 2026): above 1100px the booking card has its own column from the top of the page, beside the hero, and stays in view as you scroll */
+@media (min-width:1101px){
+  .tx-page{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:var(--sp5);padding-right:var(--edge);align-items:start}
+  .tx-page>.tx-hero,.tx-page>.tx-nav,.tx-page>.tx-wrap{grid-column:1;min-width:0}
+  .tx-page>.tx-hero,.tx-page>.tx-nav{padding-right:0}
+  .tx-page>.tx-wrap{grid-template-columns:minmax(0,1fr);padding-right:0}
+  .tx-page>.tx-book{grid-column:2;grid-row:1 / span 3;margin-top:var(--sp3);top:calc(var(--navh,72px) + var(--sp3))}
+}
 /* B18 (10 Dec 2026): on phones every link and button is at least 44px tall. Only the hit box grows; links inside a sentence stay inline (WCAG 2.5.8 exception). */
 @media (max-width:640px){
   #frame button,#frame summary,#frame select,#frame [role=button],#frame a[href]:not(p a):not(li>span a){min-height:44px}
@@ -4175,6 +4183,7 @@ V.trip=(id)=>{
   const sh_=(n,h,sub)=>`<header class="tx-sh"><h2>${h}</h2>${sub?`<p class="muted">${sub}</p>`:''}</header>`;
   const dateRows=t.dates.map(x=>{const q=st(x);return `<li class="tx-dep ${q[1]}"><b>${x.d}</b><span>${q[0]}</span></li>`}).join('')||'<li class="tx-dep req"><b>New dates coming soon</b><span>Message us</span></li>';
   return `${shareSheet}
+<div class="tx-page">
 <section class="tx-hero">
   <div class="tx-crumb"><button class="tx-back" data-go="trips">${ARW('w')} All trips</button><span class="small muted">Explore / ${destOf(t.dest).n}</span></div>
   <div class="tx-head">
@@ -4220,6 +4229,7 @@ ${d.noExpect?'':`<section class="tx-s" id="t-expect">${sh_(null,'What to expect'
   <div class="tx-gal">${['Film · the moment, 8 sec loop','Photo · the group on arrival','Photo · '+d.pop[1],'Photo · '+d.pop[2],'Photo · the local host','Photo · '+MOMENT[t.id]].map((x,i)=>`<figure class="g${i}">${ph(x,100,timg(t.id,'gal',i))}${pcap(timg(t.id,'gal',i),t.w)}</figure>`).join('')}</div>
 </section>
 </main>
+</div>
 <aside class="tx-book" aria-label="Booking">
   <div class="tx-price">${t.price==null?`<b>Price on request</b><span class="small muted">We send you the price with your quote</span>`:`<span class="small muted">From</span><b>${money(t.price)}</b><span class="small muted">per person</span>${d.priceNote?`<span class="small muted" style="margin-top:6px;display:block">${d.priceNote}</span>`:''}`}</div>
   
