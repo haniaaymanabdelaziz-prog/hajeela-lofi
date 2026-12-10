@@ -3063,6 +3063,8 @@ html body .tc-cta{display:none!important}
   .tx-page>.tx-wrap{grid-template-columns:minmax(0,1fr);padding-right:0}
   .tx-page>.tx-book{grid-column:2;grid-row:1 / span 3;margin-top:var(--sp3);top:calc(var(--navh,72px) + var(--sp3))}
 }
+/* Speed (10 Dec 2026): the footer waits for the first view, so it never paints at the top and then jumps down (was CLS 0.9) */
+html:not(.routed) #frame>footer.foot{display:none}
 /* B18 (10 Dec 2026): on phones every link and button is at least 44px tall. Only the hit box grows; links inside a sentence stay inline (WCAG 2.5.8 exception). */
 @media (max-width:640px){
   #frame button,#frame summary,#frame select,#frame [role=button],#frame a[href]:not(p a):not(li>span a){min-height:44px}
@@ -3124,7 +3126,7 @@ html body .tc-cta{display:none!important}
 <script>
 (function(){
   var L=document.getElementById('hl');if(!L)return;
-  var t0=performance.now(),MINW=600;
+  var t0=performance.now(),MINW=0;
   function draw(){L.innerHTML='<div class="hlw"><div class="hlz"><svg viewBox="0 0 100 54.5" aria-hidden="true"><use href="#hoshi"/></svg></div><div class="hlbar"><span class="hlfill"></span><span class="hlt">Loading<i>.</i><i>.</i><i>.</i></span></div></div>'}
   function hide(){var wait=Math.max(0,MINW-(performance.now()-t0));setTimeout(function(){var f=L.querySelector('.hlfill');if(f){f.style.animation='none';f.style.transition='transform .2s ease';f.style.transform='scaleX(1)'}setTimeout(function(){L.classList.add('off')},180)},wait)}
   window.hoshiLoad={show:function(){MINW=900;t0=performance.now();L.classList.remove('off');draw()},hide:hide,now:function(){L.classList.add('off')}};
@@ -5170,6 +5172,7 @@ function route(){
   else if(h==='home')html=V.home();
   else {html=V.notfound();state.nf=true}
   view.innerHTML=html;cleanDev(view);
+  if(!document.documentElement.classList.contains('routed')){document.documentElement.classList.add('routed');/* Speed: the loader goes on the first frame after the first view, no minimum time */requestAnimationFrame(()=>{if(window.hoshiLoad)hoshiLoad.now()})}
   document.title=pageTitle(h,base,arg);
   /* U-NAV1: the header button is 'Upcoming trips', or 'Request to book' on a trip page. Get the app lives in the menu and footer. */
   {const c=$('#navCta'),t=base==='trip'&&byId(arg);if(c){if(t){c.textContent='Request to book';c.removeAttribute('data-go');c.dataset.book=t.id}else{c.textContent='Upcoming trips';delete c.dataset.book;c.dataset.go='trips'}}}
