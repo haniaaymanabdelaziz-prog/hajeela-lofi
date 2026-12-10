@@ -695,6 +695,8 @@ function move(){
   $('badge').className='badge bg-'+w+($('badge').classList.contains('bump')?' bump':'');$('badge').innerHTML=`<span class="bg-ic">${ICON[w]||''}</span><b>${s}/5</b><span>${esc(BLAB[w])}</span>`;
 }
 function card(){
+  /* B15: tell the page once the first question is on screen, so it can drop its loader */
+  requestAnimationFrame(()=>{if(!card.told&&st.i<5&&$('card').querySelector('.opt')){card.told=1;tell({ready:1})}});
   const P=PLAY[st.w],pips=`<div class="pips" aria-label="${st.i} of 5 answered">${[0,1,2,3,4].map(i=>`<i class="${i<st.i?'f':''}"></i>`).join('')}</div>`;
   $('card').classList.toggle('is-end',st.i>=5);$('card').classList.toggle('is-win',st.i>=5&&st.score===5);$('card').style.setProperty('--wc',P.c);
   if(st.i>=5){
