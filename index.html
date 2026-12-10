@@ -3375,8 +3375,8 @@ const _MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 /* B2 (10 Dec 2026): today is the real date in Cairo, never a hard-coded one. Past departures are dropped once, here, so every list uses the same dates. */
 function cairoToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
 const TODAY_K=+cairoToday().replace(/-/g,'');
-/* B3 (10 Dec 2026): dates in the data are full ISO dates (YYYY-MM-DD), so the year is never guessed. x.iso is the date, x.s the short label ('Thu 3 Dec'), x.d the label with the end day. A year is added only when it is not this year. */
-TRIPS.forEach(t=>t.dates.forEach(x=>{x.iso=x.d;const p=x.iso.split('-').map(Number),st=new Date(p[0],p[1]-1,p[2],12),ty=+cairoToday().slice(0,4);x.y=p[0];x.k=p[0]*10000+p[1]*100+p[2];x.s=_DN[st.getDay()]+' '+p[2]+' '+_MN[p[1]-1];x.d=x.s;if(t.dur>1){const e=new Date(p[0],p[1]-1,p[2]+t.dur-1,12);x.d=x.s+(e.getFullYear()!==p[0]?' '+p[0]:'')+' to '+_DN[e.getDay()]+' '+e.getDate()+' '+_MN[e.getMonth()]+(e.getFullYear()!==ty?' '+e.getFullYear():'')}else if(p[0]!==ty)x.d+=' '+p[0]}));
+/* B3 (10 Dec 2026): dates in the data are full ISO dates (YYYY-MM-DD), so the year is never guessed. x.iso is the date, x.s the short label ('Thu 3 Dec'), x.d the label with the end day, in the same format as before ('Thu 3 to Sat 5 Dec'). */
+TRIPS.forEach(t=>t.dates.forEach(x=>{x.iso=x.d;const p=x.iso.split('-').map(Number),st=new Date(p[0],p[1]-1,p[2],12),ty=+cairoToday().slice(0,4);x.y=p[0];x.k=p[0]*10000+p[1]*100+p[2];x.s=_DN[st.getDay()]+' '+p[2]+' '+_MN[p[1]-1];x.d=x.s;if(t.dur>1){const e=new Date(p[0],p[1]-1,p[2]+t.dur-1,12);x.d=_DN[st.getDay()]+' '+p[2]+(e.getMonth()===p[1]-1?'':' '+_MN[p[1]-1])+' to '+_DN[e.getDay()]+' '+e.getDate()+' '+_MN[e.getMonth()]}}));
 TRIPS.forEach(t=>{t.dates=t.dates.filter(x=>x.k>=TODAY_K)});
 
 const TRIPX={'fayoum-jan':{
@@ -3624,8 +3624,12 @@ function lsCard(d){const t=d.t,st=depState(d);return `<article class="ls ${depAv
 const PRICED=['fayoum-day','fayoum-jan','aswan-eid'];TRIPS.forEach(t=>{if(!PRICED.includes(t.id))t.price=null});
 /* Upcoming trips page = the homepage's 'Leaving soon', continued (8 Dec 2026): the same card, the same four-up rows,
    the same featured departures first, then every other trip's next departure. Past dates never show. */
-/* B4 (10 Dec 2026): built from the same future-dated data as booking, not a hand-picked list. Default (DECIDE): every trip with a future date, one card each, at its next departure, soonest first. */
-function featDeps(list){const ids=new Set(list.map(t=>t.id)),seen=new Set();return departures().filter(d=>ids.has(d.t.id)&&!seen.has(d.t.id)&&seen.add(d.t.id))}
+/* Hania's four featured departures (8 Dec 2026). Past dates drop off by themselves.
+   On a filtered list (one world) with none of these four, the list shows that world's next departures instead, so it never says 0 trips while one is bookable (B4). Always at most 4 cards. */
+const FEAT=[['fayoum-day','2026-12-31'],['fayoum-jan','2027-01-08'],['fayoum-jan','2027-01-29'],['aswan-eid','2027-03-10']];
+function featDeps(list){const ids=new Set(list.map(t=>t.id)),all=departures().filter(d=>ids.has(d.t.id));
+  const hand=FEAT.map(f=>all.find(d=>d.t.id===f[0]&&d.x.iso===f[1])).filter(Boolean);if(hand.length)return hand;
+  const seen=new Set();return all.filter(d=>!seen.has(d.t.id)&&seen.add(d.t.id)).slice(0,4)}
 /* Only the trips that are really open: the same four as the homepage (Hania, 8 Dec 2026) */
 function upRows(list){const ds=featDeps(list);if(state.tsort==='price')ds.sort((x,y)=>(x.t.price??1e12)-(y.t.price??1e12));return ds.length?`<div class="lsgrid">${ds.map(lsCard).join('')}</div>`:''}
 function tripRows(list,per,keep){per=per||4;let ds=list.map(t=>departures().find(d=>d.t.id===t.id)||{t,wd:'',day:'',mon:'',x:{left:0},k:0});if(!keep)ds=ds.sort((a,b)=>(a.k||9e9)-(b.k||9e9));const rows=[];for(let i=0;i<ds.length;i+=per)rows.push(ds.slice(i,i+per));return rows.map(r=>`<div class="lsgrid">${r.map(lsCard).join('')}</div>`).join('')}
@@ -3750,7 +3754,7 @@ function homeJournal(){return `<section class="sec" id="journal">
   <div class="grid g3">${READS.slice(0,3).map(readCard).join('')}</div>
 </section>`}
 V.home=()=>{
-const ls=featDeps(state.world?TRIPS.filter(t=>t.w===state.world).concat(TRIPS.filter(t=>t.w!==state.world)):TRIPS).sort((a,b)=>state.world?((b.t.w===state.world)-(a.t.w===state.world))||a.k-b.k:a.k-b.k).slice(0,4);return `
+const ls=featDeps(TRIPS);return `
 <section class="hero">
   <div class="hero-art" id="heroArt">
     <div class="hero-scenes" id="heroScenes" aria-hidden="true"><div class="hs-strip" id="hsStrip" style="--i:${Math.max(0,ORDER.indexOf(heroW))}">${ORDER.map((w,i)=>`<img src="img/scenes/${w}.svg" alt="" draggable="false" class="${i===Math.max(0,ORDER.indexOf(heroW))?'on':''}">`).join('')}</div></div>
@@ -4290,7 +4294,7 @@ V.book=(id)=>{
     const trav=i=>i?`<details class="bk-trav" ${fv['tn'+i]||fv['tp'+i]?'open':''}><summary><b>${esc(fv['tn'+i]||'Traveller '+(i+1))}</b><span class="small muted">Optional · name, phone and age</span></summary><div class="grid g3"><div class="field"><label for="tn${i}">Full name, as on their ID <span class="muted">(optional)</span></label><input id="tn${i}" autocomplete="off"></div><div class="field"><label for="tp${i}">Phone, for the trip group <span class="muted">(optional)</span></label><input id="tp${i}" type="tel" inputmode="tel" autocomplete="tel" placeholder="+20"></div><div class="field"><label for="ta${i}">Age group <span class="muted">(optional)</span></label><select id="ta${i}"><option value="">Not given</option><option>18 or over</option><option>Under 18</option></select></div></div></details>`
       :`<div class="bk-trav"><h3>Lead traveller</h3><p class="muted small">This is who we get back to about the request.</p><div class="grid g2"><div class="field"><label for="ln">Full name, as on your ID</label><input id="ln" autocomplete="name" ${ai('ln')}>${fe('ln')}</div><div class="field"><label for="le">Email</label><input id="le" type="email" autocomplete="email" ${ai('le')}>${fe('le')}</div><div class="field"><label for="lp">Phone</label><input id="lp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+20" ${ai('lp')}>${fe('lp')}</div></div></div>`;
     body=`<header class="bk-q"><h2>Who's coming?</h2><p class="muted">No account needed. Just names and a way to reach you.</p></header>
-    ${trav(0)}${b.n>1?`<p class="muted small" style="margin:var(--sp2) 0 0">Travelling with ${b.n-1} other${b.n>2?'s':''}? Add their details now or later. Only yours are needed to send the request.</p>${Array.from({length:b.n-1},(_,i)=>trav(i+1)).join('')}`:''}
+    ${Array.from({length:b.n},(_,i)=>trav(i)).join('')}
     <p class="muted small">No IDs needed yet. Once your places are confirmed, we'll ask for what the checkpoints need.</p>`;
   }
   if(b.step===3){b.diet=b.diet||{};
@@ -5333,8 +5337,8 @@ document.addEventListener('click',e=>{
   if(d.cvia){c.via=d.cvia;rerender();return}
   if(d.cstep){if(+d.cstep>0&&c.step===1&&!c.plan){c.err={plan:'Choose who the trip is for to continue.'};rerender();const f=document.querySelector('[data-cplan]');if(f)f.focus();return}const n=Math.max(1,Math.min(5,c.step+ +d.cstep));c.anim=n>c.step?'next':'back';c.step=n;rerender();scrollTo({top:0,behavior:'smooth'});return}
   if(d.cgo){const n=+d.cgo;if(n!==c.step&&(n<c.step||c.plan)){c.anim=n>c.step?'next':'back';c.step=n;rerender();scrollTo({top:0,behavior:'smooth'})}return}
-  /* B12 (10 Dec 2026): no dates means the dates are flexible, so a request never says 'When: Not given' with 'Flexible dates: No' */
-  function crWhen(c,fv){const a=fv.cdate,b=fv.cdate2,when=c.lw!=null?LW[c.lw].name:a&&b?a+' to '+b:a?'From '+a:b?'Until '+b:null;return [['When',when||'No dates yet'],['Flexible dates',(c.flex||!when)?'Yes':'No']]}
+  /* B12 (10 Dec 2026): no dates means the dates are flexible: 'When: Not given' always goes with 'Flexible dates: Yes' */
+  function crWhen(c,fv){const when=c.lw!=null?LW[c.lw].name:fv.cdate&&fv.cdate2?fv.cdate+' to '+fv.cdate2:null;return [['When',when||'Not given'],['Flexible dates',(c.flex||!when)?'Yes':'No']]}
   if(d.csend){if(c.busy)return;const P_=PLANS.find(p=>p[0]===c.plan),fv=state.fv||{},E={};
     const nm=val('cn1'),em=val('ce1'),ph=val('cp1');if(!nm)E.cn1='Tell us your name.';if(!okEmail(em))E.ce1='Enter an email like name@example.com.';if(c.via!=='Email'&&(ph.match(/\d/g)||[]).length<8)E.cp1='Add a phone number so we can '+(c.via==='WhatsApp'?'WhatsApp':'call')+' you.';
     if(Object.keys(E).length){c.err=E;keepInputs(rerender);const f=document.querySelector('[aria-invalid=true]');if(f)f.focus();return}c.err=null;
