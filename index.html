@@ -2036,7 +2036,7 @@ body h2.xh2{font-size:clamp(2rem,5vw,4rem)!important;font-weight:700!important;l
 .ostory{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp3);padding-top:var(--sp5)!important}
 .ostory-l .mono{text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;color:var(--ink)}
 .ostory-r{display:grid;gap:var(--sp5);min-width:0}
-body h1.ostory-q{font-size:clamp(1.7rem,3.2vw,2.9rem)!important;font-weight:700!important;line-height:1.18!important;letter-spacing:-.02em!important;max-width:none;text-wrap:pretty;margin:0}
+body h1.ostory-q{font-size:clamp(1.7rem,3.2vw,2.9rem)!important;font-weight:700!important;line-height:1.18!important;letter-spacing:-.02em!important;max-width:none;text-wrap:pretty;margin:0;text-transform:none!important}
 .ostory-imgs{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp2);align-items:start}
 .ostory-imgs>div{display:grid;gap:var(--sp2);min-width:0}
 .ostory-imgs .ph{border-radius:var(--r-s)}
@@ -4350,7 +4350,7 @@ V.createTeam=()=>{const h=V.groups();const i=h.indexOf('<section class="sec cv" 
 V.world=()=>`
 <section class="sec ostory"><div class="ostory-l"><span class="mono">Our story</span></div>
   <div class="ostory-r"><h1 class="ostory-q">Hajeela is the Bedouin word for a trip taken for the joy of it: no mission, no fixed destination, just the joy of going together and finding out what's ahead.</h1>
-   <div class="ostory-imgs"><div>${ph('Photo · a hajeela on a dune',460)}</div><div>${ph('Photo · the first trip',460)}<p class="favE-cap">It's about who you go with more than where you go. Hajeela began with two friends brought together by a love of travel, and grew into a way to bring more people along. You might arrive as strangers, and leave with stories to tell and bonds that last.</p></div></div></div></section>
+   <div class="ostory-imgs"><div>${ph('Photo · a hajeela on a dune',460)}</div><div>${ph('Photo · the first trip',460)}<p class="favE-cap">Who you go with matters more than where. Hajeela started with two friends who loved to travel, and now brings more people along. Arrive as strangers, leave with stories.</p></div></div></div></section>
 <section class="sec phil"><div class="stack"><h2>What we care about</h2></div><div class="grid g3">${[['We care','About the people who travel with us, the places we visit and every detail in between. We take care of what matters without taking over.'],["We're curious",'About places, people and cultures, for what they really are. We stay open to wherever the trip leads.'],['We bring people together','The people you meet on a trip can become part of your life. We make room for that, and never force it.']].map((v,k)=>`<div class="box val"><h3>${v[0]}</h3><p class="muted small">${v[1]}</p></div>`).join('')}</div></section>
 <section class="sec"><div class="stack">${N(6,'Our people: founders')}<h2>Two friends who love to travel, and the hosts who make it work.</h2></div>
 <div class="founders">${['Founder one','Founder two'].map((n,i)=>`<article class="fcard" tabindex="0">${ph('Portrait',420)}<div class="fcap"><span class="mono">Co-founder</span><h3>${n}</h3><div class="fmore"><div class="fmore-in"><p>Placeholder bio: their first trip, the thing they always pack, and the place they'd go back to tomorrow.</p><dl><div><dt>First trip</dt><dd>Placeholder</dd></div><div><dt>Always packs</dt><dd>Placeholder</dd></div></dl></div></div></div></article>`).join('')}</div>
