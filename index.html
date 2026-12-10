@@ -696,6 +696,8 @@ html.tv-lock,html.tv-lock body{overflow:hidden}
 .pin i .wsym{width:16px;height:16px}
 .pin span{font-size:.68rem;font-weight:500;background:var(--site);border-radius:999px;padding:1px 7px;white-space:nowrap;position:absolute;left:30px}
 .pin.l span{left:auto;right:30px}
+/* Polish (11 Dec 2026): abroad pins share the class name .ab with article bodies; keep them pin-sized so they sit on their place */
+.map .pin.ab{display:flex;width:auto;gap:5px}
 .pin:hover i{transform:scale(1.2)}
 .pin.on{z-index:2}
 .pin.on i{background:var(--ink);transform:scale(1.35);box-shadow:0 0 0 6px rgba(0,0,0,.08)}
@@ -4094,7 +4096,7 @@ const GEOD={
  nile:[[32.3,22],[32.9,24.1],[32.65,25.7],[32.7,26.2],[31.2,27.2],[30.75,28.1],[31.1,29.1],[31.25,30],[31.2,30.1]],
  rose:[[31.2,30.1],[30.7,30.9],[30.4,31.45]],dami:[[31.2,30.1],[31.5,30.8],[31.8,31.45]],canal:[[32.3,31.3],[32.35,30.6],[32.55,29.97]]
 };
-const WCITY=[['Rome',12.5,41.9],['Madrid',-3.7,40.4],['Paris',2.35,48.85],['Istanbul',29,41],['Ankara',32.85,39.9],['Athens',23.7,38],['Tunis',10.2,36.8],['Tripoli',13.2,32.9],['Jerusalem',35.2,31.8],['Amman',35.9,31.95],['Damascus',36.3,33.5],['Vienna',16.4,48.2],['Benghazi',20.1,32.1],['Algiers',3,36.8],['Nicosia',33.4,35.2]];
+const WCITY=[['Rome',12.5,41.9],['Madrid',-3.7,40.4],['Paris',2.35,48.85],['Istanbul',29,41],['Ankara',32.85,39.9],['Athens',23.7,38],['Tunis',10.2,36.8],['Tripoli',13.2,32.9],['Jerusalem',35.2,31.8,'l'],['Amman',35.9,31.95],['Damascus',36.3,33.5],['Vienna',16.4,48.2],['Benghazi',20.1,32.1],['Algiers',3,36.8],['Nicosia',33.4,35.2]];
 const WCTRY=[['SPAIN',-3.5,39.7],['FRANCE',2.5,46.6],['ITALY',12.8,43.3],['TURKEY',33,39.2],['EGYPT',29.3,26.4],['LIBYA',18,27.3],['ALGERIA',2,29.5],['SAUDI ARABIA',40.5,25.5],['SYRIA',38.5,35.5],['GREECE',22,39.8]];
 const WREG=[['Western Desert',27.2,26.1],['Sinai',33.9,29.4],['Great Sand Sea',25.7,28.0],['Nile',31.9,26.2],['Lake Nasser',32.5,22.9],['Qattara Depression',27.6,30],['Eastern Desert',32.2,27.6]];
 const MAPMINI=2.6,MAPHI=3.6;
@@ -4118,7 +4120,7 @@ function mapBlock(){
     ${WCTRY.map(c=>`<text class="ctry" x="${GX(c[1])}" y="${GY(c[2])}" text-anchor="middle">${c[0]}</text>`).join('')}
     <text class="sealb" x="${GX(18)}" y="${GY(34.2)}" text-anchor="middle">MEDITERRANEAN SEA</text><text class="sealb" x="${GX(37.2)}" y="${GY(24.3)}" transform="rotate(48 ${GX(37.2)} ${GY(24.3)})" text-anchor="middle">RED SEA</text><text class="sealb" x="${GX(34.5)}" y="${GY(43.6)}" text-anchor="middle">BLACK SEA</text><text class="sealb" x="${GX(-7.5)}" y="${GY(40)}" transform="rotate(-90 ${GX(-7.5)} ${GY(40)})" text-anchor="middle">ATLANTIC OCEAN</text>
     ${WREG.map(r=>`<text class="reg" x="${GX(r[1])}" y="${GY(r[2])}" text-anchor="middle">${r[0]}</text>`).join('')}
-    ${WCITY.map(c=>`<circle class="town" cx="${GX(c[1])}" cy="${GY(c[2])}" r="1.8"/><text class="townl" x="${GX(c[1])+4}" y="${GY(c[2])+3}">${c[0]}</text>`).join('')}
+    ${WCITY.map(c=>`<circle class="town" cx="${GX(c[1])}" cy="${GY(c[2])}" r="1.8"/><text class="townl" x="${GX(c[1])+(c[3]?-4:4)}" y="${GY(c[2])+3}"${c[3]?' text-anchor="end"':''}>${c[0]}</text>`).join('')}
     ${PLACES.map(p=>{const lo=eLo(p[1]),la=eLa(p[2]);return `<g class="egt"><circle class="town" cx="${GX(lo)}" cy="${GY(la)}" r="1.4"/><text class="townl" x="${GX(lo)+(p[3]?-3:3)}" y="${GY(la)+2.5}" ${p[3]?'text-anchor="end"':''}>${p[0]}</text></g>`}).join('')}
     ${sel&&GEO[sel]&&true?(()=>{const a=[hx,hy],b=[GX(GEO[sel][0]),GY(GEO[sel][1])],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2-Math.hypot(a[0]-b[0],a[1]-b[1])*.22;return `<path class="route" d="M${a[0]},${a[1]} Q${mx},${my} ${b[0]},${b[1]}"/>`})():''}
   </svg>
