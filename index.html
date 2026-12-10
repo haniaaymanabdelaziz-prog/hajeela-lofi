@@ -2981,6 +2981,7 @@ svg.stk,svg.hb-stk{overflow:visible}
 
 html .nav,html.over-hero .nav,html:not(.over-hero) .nav{background:transparent!important;box-shadow:none!important;border-bottom-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none}
 html .nav>*{pointer-events:auto}
+.ostory-cap{margin:-46px 0 0}@media (max-width:760px){.ostory-cap{margin-top:-26px}}.ostory-cap{max-width:62ch;font-size:.95rem;line-height:1.55;color:var(--ink-2)}.ostory-cap span,.ostory-q span[lang=ar]{font-family:'Noto Naskh Arabic','Geeza Pro','Segoe UI',sans-serif;font-weight:inherit}
 /* booking options as clean cards (10 Dec 2026) */
 .bk .bk-rows{border-top:0!important;gap:10px}
 .bk .bk-row,.bk .bk-row:hover:not(:disabled){grid-template-columns:22px minmax(0,1fr) auto!important;column-gap:14px;row-gap:4px;padding:16px 18px!important;border:1.5px solid rgba(72,40,19,.16)!important;border-radius:16px;background:transparent}
@@ -4395,7 +4396,7 @@ V.createTeam=()=>{const h=V.groups();const i=h.indexOf('<section class="sec cv" 
 /* Our World */
 V.world=()=>`
 <section class="sec ostory"><div class="ostory-l"><span class="mono">Our story</span></div>
-  <div class="ostory-r"><h1 class="ostory-q">Hajeela is the Bedouin word for a trip taken for the joy of it: no mission, no fixed destination, just the joy of going together and finding out what's ahead.</h1>
+  <div class="ostory-r"><h1 class="ostory-q">Hajeela (<span lang="ar" dir="rtl">حجيله</span>) is the Bedouin word for a trip taken for the joy of it: no mission, no fixed destination, just the joy of going together and finding out what's ahead.</h1><p class="ostory-cap">Bedouins call a group of family or friends travelling with a purpose, like work or hunting in the desert, a qabeela (<span lang="ar" dir="rtl">قبيله</span>). When the same group sets off just for the joy of it, it becomes a hajeela.</p>
    <div class="ostory-imgs"><div>${ph('Photo · a hajeela on a dune',460)}</div><div>${ph('Photo · the first trip',460)}<p class="favE-cap">Who you go with matters more than where. Hajeela started with two friends who loved to travel, and now brings more people along. Arrive as strangers, leave with stories.</p></div></div></div></section>
 <section class="sec phil"><div class="stack"><h2>What we care about</h2></div><div class="grid g3">${[['We care','About the people who travel with us, the places we visit and every detail in between. We take care of what matters without taking over.'],["We're curious",'About places, people and cultures, for what they really are. We stay open to wherever the trip leads.'],['We bring people together','The people you meet on a trip can become part of your life. We make room for that, and never force it.']].map((v,k)=>`<div class="box val"><h3>${v[0]}</h3><p class="muted small">${v[1]}</p></div>`).join('')}</div></section>
 <section class="sec"><div class="stack">${N(6,'Our people: founders')}<h2>Two friends who love to travel, and the hosts who make it work.</h2></div>
