@@ -2981,6 +2981,16 @@ svg.stk,svg.hb-stk{overflow:visible}
 
 html .nav,html.over-hero .nav,html:not(.over-hero) .nav{background:transparent!important;box-shadow:none!important;border-bottom-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none}
 html .nav>*{pointer-events:auto}
+/* booking options as clean cards (10 Dec 2026) */
+.bk .bk-rows{border-top:0!important;gap:10px}
+.bk .bk-row,.bk .bk-row:hover:not(:disabled){grid-template-columns:22px minmax(0,1fr) auto!important;column-gap:14px;row-gap:4px;padding:16px 18px!important;border:1.5px solid rgba(72,40,19,.16)!important;border-radius:16px;background:transparent}
+.bk .bk-row>i{grid-row:1;grid-column:1}
+.bk .bk-row>b{grid-row:1;grid-column:2}
+.bk .bk-row>span.mono{grid-row:1;grid-column:3;white-space:nowrap;color:#482813;font-size:.95rem;text-align:right}
+.bk .bk-row>span:not(.mono){grid-row:2;grid-column:2/4!important}
+.bk .bk-row>span:not(.mono):empty{display:none}
+.bk .bk-row.on{background:#fbfaf3!important;border-color:#482813!important;box-shadow:0 10px 22px -14px rgba(72,40,19,.45)}
+@media (max-width:980px){.bk .bk-sum{border-top:0;background:#f4f3e8;border-radius:16px;padding:14px 16px!important;gap:6px!important;margin-bottom:6px}.bk .bk-sum .bk-st{font-size:1.05rem!important;line-height:1.15}.bk .bk-sum dl{margin:0}.bk .bk-sum dl>div{padding:6px 0}}
 .cv-tagw{position:relative;display:inline-block;margin:34px 0 44px;padding-right:44px}
 .cv-tagw .cv-tag{position:relative;z-index:1}
 svg.tg-s{position:absolute;z-index:2;height:auto;overflow:visible;filter:drop-shadow(0 6px 10px rgba(72,40,19,.2));pointer-events:none}
