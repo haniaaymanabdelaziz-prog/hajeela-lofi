@@ -3129,10 +3129,10 @@ html:not(.routed) #frame>footer.foot{display:none}
   var t0=performance.now(),MINW=0;
   function draw(){L.innerHTML='<div class="hlw"><div class="hlz"><svg viewBox="0 0 100 54.5" aria-hidden="true"><use href="#hoshi"/></svg></div><div class="hlbar"><span class="hlfill"></span><span class="hlt">Loading<i>.</i><i>.</i><i>.</i></span></div></div>'}
   function hide(){var wait=Math.max(0,MINW-(performance.now()-t0));setTimeout(function(){var f=L.querySelector('.hlfill');if(f){f.style.animation='none';f.style.transition='transform .2s ease';f.style.transform='scaleX(1)'}setTimeout(function(){L.classList.add('off')},180)},wait)}
-  window.hoshiLoad={show:function(){MINW=900;t0=performance.now();L.classList.remove('off');draw()},hide:hide,now:function(){L.classList.add('off')}};
+  window.hoshiLoad={show:function(){clearTimeout(fb);MINW=900;t0=performance.now();L.classList.remove('off');draw()},hide:hide,now:function(){clearTimeout(fb);L.classList.add('off')}};
   draw();
   if(document.readyState!=='loading')hide();else addEventListener('DOMContentLoaded',hide);
-  setTimeout(function(){if(!L.classList.contains('off'))hide()},2500);
+  var fb=setTimeout(function(){if(!L.classList.contains('off'))hide()},2500);
 })();
 </script>
 
