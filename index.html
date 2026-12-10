@@ -2936,6 +2936,17 @@ html:not(.over-hero) .nav{background:rgba(244,244,234,.96)!important;border-bott
 .cv .cv-prog li.done button:hover{background:rgba(72,40,19,.06)!important}
 .cv .cv-prog li.cur button{background:#482813!important;color:#ebebdc!important;box-shadow:none}
 .cv .cv-prog li.cur i{background:#ebebdc!important;color:#482813!important;border-color:#ebebdc!important}
+.cv .cv-prog ol{position:relative;background:transparent!important;border:0!important;padding:4px 2px!important;gap:clamp(10px,3vw,34px)!important;align-items:center;overflow:visible}
+.cv .cv-prog ol::before{content:"";position:absolute;left:24px;right:24px;top:50%;border-top:3px dotted rgba(72,40,19,.45);z-index:0}
+.cv .cv-prog li{position:relative;z-index:1}
+.cv .cv-prog button,.cv .cv-prog li.cur button,.cv .cv-prog li.done button:hover{background:transparent!important;box-shadow:none!important;transform:none!important;padding:0!important;gap:10px;color:rgba(72,40,19,.5)!important}
+.cv .cv-prog li.cur button{color:#482813!important;background:#ebebdc!important;padding-right:8px!important}
+.cv .cv-prog li.done button{color:#482813!important}
+.cv .cv-prog i{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px dashed rgba(72,40,19,.4)!important;background:#ebebdc!important;color:rgba(72,40,19,.6)!important;font:800 15px/1 var(--display);font-style:normal}
+.cv .cv-prog li.done i,.cv .cv-prog li.cur i{border:0!important;background:#482813!important;color:#ebebdc!important;box-shadow:0 6px 14px -4px rgba(72,40,19,.35)}
+.cv .cv-prog li.done i::after,.cv .cv-prog li.cur i::after{content:"";position:absolute;inset:4px;border:2px dashed rgba(235,235,220,.55);border-radius:50%}
+.cv .cv-prog li.cur i{width:54px;height:54px;transform:rotate(-6deg)}
+.cv .cv-prog button span{background:#ebebdc;padding:2px 8px 2px 2px}
 .cv-card{border:1.5px solid transparent}
 .cv-card.on{background:#fbfaf3!important;box-shadow:0 0 0 1px #482813,0 10px 22px -14px rgba(72,40,19,.45)!important;color:#482813!important;border-color:#482813!important}
 .cv-card.on span{color:#6b4a32!important;opacity:1!important}
