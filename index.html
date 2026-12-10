@@ -5278,10 +5278,12 @@ document.addEventListener('click',e=>{
   if(d.cvia){c.via=d.cvia;rerender();return}
   if(d.cstep){const n=Math.max(1,Math.min(5,c.step+ +d.cstep));c.anim=n>c.step?'next':'back';c.step=n;rerender();scrollTo({top:0,behavior:'smooth'});return}
   if(d.cgo){const n=+d.cgo;if(n!==c.step&&(n<c.step||c.plan)){c.anim=n>c.step?'next':'back';c.step=n;rerender();scrollTo({top:0,behavior:'smooth'})}return}
+  /* B12 (10 Dec 2026): no dates means the dates are flexible, so a request never says 'When: Not given' with 'Flexible dates: No' */
+  function crWhen(c,fv){const a=fv.cdate,b=fv.cdate2,when=c.lw!=null?LW[c.lw].name:a&&b?a+' to '+b:a?'From '+a:b?'Until '+b:null;return [['When',when||'No dates yet'],['Flexible dates',(c.flex||!when)?'Yes':'No']]}
   if(d.csend){if(c.busy)return;const P_=PLANS.find(p=>p[0]===c.plan),fv=state.fv||{},E={};
     const nm=val('cn1'),em=val('ce1'),ph=val('cp1');if(!nm)E.cn1='Tell us your name.';if(!okEmail(em))E.ce1='Enter an email like name@example.com.';if(c.via!=='Email'&&(ph.match(/\d/g)||[]).length<8)E.cp1='Add a phone number so we can '+(c.via==='WhatsApp'?'WhatsApp':'call')+' you.';
     if(Object.keys(E).length){c.err=E;keepInputs(rerender);const f=document.querySelector('[aria-invalid=true]');if(f)f.focus();return}c.err=null;
-    const rows=[['Planning',(P_?P_[1]:'Not chosen')+(c.occ?' · '+c.occ:'')],['Travellers',String(c.n)],['Where',c.w?(c.w==='open'?'Not sure yet':WORLDS[c.w].name):'Not chosen'],['When',c.lw!=null?LW[c.lw].name:(fv.cdate&&fv.cdate2?fv.cdate+' to '+fv.cdate2:'Not given')],['Flexible dates',c.flex?'Yes':'No'],['Budget',c.budget.toLocaleString()+' EGP '+(c.per?'per person':'in total')],['Interests',c.acts.length?c.acts.map(a=>(EXPS.find(e=>e[0]===a)||[0,a==='party'?'A party night':'A surprise moment'])[1]).join(', '):'Open']]
+    const rows=[['Planning',(P_?P_[1]:'Not chosen')+(c.occ?' · '+c.occ:'')],['Travellers',String(c.n)],['Where',c.w?(c.w==='open'?'Not sure yet':WORLDS[c.w].name):'Not chosen'],...crWhen(c,fv),['Budget',c.budget.toLocaleString()+' EGP '+(c.per?'per person':'in total')],['Interests',c.acts.length?c.acts.map(a=>(EXPS.find(e=>e[0]===a)||[0,a==='party'?'A party night':'A surprise moment'])[1]).join(', '):'Open']]
       .concat(Object.values(c.fu||{}).flat().filter(Boolean).length?[['Good to know',Object.values(c.fu).flat().filter(Boolean).join(', ')]]:[])
       .concat([['In their words',fv.cidea||'None'],['Name',nm],['Email',em],['Phone',ph||'Not given'],['Best way to reach them',c.via]].concat(c.from?[['Started from',c.from]]:[]));
     c.busy=true;c.sendErr=false;keepInputs(rerender);
