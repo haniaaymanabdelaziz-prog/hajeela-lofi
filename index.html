@@ -3605,7 +3605,7 @@ function departures(w){if(!departures.c){const out=[];TRIPS.forEach(t=>t.dates.f
 const REQ_LINE='Request to book · we confirm within 24 hours';
 function depAvail(t,x){const live=availOf(t)==='live'&&x&&x.left!=null;if(!live)return {txt:REQ_LINE,cls:'req',btn:'Request to book',full:false};const l=x.left;
   return l===0?{txt:'Fully booked · join the waitlist',cls:'out',btn:'Join waitlist',full:true}:{txt:x.few?'Few spots left':l<=8?`Only ${l} spots left`:`${l} spots left`,cls:x.few||l<=8?'few':'open',btn:'Request to book',full:false}}
-function depState(d){const a=depAvail(d.t,d.x),go=a.full?`data-go="trip-${d.t.id}"`:`data-book="${d.t.id}" data-bdep="${d.t.dates.indexOf(d.x)}"`;return [a.txt,a.full?'Waitlist':'Request to book',go,a.cls]}
+function depState(d){const a=depAvail(d.t,d.x),l=d.x.left,go=l===0||l==null?`data-go="trip-${d.t.id}"`:`data-book="${d.t.id}" data-bdep="${d.t.dates.indexOf(d.x)}"`;return [a.txt,a.full?'Waitlist':'Request to book',go,a.cls]}
 function depRow(d){const t=d.t,st=depState(d);return `<button class="dep ${st[3]==='out'?'full':''}" ${st[2]}><span class="dd"><small>${d.wd}</small><b>${d.day}</b><small>${d.mon}</small></span><span class="dph" aria-hidden="true"></span><span class="di"><b>${esc(t.t)}</b><span class="small muted">${sym(t.w,14)} ${destOf(t.dest).n} · ${t.dur===1?'1 day':t.dur+' days'} · ${t.price==null?'price on request':'from '+money(t.price)}</span><span class="mono ds">${st[0]}</span></span><span class="btn sm ${st[1]!=='Full'?'solid':''}">${st[1]}</span></button>`}
 function nextBar(){const d=departures().find(x=>!depAvail(x.t,x.x).full);if(!d)return '';return `<button class="nextbar" ${depState(d)[2]}><span class="mono">Next trip out</span><b>${esc(d.t.t)}</b><span>${d.wd} ${d.day} ${d.mon} · ${depAvail(d.t,d.x).txt}</span><span class="nb-go">Request to book</span></button>`}
 const ENVS={desert:{n:'Desert',line:'Dunes, canyons and long quiet roads.',feel:'Wide open, golden, and quieter than you expect.',dests:['white-desert','fayoum','st-catherine'],trips:['fayoum-day','white-desert','sinai-sunrise','st-catherine']},
@@ -4168,7 +4168,7 @@ V.trip=(id)=>{
   const t=byId(id);if(!t)return V.trips();
   const d=Object.assign({},DEST[t.w],TRIPX[t.id]||{},TONE[t.id]?{one:TONE[t.id]}:{}),av=availOf(t);
   const tot=d.pocket.reduce((a,b)=>a+b[1],0);
-  const next=t.dates.find(x=>x.left!==0)||t.dates[0]||{d:'New dates coming soon',left:null};
+  const next=t.dates.find(x=>x.left!==0)||t.dates[0]||{d:'',left:null};
   const SEC=[['overview','Overview'],['itinerary','Itinerary'],['included',"What's included"],['expect','What to expect'],['practical','The essentials'],['gallery','Postcards']].filter(x=>!(d.noExpect&&x[0]==='expect'));
   const st=x=>{const a=depAvail(t,x);return [a.txt,a.cls]};
   const dur=t.dur===1?'1 day':t.dur+' days';
@@ -4187,7 +4187,7 @@ V.trip=(id)=>{
         <span class="small muted">No account needed, for you or for them. Booking together? Each friend books their own place on the same date.</span>
       </div></div></div>`:'';
   const sh_=(n,h,sub)=>`<header class="tx-sh"><h2>${h}</h2>${sub?`<p class="muted">${sub}</p>`:''}</header>`;
-  const dateRows=t.dates.map(x=>{const q=st(x);return `<li class="tx-dep ${q[1]}"><b>${x.d}</b><span>${q[0]}</span></li>`}).join('')||'<li class="tx-dep req"><b>New dates coming soon</b><span>Message us</span></li>';
+  const dateRows=t.dates.map(x=>{const q=st(x);return `<li class="tx-dep ${q[1]}"><b>${x.d}</b><span>${q[0]}</span></li>`}).join('');
   return `${shareSheet}
 <div class="tx-page">
 <section class="tx-hero">
@@ -4282,7 +4282,7 @@ V.book=(id)=>{
     <span class="small muted">No account and no payment here. We confirm availability first, then arrange payment with you directly.</span></aside>`:'';
   let body='';
   if(b.step===1)body=`<header class="bk-q"><h2>Choose your departure.</h2><p class="muted">Pick a date and tell us how many of you are coming. We check availability and get back to you. Nothing is paid on the website.</p></header>
-    ${t.dates.length?'':'<p class="muted">No dates are open for this trip yet. Message us and we tell you when the next one is set.</p>'}<div class="bk-rows" role="radiogroup" aria-label="Departures">${t.dates.map((x,i)=>{const full=depAvail(t,x).full;return `<button class="bk-row ${b.dep===i?'on':''}" role="radio" aria-checked="${b.dep===i}" data-bdep="${i}" ${full?'disabled':''}><i aria-hidden="true"></i><b>${x.d}</b><span>${dst(x)}</span><span class="mono">${money(price)}</span></button>`}).join('')}</div>
+    <div class="bk-rows" role="radiogroup" aria-label="Departures">${t.dates.map((x,i)=>{const full=depAvail(t,x).full;return `<button class="bk-row ${b.dep===i?'on':''}" role="radio" aria-checked="${b.dep===i}" data-bdep="${i}" ${full?'disabled':''}><i aria-hidden="true"></i><b>${x.d}</b><span>${dst(x)}</span><span class="mono">${money(price)}</span></button>`}).join('')}</div>
     ${t.opts?`<div class="bk-q" style="margin-top:var(--sp3)"><b>Where do you want to sleep?</b></div><div class="bk-rows" role="radiogroup" aria-label="Where you sleep">${t.opts.map((o,i)=>`<button class="bk-row ${(b.opt||0)===i?'on':''}" role="radio" aria-checked="${(b.opt||0)===i}" data-bopt="${i}"><i aria-hidden="true"></i><b>${o[0]}</b><span></span><span class="mono">${money(o[1])}</span></button>`).join('')}</div>`:''}
     ${t.dates.some(x=>live&&x.left===0)?'<p class="small muted">The fully booked date has a waitlist: we message you if a place opens up.</p>':''}
     <div class="bk-count"><div><b>How many travellers?</b><span class="small muted">${b.dep!=null&&price!=null?b.n+' × '+money(price).replace(/<[^>]+>/g,'')+' = '+money(sub).replace(/<[^>]+>/g,''):'Choose a date to see the price'}</span></div><div class="counter"><button data-bn="-1" aria-label="Fewer travellers">−</button><output aria-live="polite">${b.n}</output><button data-bn="1" aria-label="More travellers">+</button></div></div>
