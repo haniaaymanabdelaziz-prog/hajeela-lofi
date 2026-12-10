@@ -18,6 +18,7 @@ const KINDS = {
   manage: 'Booking message',
   host: 'Host with us',
   'trip-idea': 'Trip idea',
+  'app-notify': 'App launch notify',
 };
 const MAX_ATTACHMENT = 3 * 1024 * 1024; // bytes, after decoding
 const OK_TYPES = ['application/pdf', 'application/msword',
@@ -43,7 +44,7 @@ module.exports = async (req, res) => {
   const email = clean(b.email, 200).trim();
   const phone = clean(b.phone, 60).trim();
   if (!rows.length) return res.status(400).json({ ok: false, error: 'Empty request' });
-  if (!name) return res.status(400).json({ ok: false, error: 'Name is required' });
+  if (!name && kind !== 'app-notify') return res.status(400).json({ ok: false, error: 'Name is required' }); // the app notify form asks only for an email
   if (!isEmail(email) && (phone.match(/\d/g) || []).length < 8) return res.status(400).json({ ok: false, error: 'An email or phone number is required' });
   if (email && !isEmail(email)) return res.status(400).json({ ok: false, error: 'Email looks wrong' });
 
@@ -66,7 +67,7 @@ module.exports = async (req, res) => {
     <p style="margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em">${esc(KINDS[kind])}</p>
     <h2 style="margin:0 0 16px;font-size:20px">${esc(subject)}</h2>
     <table cellpadding="6" style="border-collapse:collapse">${rows.map((r) => `<tr><td style="vertical-align:top;color:#7a5733;white-space:nowrap">${esc(r[0])}</td><td style="vertical-align:top"><b>${esc(r[1]).replace(/\n/g, '<br>')}</b></td></tr>`).join('')}</table>
-    <p style="margin-top:18px;font-size:12px;color:#7a5733">Sent from the website (${esc(page)}). Reply to this email to answer ${esc(name)} directly. Nothing has been paid or confirmed.</p></div>`;
+    <p style="margin-top:18px;font-size:12px;color:#7a5733">Sent from the website (${esc(page)}). Reply to this email to answer ${esc(name || email)} directly. Nothing has been paid or confirmed.</p></div>`;
 
   try {
     const r = await fetch('https://api.resend.com/emails', {

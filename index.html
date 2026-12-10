@@ -4863,8 +4863,10 @@ V.app=()=>`<section class="as">
     <span class="as-tag">The Hajeela app</span>
     <h1 class="pg">Coming soon.</h1>
     <p class="as-lead">Your trip chat, the day's plan, your badges and every photo from the trip, in one place. We're putting the last pieces together.</p>
-    <form class="as-form" data-soon-form="1" novalidate><label for="soonEmail" class="vh">Your email</label><input id="soonEmail" type="email" placeholder="Your email" autocomplete="email" required><button class="btn solid" type="submit">Tell me when it's ready</button></form>
+    <form class="as-form" data-soon-form="1" novalidate><label for="soonEmail" class="vh">Your email</label><input id="soonEmail" type="email" placeholder="Your email" autocomplete="email" required aria-describedby="soonEmail-e"><button class="btn solid" type="submit">Tell me when it's ready</button></form>
+    <span class="ferr" id="soonEmail-e" role="alert" hidden></span>
     <p class="as-ok" id="soonOk" hidden>Thanks. We'll email you the day it's out.</p>
+    <div id="soonFail"></div>
     <p class="as-alt">Until then, book on the site or message us on WhatsApp: <a href="https://wa.me/201277113337">+20 127 711 3337</a></p>
     <div class="row"><button class="btn" data-go="trips">See upcoming trips</button><button class="btn ghost" data-go="app-preview">What the app will do</button></div>
   </div>
@@ -5496,8 +5498,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-hqenter]')
 (()=>{let y=scrollY;addEventListener('scroll',()=>{const n=scrollY,d=n-y;if(Math.abs(d)<6)return;document.documentElement.classList.toggle('nav-hid',d>0&&n>120);y=n},{passive:true});addEventListener('hashchange',()=>document.documentElement.classList.remove('nav-hid'))})();
 (()=>{const f=()=>{const h=document.querySelector('.hero');document.documentElement.classList.toggle('over-hero',!!h&&scrollY<40)};addEventListener('scroll',f,{passive:true});addEventListener('hashchange',()=>setTimeout(f,50));new MutationObserver(f).observe(document.getElementById('view'),{childList:true});f()})();
 
-/* App coming soon: notify form (no backend yet) */
-document.addEventListener('submit',e=>{const f=e.target.closest('[data-soon-form]');if(!f)return;e.preventDefault();const i=f.querySelector('input');if(!i.value||!i.checkValidity()){i.focus();return}f.hidden=true;const ok=document.getElementById('soonOk');if(ok)ok.hidden=false});
+/* B1 (10 Dec 2026): App coming soon notify form. The email is checked here, sent with sendRequest('app-notify'), and the thanks shows only when the server answers ok. On failure, the same error block as booking. */
+document.addEventListener('submit',async e=>{const f=e.target.closest('[data-soon-form]');if(!f)return;e.preventDefault();
+  const i=f.querySelector('input'),b=f.querySelector('button[type=submit]'),er=document.getElementById('soonEmail-e'),fail=document.getElementById('soonFail'),v=String(i.value||'').trim();
+  if(fail)fail.innerHTML='';
+  if(!HJ.okEmail(v)){er.textContent=v?'That email looks wrong. Try name@example.com.':'Enter your email, like name@example.com.';er.hidden=false;i.setAttribute('aria-invalid','true');i.focus();return}
+  er.hidden=true;i.removeAttribute('aria-invalid');if(b.disabled)return;b.disabled=true;b.setAttribute('aria-busy','true');
+  try{await HJ.sendRequest('app-notify','App launch: tell me when it is ready',[['Email',v],['Asked for','An email when the Hajeela app is out']],{email:v});f.hidden=true;const ok=document.getElementById('soonOk');if(ok)ok.hidden=false}
+  catch(x){if(fail)fail.innerHTML=HJ.reqFail()}
+  finally{b.disabled=false;b.removeAttribute('aria-busy')}});
 </script>
 
 </body>
