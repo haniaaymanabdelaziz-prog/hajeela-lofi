@@ -3584,11 +3584,10 @@ function lsCard(d){const t=d.t,st=depState(d);return `<article class="ls ${d.x.l
 /* Featured departures, shown first on the homepage and on the Upcoming trips page */
 /* Prices: only trips Hania has confirmed show a number; every other trip is 'Price on request' (9 Dec 2026) */
 const PRICED=['fayoum-day','fayoum-jan','aswan-eid'];TRIPS.forEach(t=>{if(!PRICED.includes(t.id))t.price=null});
-const FEAT=[['fayoum-day',31,'Dec'],['fayoum-jan',8,'Jan'],['fayoum-jan',29,'Jan'],['aswan-eid',10,'Mar']];
 /* Upcoming trips page = the homepage's 'Leaving soon', continued (8 Dec 2026): the same card, the same four-up rows,
    the same featured departures first, then every other trip's next departure. Past dates never show. */
-function featDeps(list){const today=TODAY_K,ids=new Set(list.map(t=>t.id)),deps=departures().filter(d=>ids.has(d.t.id)&&d.k>=today);
-  return FEAT.map(f=>deps.find(d=>d.t.id===f[0]&&+d.day===f[1])).filter(Boolean)}
+/* B4 (10 Dec 2026): built from the same future-dated data as booking, not a hand-picked list. Default (DECIDE): every trip with a future date, one card each, at its next departure, soonest first. */
+function featDeps(list){const ids=new Set(list.map(t=>t.id)),seen=new Set();return departures().filter(d=>ids.has(d.t.id)&&!seen.has(d.t.id)&&seen.add(d.t.id))}
 /* Only the trips that are really open: the same four as the homepage (Hania, 8 Dec 2026) */
 function upRows(list){const ds=featDeps(list);if(state.tsort==='price')ds.sort((x,y)=>(x.t.price??1e12)-(y.t.price??1e12));return ds.length?`<div class="lsgrid">${ds.map(lsCard).join('')}</div>`:''}
 function tripRows(list,per,keep){per=per||4;let ds=list.map(t=>departures().find(d=>d.t.id===t.id)||{t,wd:'',day:'',mon:'',x:{left:0},k:0});if(!keep)ds=ds.sort((a,b)=>(a.k||9e9)-(b.k||9e9));const rows=[];for(let i=0;i<ds.length;i+=per)rows.push(ds.slice(i,i+per));return rows.map(r=>`<div class="lsgrid">${r.map(lsCard).join('')}</div>`).join('')}
@@ -3713,7 +3712,7 @@ function homeJournal(){return `<section class="sec" id="journal">
   <div class="grid g3">${READS.slice(0,3).map(readCard).join('')}</div>
 </section>`}
 V.home=()=>{
-const ls=[],seen={};if(true){const all=departures();FEAT.forEach(f=>{const d=all.find(x=>x.t.id===f[0]&&+x.day===f[1]);if(d)ls.push(d)})}else departures(state.world).forEach(d=>{if(!seen[d.t.id]&&ls.length<4){seen[d.t.id]=1;ls.push(d)}});if(state.world)departures().forEach(d=>{if(!seen[d.t.id]&&ls.length<4){seen[d.t.id]=1;ls.push(d)}});return `
+const ls=featDeps(state.world?TRIPS.filter(t=>t.w===state.world).concat(TRIPS.filter(t=>t.w!==state.world)):TRIPS).sort((a,b)=>state.world?((b.t.w===state.world)-(a.t.w===state.world))||a.k-b.k:a.k-b.k).slice(0,4);return `
 <section class="hero">
   <div class="hero-art" id="heroArt">
     <div class="hero-scenes" id="heroScenes" aria-hidden="true"><div class="hs-strip" id="hsStrip" style="--i:${Math.max(0,ORDER.indexOf(heroW))}">${ORDER.map((w,i)=>`<img src="img/scenes/${w}.svg" alt="" draggable="false" class="${i===Math.max(0,ORDER.indexOf(heroW))?'on':''}">`).join('')}</div></div>
@@ -4072,7 +4071,7 @@ function nearMisses(){
   for(const [k,why,off] of tries){
     if(!f[k]||String(f[k])===String(off))continue;
     state.f={...f,[k]:off};
-    matchTrips().forEach(t=>{if(!seen.has(t.id)&&out.length<3){seen.add(t.id);out.push([t,why])}});
+    matchTrips().forEach(t=>{if(t.dates.length&&!seen.has(t.id)&&out.length<3){seen.add(t.id);out.push([t,why])}});
   }
   state.f=f;return out;
 }
