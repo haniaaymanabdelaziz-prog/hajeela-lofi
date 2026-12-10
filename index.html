@@ -4216,6 +4216,9 @@ ${d.noExpect?'':`<section class="tx-s" id="t-expect">${sh_(null,'What to expect'
 };
 
 /* ---------- Path 01: checkout ---------- */
+/* U-BOOK3 (10 Dec 2026): two more pickup choices; 'Somewhere else' opens a text field */
+const PICK_ELSE='Somewhere else (tell us)',PICKUPS=['Tagamoa','Sheikh Zayed','Maadi',PICK_ELSE,"I'll meet you there"];
+function pickupText(fv){const p=fv.lpk||'Tagamoa';return p===PICK_ELSE?'Somewhere else: '+((fv.lpkx||'').trim()||'not said yet'):p}
 function bkCheck(b){const fv=state.fv||{},E={};if(b.step===1){if(b.dep==null)E.dep='Choose a departure to continue.'}
   if(b.step===2){if(!(fv.ln||'').trim())E.ln='Enter your full name as it appears on your ID.';if(!/^\S+@\S+\.\S+$/.test((fv.le||'').trim()))E.le='Enter an email address like name@example.com.';if(((fv.lp||'').match(/\d/g)||[]).length<8)E.lp='Enter a phone number with at least 8 digits.';}
   return Object.keys(E).length?E:null}
@@ -4257,13 +4260,13 @@ V.book=(id)=>{
   if(b.step===3){b.diet=b.diet||{};
     const dietBox=i=>`<div class="stack" style="gap:8px"><span class="eyebrow">Food and dietary needs</span><div class="row">${['No restrictions','Vegetarian','Vegan','Gluten free','Lactose free','Nut allergy','Seafood allergy','Something else'].map(x=>`<button class="chip ${(b.diet[i]||[]).includes(x)?'on':''}" data-bdiet="${i}:${x}" aria-pressed="${(b.diet[i]||[]).includes(x)}">${x}</button>`).join('')}</div></div><div class="field"><label for="tm${i}">Allergies or anything medical or practical we should know? (optional)</label><input id="tm${i}" placeholder="Asthma, motion sickness, first time in open water…"></div>`;
     body=`<header class="bk-q"><h2>How should we look after you?</h2><p class="muted">So the bus stops in the right place and the kitchen knows what to cook.</p></header>
-    <div class="bk-trav"><div class="grid g2"><div class="field"><label for="lpk">Pickup point</label><select id="lpk"><option>Tagamoa</option><option>Sheikh Zayed</option><option>Maadi</option></select></div><label class="field bk-wa"><span class="row small"><input type="checkbox" id="lwa" ${b.wa!==false?'checked':''}> Send trip updates on WhatsApp too</span></label></div></div>
+    <div class="bk-trav"><div class="grid g2"><div class="field"><label for="lpk">Pickup point</label><select id="lpk">${PICKUPS.map(p=>`<option ${(fv.lpk||'Tagamoa')===p?'selected':''}>${p}</option>`).join('')}</select><div class="field" id="lpkxW" style="margin-top:8px;${fv.lpk===PICK_ELSE?'':'display:none'}"><label for="lpkx">Where should we pick you up?</label><input id="lpkx" autocomplete="street-address" placeholder="An area or landmark on the way"></div></div><label class="field bk-wa"><span class="row small"><input type="checkbox" id="lwa" ${b.wa!==false?'checked':''}> Send trip updates on WhatsApp too</span></label></div></div>
     ${Array.from({length:b.n},(_,i)=>b.n===1?`<div class="bk-trav">${dietBox(i)}</div>`:`<details class="bk-trav" ${i===0?'open':''}><summary><b>${esc(nm(i))}</b><span class="small muted">${dietNames(i)}</span></summary>${dietBox(i)}</details>`).join('')}`;
   }
   if(b.step===4){
     const row=(k,v,go)=>`<div class="bk-rv"><span>${k}</span><b>${v}</b><button class="btn ghost sm" data-bgo="${go}" aria-label="Change ${k}">Change</button></div>`;
     body=`<header class="bk-q"><h2>Check it, then send your request.</h2><p class="muted">This is a request, not a confirmed booking. We'll check availability, get back to you and arrange payment with you directly. Nothing is paid on the website.</p></header>
-    <div class="bk-review">${row('Departure',t.dates[b.dep].d+' · '+b.n+' traveller'+(b.n>1?'s':''),1)}${row('Lead traveller',esc(nm(0))+(fv.le?' · '+esc(fv.le):''),2)}${row('Pickup',esc(fv.lpk||'Tagamoa'),3)}${row('Dietary needs',(()=>{const all=[...new Set(Object.values(b.diet||{}).flat().filter(x=>x!=='No restrictions'))];return all.length?esc(all.join(', ')):'None noted'})(),3)}</div>
+    <div class="bk-review">${row('Departure',t.dates[b.dep].d+' · '+b.n+' traveller'+(b.n>1?'s':''),1)}${row('Lead traveller',esc(nm(0))+(fv.le?' · '+esc(fv.le):''),2)}${row('Pickup',esc(pickupText(fv)),3)}${row('Dietary needs',(()=>{const all=[...new Set(Object.values(b.diet||{}).flat().filter(x=>x!=='No restrictions'))];return all.length?esc(all.join(', ')):'None noted'})(),3)}</div>
     <div class="field"><label for="bnote">Anything else we should know? (optional)</label><textarea id="bnote" rows="3" placeholder="A birthday on the trip, a quiz reward, a question for us…"></textarea></div>
     <details class="bk-why"><summary>Cancellation policy</summary><p class="muted small">Free date change up to 7 days before. Cancel more than 14 days before for a full refund, less the deposit. Within 14 days, no refund, but you can pass your place to a friend. (Placeholder.) <button class="btn ghost sm" data-go="help">Read the full terms</button></p></details>
     <div class="field"><label class="row small"><input type="checkbox" id="terms" ${b.terms?'checked':''} ${er.terms?'aria-invalid="true"':''}> I understand this is a request. Hajeela will confirm availability and arrange payment with me.</label>${fe('terms')}</div>
@@ -5253,7 +5256,7 @@ document.addEventListener('click',e=>{
   if(d.sendreq){if(b.busy)return;b.terms=!!($('#terms')&&$('#terms').checked);if(!b.terms){b.err={terms:'Please tick the box to send your request.'};rerender();const f=document.getElementById('terms');if(f)f.focus();return}
     const t=byId(b.id),fv=state.fv||{},note=val('bnote');(state.fv=state.fv||{}).bnote=note;b.ref=null;
     const trav=Array.from({length:b.n},(_,i)=>i?[(fv['tn'+i]||'Traveller '+(i+1))+(fv['tp'+i]?' · '+fv['tp'+i]:'')+(fv['ta'+i]?' · '+fv['ta'+i]:''),(b.diet&&b.diet[i]||[]).join(', ')||'No dietary notes']:[(fv.ln||'')+' (lead)',(b.diet&&b.diet[0]||[]).join(', ')||'No dietary notes']);
-    /* B5: /api/request makes the reference and returns it */const rows=[['Trip',t.t],['Departure',t.dates[b.dep].d],['Travellers',b.n]].concat(t.opts?[['Stay',t.opts[b.opt||0][0]]]:[]).concat([['Price shown',(t.opts?t.opts[b.opt||0][1]:t.price)==null?'Price on request':(t.opts?t.opts[b.opt||0][1]:t.price).toLocaleString()+' EGP per person · estimated total '+((t.opts?t.opts[b.opt||0][1]:t.price)*b.n).toLocaleString()+' EGP'],['Lead traveller',fv.ln||''],['Email',fv.le||''],['Phone',fv.lp||''],['Pickup',fv.lpk||'Tagamoa'],['Trip updates on WhatsApp',b.wa!==false?'Yes':'No']]).concat(trav.map((x,i)=>['Traveller '+(i+1),x[0]+' · '+x[1]])).concat([['Note',note||'None']]);
+    /* B5: /api/request makes the reference and returns it */const rows=[['Trip',t.t],['Departure',t.dates[b.dep].d],['Travellers',b.n]].concat(t.opts?[['Stay',t.opts[b.opt||0][0]]]:[]).concat([['Price shown',(t.opts?t.opts[b.opt||0][1]:t.price)==null?'Price on request':(t.opts?t.opts[b.opt||0][1]:t.price).toLocaleString()+' EGP per person · estimated total '+((t.opts?t.opts[b.opt||0][1]:t.price)*b.n).toLocaleString()+' EGP'],['Lead traveller',fv.ln||''],['Email',fv.le||''],['Phone',fv.lp||''],['Pickup',pickupText(fv)],['Trip updates on WhatsApp',b.wa!==false?'Yes':'No']]).concat(trav.map((x,i)=>['Traveller '+(i+1),x[0]+' · '+x[1]])).concat([['Note',note||'None']]);
     b.busy=true;b.sendErr=false;keepInputs(rerender);
     sendRequest('booking','Booking request: '+t.t+' · '+t.dates[b.dep].d,rows,{name:fv.ln,email:fv.le,phone:fv.lp})
       .then(j=>{b.ref=j&&j.ref?String(j.ref):null;b.busy=false;b.status='request';b.step=5;b.err=null;rerender();scrollTo({top:0,behavior:'smooth'})})
@@ -5364,6 +5367,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   if(e.target.closest&&e.target.closest('.enq-pane')&&e.target.id&&e.target.tagName==='SELECT'){(state.fv=state.fv||{})[e.target.id]=e.target.value}
+  if(e.target.id==='lpk'){const w=document.getElementById('lpkxW');if(w){const on=e.target.value===PICK_ELSE;w.style.display=on?'':'none';if(on)w.querySelector('input').focus()}}
   const id=e.target.id,f=state.f;
   if(id==='curSel'){state.cur=e.target.value;rerender();return}
   if(id==='fmo'){f.mo=e.target.value;rerender()}
