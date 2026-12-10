@@ -5109,7 +5109,11 @@ function route(){
   PH_EAGER=3;const h=(location.hash||'#home').slice(1);clearInterval(heroTimer);
   const [base,...rest]=h.split('-');const arg=rest.join('-');
   let html;
-  if(h==='create-form')html=V.createForm();
+  /* B10 (10 Dec 2026): unknown trip ids, ids on other detail pages and unknown hashes show the not-found view */
+  const known=base==='trips'?!arg||!!WORLDS[arg]:base==='trip'||base==='book'?!!byId(arg):base==='play'?!!WORLDS[arg]:base==='dest'?!!destOf(arg):base==='exp'?!!EXPS.find(x=>x[0]===arg):base==='read'?!!READS.find(x=>x.id===arg):base==='made'?!!(CREATED.find(x=>x.id===arg)||MADE.find(x=>x.id===arg)):true;
+  state.nf=false;
+  if(!known||(INTERNAL.includes(h)&&!DEV)){html=V.notfound();state.nf=true}
+  else if(h==='create-form')html=V.createForm();
   else if(h==='create-team'||h==='groups')html=V.createTeam();
   else if(h==='sent')html=V.sent();
   else if(base==='trips'){if(WORLDS[arg])setWorld(arg);html=V.trips(arg||null)}
@@ -5120,9 +5124,9 @@ function route(){
   else if(base==='exp')html=V.exp(arg);
   else if(base==='read')html=V.read(arg);
   else if(base==='made')html=V.made(arg);
-  else if(INTERNAL.includes(h)&&!DEV)html=V.notfound();
-  else if(V[h])html=V[h]();
-  else html=V.home();
+  else if(V[h]&&h!=='notfound')html=V[h]();
+  else if(h==='home')html=V.home();
+  else {html=V.notfound();state.nf=true}
   view.innerHTML=html;cleanDev(view);
   /* U-NAV1: the header button is 'Upcoming trips', or 'Request to book' on a trip page. Get the app lives in the menu and footer. */
   {const c=$('#navCta'),t=base==='trip'&&byId(arg);if(c){if(t){c.textContent='Request to book';c.removeAttribute('data-go');c.dataset.book=t.id}else{c.textContent='Upcoming trips';delete c.dataset.book;c.dataset.go='trips'}}}
