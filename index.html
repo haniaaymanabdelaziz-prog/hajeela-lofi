@@ -5094,6 +5094,11 @@ V.privacy=()=>LEGAL('Privacy policy',"This page explains what we collect through
  ['How long we keep it',["We keep request emails for as long as we need them to run and follow up on your trip, and for our own records afterwards. Ask us any time and we will delete them, unless we must keep them by law."]],
  ['Your choices',["You can ask us to show you, correct or delete what we hold about you, or to stop sending you news about trips. Write to info@hajeela.com."]],
  ['Changes to this policy',["We may update this policy. The date at the top of this page shows the latest version."]]]);
+/* B9/B10 (10 Dec 2026): one not-found view, with the next three trips so nobody hits a dead end */
+V.notfound=()=>{const up=featDeps(TRIPS).slice(0,3);return `<section class="sec"><div class="stack" style="gap:8px;max-width:60ch"><span class="eyebrow">Page not found</span><h1 class="pg">We couldn't find that page.</h1><p class="muted" style="margin:0">The link may be old, or the trip may have finished. Here is what is leaving next.</p></div></section>
+<section class="sec">${up.length?`<div class="lsgrid">${up.map(lsCard).join('')}</div>`:'<p class="muted">New dates are coming soon.</p>'}<div class="row" style="margin-top:var(--sp3)"><button class="btn solid" data-go="trips">Upcoming trips</button><button class="btn ghost" data-go="home">Home</button></div></section>`};
+/* B9: internal pages (UX flows, states, sitemap, proposal) only with ?dev; in production they are not found */
+const INTERNAL=['flows','states','sitemap','proposal'];
 function route(){
   PH_EAGER=3;const h=(location.hash||'#home').slice(1);clearInterval(heroTimer);
   const [base,...rest]=h.split('-');const arg=rest.join('-');
@@ -5109,6 +5114,7 @@ function route(){
   else if(base==='exp')html=V.exp(arg);
   else if(base==='read')html=V.read(arg);
   else if(base==='made')html=V.made(arg);
+  else if(INTERNAL.includes(h)&&!DEV)html=V.notfound();
   else if(V[h])html=V[h]();
   else html=V.home();
   view.innerHTML=html;cleanDev(view);
