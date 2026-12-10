@@ -4216,7 +4216,6 @@ ${d.noExpect?'':`<section class="tx-s" id="t-expect">${sh_(null,'What to expect'
 };
 
 /* ---------- Path 01: checkout ---------- */
-function newRef(){return 'HJL-26-'+String(400+Math.floor(Math.random()*500)).padStart(4,'0')}
 function bkCheck(b){const fv=state.fv||{},E={};if(b.step===1){if(b.dep==null)E.dep='Choose a departure to continue.'}
   if(b.step===2){if(!(fv.ln||'').trim())E.ln='Enter your full name as it appears on your ID.';if(!/^\S+@\S+\.\S+$/.test((fv.le||'').trim()))E.le='Enter an email address like name@example.com.';if(((fv.lp||'').match(/\d/g)||[]).length<8)E.lp='Enter a phone number with at least 8 digits.';for(let i=1;i<b.n;i++)if(!(fv['tn'+i]||'').trim())E['tn'+i]='Enter their full name as on their ID.'}
   return Object.keys(E).length?E:null}
@@ -4271,7 +4270,7 @@ V.book=(id)=>{
   }
   if(b.step===5){
     body=`<div class="stack reveal"><span class="status neutral">Request sent · not confirmed yet</span><h2>Your request is on its way!</h2><p class="muted">Thanks for reaching out. We've received your details and the Hajeela team will get back to you soon to discuss the next steps. Until then, keep exploring!</p></div>
-    <div class="box"><div class="kv"><span>Request reference</span><b class="mono">${b.ref}</b></div><div class="kv"><span>Trip</span><span>${esc(t.t)}</span></div><div class="kv"><span>Date</span><span>${t.dates[b.dep].d}</span></div><div class="kv"><span>Travellers</span><span>${b.n}</span></div><div class="kv"><span>Estimated total</span><span>${money(sub)}</span></div></div>
+    <div class="box"><div class="kv"><span>Request reference</span><b class="mono">${b.ref?esc(b.ref):'In the email we send you'}</b></div><div class="kv"><span>Trip</span><span>${esc(t.t)}</span></div><div class="kv"><span>Date</span><span>${t.dates[b.dep].d}</span></div><div class="kv"><span>Travellers</span><span>${b.n}</span></div><div class="kv"><span>Estimated total</span><span>${money(sub)}</span></div></div>
     <div class="stack"><span class="eyebrow">What happens next</span><div class="timeline">${REQ_NEXT.map((x,i)=>`<div class="${i===0?'done':''}"><h4>${x[0]}</h4><p class="muted small">${x[1]}</p></div>`).join('')}</div></div>
     <div class="row"><button class="btn solid" data-go="trips">Keep exploring</button><button class="btn" data-go="manage">Get in touch about a booking</button></div>`;
   }
@@ -5243,12 +5242,12 @@ document.addEventListener('click',e=>{
   if(d.bgo){const n=+d.bgo;if(n<b.step){b.anim='back';b.step=n;b.err=null;b.payErr=false;b.dupe=false;rerender();scrollTo({top:0,behavior:'smooth'})}return}
   if(d.bstep){if(+d.bstep>0){const E=bkCheck(b);if(E){b.err=E;rerender();const f=document.querySelector('[aria-invalid=true]');if(f)f.focus();return}}b.err=null;{const n=Math.max(1,Math.min(5,b.step+ +d.bstep));b.anim=n>b.step?'next':'back';b.step=n}b.payErr=false;b.dupe=false;rerender();scrollTo({top:0,behavior:'smooth'});return}
   if(d.sendreq){if(b.busy)return;b.terms=!!($('#terms')&&$('#terms').checked);if(!b.terms){b.err={terms:'Please tick the box to send your request.'};rerender();const f=document.getElementById('terms');if(f)f.focus();return}
-    const t=byId(b.id),fv=state.fv||{},note=val('bnote');(state.fv=state.fv||{}).bnote=note;b.ref=b.ref||newRef();
+    const t=byId(b.id),fv=state.fv||{},note=val('bnote');(state.fv=state.fv||{}).bnote=note;b.ref=null;
     const trav=Array.from({length:b.n},(_,i)=>i?[(fv['tn'+i]||'Traveller '+(i+1))+(fv['tp'+i]?' · '+fv['tp'+i]:'')+(fv['ta'+i]?' · '+fv['ta'+i]:''),(b.diet&&b.diet[i]||[]).join(', ')||'No dietary notes']:[(fv.ln||'')+' (lead)',(b.diet&&b.diet[0]||[]).join(', ')||'No dietary notes']);
-    const rows=[['Request reference',b.ref],['Trip',t.t],['Departure',t.dates[b.dep].d],['Travellers',b.n]].concat(t.opts?[['Stay',t.opts[b.opt||0][0]]]:[]).concat([['Price shown',(t.opts?t.opts[b.opt||0][1]:t.price)==null?'Price on request':(t.opts?t.opts[b.opt||0][1]:t.price).toLocaleString()+' EGP per person · estimated total '+((t.opts?t.opts[b.opt||0][1]:t.price)*b.n).toLocaleString()+' EGP'],['Lead traveller',fv.ln||''],['Email',fv.le||''],['Phone',fv.lp||''],['Pickup',fv.lpk||'Tagamoa'],['Trip updates on WhatsApp',b.wa!==false?'Yes':'No']]).concat(trav.map((x,i)=>['Traveller '+(i+1),x[0]+' · '+x[1]])).concat([['Note',note||'None']]);
+    /* B5: /api/request makes the reference and returns it */const rows=[['Trip',t.t],['Departure',t.dates[b.dep].d],['Travellers',b.n]].concat(t.opts?[['Stay',t.opts[b.opt||0][0]]]:[]).concat([['Price shown',(t.opts?t.opts[b.opt||0][1]:t.price)==null?'Price on request':(t.opts?t.opts[b.opt||0][1]:t.price).toLocaleString()+' EGP per person · estimated total '+((t.opts?t.opts[b.opt||0][1]:t.price)*b.n).toLocaleString()+' EGP'],['Lead traveller',fv.ln||''],['Email',fv.le||''],['Phone',fv.lp||''],['Pickup',fv.lpk||'Tagamoa'],['Trip updates on WhatsApp',b.wa!==false?'Yes':'No']]).concat(trav.map((x,i)=>['Traveller '+(i+1),x[0]+' · '+x[1]])).concat([['Note',note||'None']]);
     b.busy=true;b.sendErr=false;keepInputs(rerender);
     sendRequest('booking','Booking request: '+t.t+' · '+t.dates[b.dep].d,rows,{name:fv.ln,email:fv.le,phone:fv.lp})
-      .then(()=>{b.busy=false;b.status='request';b.step=5;b.err=null;rerender();scrollTo({top:0,behavior:'smooth'})})
+      .then(j=>{b.ref=j&&j.ref?String(j.ref):null;b.busy=false;b.status='request';b.step=5;b.err=null;rerender();scrollTo({top:0,behavior:'smooth'})})
       .catch(()=>{b.busy=false;b.sendErr=true;keepInputs(rerender)});return}
   if(d.copyreq){const txt=reqText();const done=()=>{el.textContent='Copied';setTimeout(()=>{el.textContent='Copy my request'},1600)};try{navigator.clipboard.writeText(txt).then(done,()=>{})}catch(e){}return}
   const m=state.mg;

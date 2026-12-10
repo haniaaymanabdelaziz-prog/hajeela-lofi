@@ -26,9 +26,21 @@ const OK_TYPES = ['application/pdf', 'application/msword',
 
 const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').slice(0, n);
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// B5 (10 Dec 2026): the request reference is made here, not in the browser. HJL-YYMMDD-XXXXXXX: the date in
+// Cairo plus 7 random characters (34 billion per day), so two requests do not get the same reference.
+const crypto = require('crypto');
+const REF_ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // no 0/O, 1/I/L: easy to read out on the phone
+function newRef() {
+  const d = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: '2-digit', month: '2-digit', day: '2-digit' }).format(new Date()).replace(/-/g, '');
+  const bytes = crypto.randomBytes(7);
+  let s = '';
+  for (let i = 0; i < 7; i++) s += REF_ABC[bytes[i] % REF_ABC.length];
+  return 'HJL-' + d + '-' + s;
+}
 const isEmail = (v) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
 
 module.exports = async (req, res) => {
+  // newRef is exported below for tests
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ ok: false, error: 'POST only' }); }
 
@@ -60,7 +72,9 @@ module.exports = async (req, res) => {
     attachments.push({ filename: file, content: String(b.attachment.content) });
   }
 
-  const subject = clean(b.subject, 160) || KINDS[kind];
+  const ref = newRef();
+  rows.unshift(['Request reference', ref]);
+  const subject = ref + ' · ' + (clean(b.subject, 160) || KINDS[kind]);
   const page = clean(b.page, 120);
   const text = [subject, '', ...rows.map((r) => r[0] + ': ' + r[1]), '', 'Sent from the website (' + page + ') on ' + new Date().toUTCString()].join('\n');
   const html = `<div style="font:15px/1.5 -apple-system,Segoe UI,Arial,sans-serif;color:#482813">
@@ -76,9 +90,10 @@ module.exports = async (req, res) => {
       body: JSON.stringify({ from, to, subject: '[Website] ' + subject, text, html, reply_to: isEmail(email) ? email : undefined, attachments: attachments.length ? attachments : undefined }),
     });
     if (!r.ok) { const t = await r.text().catch(() => ''); console.error('Resend refused', r.status, t.slice(0, 300)); return res.status(502).json({ ok: false, error: 'The email service refused the message' }); }
-    return res.status(200).json({ ok: true });
+    return res.status(200).json({ ok: true, ref });
   } catch (e) {
     console.error('Resend unreachable', e && e.message);
     return res.status(502).json({ ok: false, error: 'Could not reach the email service' });
   }
 };
+module.exports.newRef = newRef;
