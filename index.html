@@ -3560,27 +3560,31 @@ function qr(seed){
   return `<svg class="qr" viewBox="0 0 100 100" role="img" aria-label="App download QR code (placeholder)">${h}</svg>`;
 }
 function availLine(t){
-  if(availOf(t)==='request')return '<span class="mono muted">Request to book · we confirm within 24 h</span>';
+  if(availOf(t)==='request')return `<span class="mono muted">${REQ_LINE}</span>`;
   const open=t.dates.filter(d=>d.left!==0);return open.length?`<span class="mono muted">Next: ${open[0].d}${open[0].few?' · Few spots left':open[0].left!=null&&open[0].left<=8?` · ${open[0].left} spots left`:''}</span>`:'<span class="mono muted">Fully booked</span>';
 }
 const MOMENT={'lebanon-cedars':'The first snowfall of the trip','switzerland-alps':'A hot lunch after a cold morning','austria-tyrol':'Hot chocolate at the top','greece-islands':'The first swim in clear Aegean water','ras-mohamed':'Jumping off the top deck together','dahab':'Tea on the shore after swimming','marsa-alam':'The first breath underwater','hurghada':'Pizza on the boat between two islands','fayoum-day':'Counting down to midnight around the fire','fayoum-jan':'Everyone falling off the sandboard, laughing','aswan-eid':'The whole group at Abu Simbel','white-desert':'The whole camp lying back to watch the stars','siwa':'Floating in the salt lake, not trying','sinai-sunrise':'First light at the top, with friends','st-catherine':'Bedouin tea halfway up'};
 const KINDB={Adventurer:['▲','Adventure'],Uncharted:['✦','Uncharted'],'Snow chaser':['❄','Snow chaser'],Classic:null};
 function badgesOf(t){const out=[];if(FAVS.some(f=>f.trip===t.id))out.push(`<span class="bdg hf"><i>♥</i>Hajeela fav</span>`);out.push(`<span class="bdg">${sym(t.w,18)}${WORLDS[t.w].name} badge</span>`);const k=KINDB[t.b];if(k)out.push(`<span class="bdg"><i>${k[0]}</i>${k[1]}</span>`);return out.join('')}
 function departures(w){if(!departures.c){const out=[];TRIPS.forEach(t=>t.dates.forEach(x=>{const p=x.s.split(' ');out.push({t,x,wd:p[0],day:+p[1],mon:p[2],y:x.y,k:x.k})}));departures.c=out.sort((a,b)=>a.k-b.k)}const c=departures.c.filter(d=>d.k>=TODAY_K);return w?c.filter(d=>d.t.w===w):c}
-function depState(d){const l=d.x.left;const go=l===0||l==null?`data-go="trip-${d.t.id}"`:`data-book="${d.t.id}" data-bdep="${d.t.dates.indexOf(d.x)}"`;return l===0?['Full · join the waitlist','Waitlist',go]:l==null?['On request · we confirm in 24 h','Request',go]:[d.x.few?'Few spots left':l<=8?`Only ${l} spots left`:`${l} spots left`,'Request to book',go]}
-function depRow(d){const t=d.t,st=depState(d);return `<button class="dep ${d.x.left===0?'full':''}" ${st[2]}><span class="dd"><small>${d.wd}</small><b>${d.day}</b><small>${d.mon}</small></span><span class="dph" aria-hidden="true"></span><span class="di"><b>${esc(t.t)}</b><span class="small muted">${sym(t.w,14)} ${destOf(t.dest).n} · ${t.dur===1?'1 day':t.dur+' days'} · ${t.price==null?'price on request':'from '+money(t.price)}</span><span class="mono ds">${st[0]}</span></span><span class="btn sm ${st[1]!=='Full'?'solid':''}">${st[1]}</span></button>`}
-function nextBar(){const d=departures().find(x=>x.x.left);if(!d)return '';return `<button class="nextbar" ${depState(d)[2]}><span class="mono">Next trip out</span><b>${esc(d.t.t)}</b><span>${d.wd} ${d.day} ${d.mon} · ${d.x.few?'Few spots left':d.x.left+' spots left'}</span><span class="nb-go">Request to book</span></button>`}
+/* B6 (10 Dec 2026): one source for availability on cards, the trip page and booking. Spot numbers show only when availOf() says the count is live; otherwise every date is 'Request to book' (DECIDE default). */
+const REQ_LINE='Request to book · we confirm within 24 hours';
+function depAvail(t,x){const live=availOf(t)==='live'&&x&&x.left!=null;if(!live)return {txt:REQ_LINE,cls:'req',btn:'Request to book',full:false};const l=x.left;
+  return l===0?{txt:'Fully booked · join the waitlist',cls:'out',btn:'Join waitlist',full:true}:{txt:x.few?'Few spots left':l<=8?`Only ${l} spots left`:`${l} spots left`,cls:x.few||l<=8?'few':'open',btn:'Request to book',full:false}}
+function depState(d){const a=depAvail(d.t,d.x),go=a.full?`data-go="trip-${d.t.id}"`:`data-book="${d.t.id}" data-bdep="${d.t.dates.indexOf(d.x)}"`;return [a.txt,a.full?'Waitlist':'Request to book',go,a.cls]}
+function depRow(d){const t=d.t,st=depState(d);return `<button class="dep ${st[3]==='out'?'full':''}" ${st[2]}><span class="dd"><small>${d.wd}</small><b>${d.day}</b><small>${d.mon}</small></span><span class="dph" aria-hidden="true"></span><span class="di"><b>${esc(t.t)}</b><span class="small muted">${sym(t.w,14)} ${destOf(t.dest).n} · ${t.dur===1?'1 day':t.dur+' days'} · ${t.price==null?'price on request':'from '+money(t.price)}</span><span class="mono ds">${st[0]}</span></span><span class="btn sm ${st[1]!=='Full'?'solid':''}">${st[1]}</span></button>`}
+function nextBar(){const d=departures().find(x=>!depAvail(x.t,x.x).full);if(!d)return '';return `<button class="nextbar" ${depState(d)[2]}><span class="mono">Next trip out</span><b>${esc(d.t.t)}</b><span>${d.wd} ${d.day} ${d.mon} · ${depAvail(d.t,d.x).txt}</span><span class="nb-go">Request to book</span></button>`}
 const ENVS={desert:{n:'Desert',line:'Dunes, canyons and long quiet roads.',feel:'Wide open, golden, and quieter than you expect.',dests:['white-desert','fayoum','st-catherine'],trips:['fayoum-day','white-desert','sinai-sunrise','st-catherine']},
  sea:{n:'Sea',line:'Reefs, boats and salt on your skin.',feel:'Clear water, slow mornings, and the reef right below you.',dests:['ras-mohammed','dahab','hurghada','marsa-alam'],trips:['ras-mohamed','dahab','marsa-alam','hurghada']},
  oasis:{n:'Oasis',line:'Springs, palms and old mud-brick towns.',feel:'Green in the middle of nowhere, and nobody is in a hurry.',dests:['siwa','fayoum'],trips:['siwa','fayoum-day']},
  nightsky:{n:'Night Sky',line:'Campfires, silence and more stars than you knew.',feel:'Torches off. Look up. Stay a while.',dests:['white-desert','st-catherine','siwa'],trips:['white-desert','sinai-sunrise','st-catherine','siwa']}};
-function lsCard(d){const t=d.t,st=depState(d);return `<article class="ls ${d.x.left===0?'full':''}">
+function lsCard(d){const t=d.t,st=depState(d);return `<article class="ls ${depAvail(d.t,d.x).full?'full':''}">
   <button class="ls-img" data-go="trip-${t.id}" aria-label="View ${esc(t.t)}">${ph('The moment · '+MOMENT[t.id],170,(t.id==='fayoum-jan'&&+d.day===29)?'img/trips/fayoum-jan/hair-in-the-wind.webp':timg(t.id,'card'))}<span class="ls-date"><small>${d.wd}</small><b>${d.day}</b><small>${d.mon}</small></span><span class="ls-tag">${sym(t.w,18)}<span class="vh">${WORLDS[t.w].name} · </span>${destOf(t.dest).n.replace(' & Mount Sinai','')}</span></button>
   <span class="tcard-moment">“${MOMENT[t.id]}”</span>
   <h3>${esc(t.t)}</h3>
   <div class="ls-meta"><span><small>Duration</small><b>${t.dur===1?'1 day':t.dur+' days'}</b></span><span><small>${t.price==null?'Price':'From, per person'}</small><b>${money(t.price)}</b></span></div>
-  <span class="ls-av av-${d.x.left===0?'out':d.x.left==null?'req':d.x.left<=8?'few':'open'}"><i></i>${st[0]}</span>
-  <div class="ls-act"><button class="btn ghost sm" data-go="trip-${t.id}">View trip</button><button class="btn sm solid" ${st[2]}>${st[1]==='Request to book'||st[1]==='Request'?'Request to book':'Join waitlist'}</button></div></article>`}
+  <span class="ls-av av-${st[3]}"><i></i>${st[0]}</span>
+  <div class="ls-act"><button class="btn ghost sm" data-go="trip-${t.id}">View trip</button><button class="btn sm solid" ${st[2]}>${depAvail(t,d.x).btn}</button></div></article>`}
 /* Featured departures, shown first on the homepage and on the Upcoming trips page */
 /* Prices: only trips Hania has confirmed show a number; every other trip is 'Price on request' (9 Dec 2026) */
 const PRICED=['fayoum-day','fayoum-jan','aswan-eid'];TRIPS.forEach(t=>{if(!PRICED.includes(t.id))t.price=null});
@@ -4128,7 +4132,7 @@ V.trip=(id)=>{
   const tot=d.pocket.reduce((a,b)=>a+b[1],0);
   const next=t.dates.find(x=>x.left!==0)||t.dates[0]||{d:'New dates coming soon',left:null};
   const SEC=[['overview','Overview'],['itinerary','Itinerary'],['included',"What's included"],['expect','What to expect'],['practical','The essentials'],['gallery','Postcards']].filter(x=>!(d.noExpect&&x[0]==='expect'));
-  const st=x=>av==='live'?(x.left===0?['Sold out','out']:x.few?['Few spots left','few']:x.left<=8?[x.left+' spots left','few']:['Open','open']):['On request','req'];
+  const st=x=>{const a=depAvail(t,x);return [a.txt,a.cls]};
   const dur=t.dur===1?'1 day':t.dur+' days';
   const sh=state.share,shareSheet=sh?`<button class="sheet-bg" data-share="close" aria-label="Close"></button><div class="sheet reveal" role="dialog" aria-label="Share this trip">${N('H','Share: friends get the itinerary as a file plus a link')}
     <div class="row between"><div class="stack" style="gap:2px"><span class="eyebrow">Share with friends</span><h3>Bring your people.</h3></div><button class="round" style="width:40px;height:40px;font-size:1rem" data-share="close" aria-label="Close">✕</button></div>
@@ -4225,7 +4229,7 @@ V.book=(id)=>{
   const er=b.err||{};const fe=k=>er[k]?`<span class="ferr" id="${k}-e" role="alert">${er[k]}</span>`:'';
   const ai=k=>er[k]?`aria-invalid="true" aria-describedby="${k}-e"`:'';
   const fv=state.fv||{};const nm=i=>(i?fv['tn'+i]:fv.ln)||(i?'Traveller '+(i+1):'Lead traveller');
-  const dst=x=>live?(x.left===0?'Fully booked · join the waitlist':x.few?'Few spots left':x.left<=8?x.left+' spots left':'Places available'):'We confirm availability within 24 hours';
+  const dst=x=>depAvail(t,x).txt;
   const dietNames=i=>{const a=(b.diet||{})[i]||[];return a.length?a.join(', '):'None noted'};
   const ids=Object.values(b.ids||{});const idU=ids.filter(x=>x==='up').length,idL=ids.filter(x=>x==='link').length,idMiss=b.n-idU-idL;
   const sum=b.dep!=null?`<aside class="bk-sum" aria-label="Your trip"><span class="eyebrow">Your trip</span><h2 class="bk-st">${esc(t.t)}</h2><dl>
@@ -4236,7 +4240,7 @@ V.book=(id)=>{
     <span class="small muted">No account and no payment here. We confirm availability first, then arrange payment with you directly.</span></aside>`:'';
   let body='';
   if(b.step===1)body=`<header class="bk-q"><h2>Choose your departure.</h2><p class="muted">Pick a date and tell us how many of you are coming. We check availability and get back to you. Nothing is paid on the website.</p></header>
-    ${t.dates.length?'':'<p class="muted">No dates are open for this trip yet. Message us and we tell you when the next one is set.</p>'}<div class="bk-rows" role="radiogroup" aria-label="Departures">${t.dates.map((x,i)=>{const full=live&&x.left===0;return `<button class="bk-row ${b.dep===i?'on':''}" role="radio" aria-checked="${b.dep===i}" data-bdep="${i}" ${full?'disabled':''}><i aria-hidden="true"></i><b>${x.d}</b><span>${dst(x)}</span><span class="mono">${money(price)}</span></button>`}).join('')}</div>
+    ${t.dates.length?'':'<p class="muted">No dates are open for this trip yet. Message us and we tell you when the next one is set.</p>'}<div class="bk-rows" role="radiogroup" aria-label="Departures">${t.dates.map((x,i)=>{const full=depAvail(t,x).full;return `<button class="bk-row ${b.dep===i?'on':''}" role="radio" aria-checked="${b.dep===i}" data-bdep="${i}" ${full?'disabled':''}><i aria-hidden="true"></i><b>${x.d}</b><span>${dst(x)}</span><span class="mono">${money(price)}</span></button>`}).join('')}</div>
     ${t.opts?`<div class="bk-q" style="margin-top:var(--sp3)"><b>Where do you want to sleep?</b></div><div class="bk-rows" role="radiogroup" aria-label="Where you sleep">${t.opts.map((o,i)=>`<button class="bk-row ${(b.opt||0)===i?'on':''}" role="radio" aria-checked="${(b.opt||0)===i}" data-bopt="${i}"><i aria-hidden="true"></i><b>${o[0]}</b><span></span><span class="mono">${money(o[1])}</span></button>`).join('')}</div>`:''}
     ${t.dates.some(x=>live&&x.left===0)?'<p class="small muted">The fully booked date has a waitlist: we message you if a place opens up.</p>':''}
     <div class="bk-count"><div><b>How many travellers?</b><span class="small muted">${b.dep!=null&&price!=null?b.n+' × '+money(price).replace(/<[^>]+>/g,'')+' = '+money(sub).replace(/<[^>]+>/g,''):'Choose a date to see the price'}</span></div><div class="counter"><button data-bn="-1" aria-label="Fewer travellers">−</button><output aria-live="polite">${b.n}</output><button data-bn="1" aria-label="More travellers">+</button></div></div>
