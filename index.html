@@ -535,8 +535,10 @@ html.tv-lock,html.tv-lock body{overflow:hidden}
 .arrow span{font-family:var(--mono);font-size:.74rem;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
 .swipe{text-align:left}
 @media (max-width:640px){.deck-row{grid-template-columns:1fr 1fr;row-gap:16px}.deck-row .deck{grid-column:1/-1;grid-row:1;justify-self:center}.arrow.no{justify-self:end;margin-right:10px}.arrow.yes{justify-self:start;margin-left:10px}.arrow{grid-auto-flow:column;align-items:center}.arrow.yes span{order:2}.arrow i{width:56px;height:56px}}
-.nores{display:grid;gap:28px}
-.nores-head{display:grid;gap:10px;max-width:62ch}
+.nores{display:grid;gap:14px;justify-items:start;max-width:46ch;padding:clamp(40px,8vw,96px) 0}
+.nores p{margin:0 0 10px}
+.nores-link{background:none;border:0;padding:0;min-height:44px;color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.nores-link:hover{text-decoration-thickness:2px}
 .asked{display:flex;flex-wrap:wrap;gap:6px}
 .asked span{border:1px dashed var(--line);border-radius:999px;padding:4px 10px;font-size:.8rem;color:var(--ink-2)}
 .near{display:grid;gap:8px;min-width:0}
@@ -3603,7 +3605,8 @@ function badgesOf(t){const out=[];if(FAVS.some(f=>f.trip===t.id))out.push(`<span
 function departures(w){if(!departures.c){const out=[];TRIPS.forEach(t=>t.dates.forEach(x=>{const p=x.s.split(' ');out.push({t,x,wd:p[0],day:+p[1],mon:p[2],y:x.y,k:x.k})}));departures.c=out.sort((a,b)=>a.k-b.k)}const c=departures.c.filter(d=>d.k>=TODAY_K);return w?c.filter(d=>d.t.w===w):c}
 /* B6 (10 Dec 2026): one source for availability on cards, the trip page and booking. Spot numbers show only when availOf() says the count is live; otherwise every date is 'Request to book' (DECIDE default). */
 const REQ_LINE='Request to book · we confirm within 24 hours';
-function depAvail(t,x){const live=availOf(t)==='live'&&x&&x.left!=null;if(!live)return {txt:REQ_LINE,cls:'req',btn:'Request to book',full:false};const l=x.left;
+/* Hania, 10 Dec 2026: the spot counts in the data are real, so they show wherever a date has one. Every trip is still a request the team confirms. */
+function depAvail(t,x){const live=!!x&&x.left!=null;if(!live)return {txt:REQ_LINE,cls:'req',btn:'Request to book',full:false};const l=x.left;
   return l===0?{txt:'Fully booked · join the waitlist',cls:'out',btn:'Join waitlist',full:true}:{txt:x.few?'Few spots left':l<=8?`Only ${l} spots left`:`${l} spots left`,cls:x.few||l<=8?'few':'open',btn:'Request to book',full:false}}
 function depState(d){const a=depAvail(d.t,d.x),l=d.x.left,go=l===0||l==null?`data-go="trip-${d.t.id}"`:`data-book="${d.t.id}" data-bdep="${d.t.dates.indexOf(d.x)}"`;return [a.txt,a.full?'Waitlist':'Request to book',go,a.cls]}
 function depRow(d){const t=d.t,st=depState(d);return `<button class="dep ${st[3]==='out'?'full':''}" ${st[2]}><span class="dd"><small>${d.wd}</small><b>${d.day}</b><small>${d.mon}</small></span><span class="dph" aria-hidden="true"></span><span class="di"><b>${esc(t.t)}</b><span class="small muted">${sym(t.w,14)} ${destOf(t.dest).n} · ${t.dur===1?'1 day':t.dur+' days'} · ${t.price==null?'price on request':'from '+money(t.price)}</span><span class="mono ds">${st[0]}</span></span><span class="btn sm ${st[1]!=='Full'?'solid':''}">${st[1]}</span></button>`}
@@ -3624,9 +3627,10 @@ function lsCard(d){const t=d.t,st=depState(d);return `<article class="ls ${depAv
 const PRICED=['fayoum-day','fayoum-jan','aswan-eid'];TRIPS.forEach(t=>{if(!PRICED.includes(t.id))t.price=null});
 /* Upcoming trips page = the homepage's 'Leaving soon', continued (8 Dec 2026): the same card, the same four-up rows,
    the same featured departures first, then every other trip's next departure. Past dates never show. */
-/* Hania's four featured departures (8 Dec 2026). Past dates drop off by themselves.
+/* Hania's featured departures: the four from 8 Dec 2026, plus Lebanon (28 Jan, 10 Mar) and St Catherine at Eid al-Adha (14 May), added by Hania on 10 Dec 2026.
+   The homepage shows the soonest four; the trips page shows them all. Past dates drop off by themselves.
    On a filtered list (one world) with none of these four, the list shows that world's next departures instead, so it never says 0 trips while one is bookable (B4). Always at most 4 cards. */
-const FEAT=[['fayoum-day','2026-12-31'],['fayoum-jan','2027-01-08'],['fayoum-jan','2027-01-29'],['aswan-eid','2027-03-10']];
+const FEAT=[['fayoum-day','2026-12-31'],['fayoum-jan','2027-01-08'],['lebanon-cedars','2027-01-28'],['fayoum-jan','2027-01-29'],['aswan-eid','2027-03-10'],['lebanon-cedars','2027-03-10'],['st-catherine','2027-05-14']];
 function featDeps(list){const ids=new Set(list.map(t=>t.id)),all=departures().filter(d=>ids.has(d.t.id));
   const hand=FEAT.map(f=>all.find(d=>d.t.id===f[0]&&d.x.iso===f[1])).filter(Boolean);if(hand.length)return hand;
   const seen=new Set();return all.filter(d=>!seen.has(d.t.id)&&seen.add(d.t.id)).slice(0,4)}
@@ -3754,7 +3758,7 @@ function homeJournal(){return `<section class="sec" id="journal">
   <div class="grid g3">${READS.slice(0,3).map(readCard).join('')}</div>
 </section>`}
 V.home=()=>{
-const ls=featDeps(TRIPS);return `
+const ls=featDeps(TRIPS).slice(0,4);return `
 <section class="hero">
   <div class="hero-art" id="heroArt">
     <div class="hero-scenes" id="heroScenes" aria-hidden="true"><div class="hs-strip" id="hsStrip" style="--i:${Math.max(0,ORDER.indexOf(heroW))}">${ORDER.map((w,i)=>`<img src="img/scenes/${w}.svg" alt="" draggable="false" class="${i===Math.max(0,ORDER.indexOf(heroW))?'on':''}">`).join('')}</div></div>
@@ -4118,29 +4122,11 @@ function nearMisses(){
   state.f=f;return out;
 }
 function noResults(active){
-  const f=state.f,q=(f.q||'').trim(),near=nearMisses(),nr=state.nr;
-  const ask=(q?'“'+q+'”'+(active.length?', ':''):'')+active.join(', ');
-  return `<div class="nores reveal">
-  <div class="nores-head">${N('E','Empty state: nothing matches, so we help instead of stopping')}<h2>${q&&!active.length?`We couldn't find “${esc(q)}”.`:`Can't find the trip you're looking for?`} Let's create it together.</h2>
-    <p class="muted">Have something else in mind? Tell us and we'll plan it with you.</p>
-  </div>
-  ${near.length?`<div class="stack"><h3>You might also like</h3><div class="lsgrid">${near.map(([t])=>tripCard(t)).join('')}</div></div>`:''}
-  <div class="stack"><h3>Or tell us what you are looking for</h3>
-  <div class="help3">
-    <div class="box">${nr.sent?`<span class="status neutral">Sent</span><h3>Your request is on its way!</h3><p class="muted small">Thanks for reaching out. The Hajeela team will get back to you soon, on WhatsApp or email, whichever you gave us.${nr.notify?' We will also tell you the moment a trip like this opens.':''}</p><div class="row"><button class="btn sm" data-go="home">Back to home</button><button class="btn sm" data-clearf="1">Keep exploring</button></div>`
-      :`<span class="eyebrow">Fill a short form</span><h3>Tell us in a few lines</h3>
-      <div class="field"><label for="nrwhat">What you have in mind</label><textarea id="nrwhat">${esc(ask?'I was looking for: '+ask+'. ':'')}</textarea></div>
-      <div class="grid g2" style="gap:10px"><div class="field"><label for="nrname">Your name</label><input id="nrname" ${fai(nr.err,'nrname')}>${ferr(nr.err,'nrname')}</div><div class="field"><label for="nrvia">WhatsApp or email</label><input id="nrvia" placeholder="+20 or name@email.com" ${fai(nr.err,'nrvia')}>${ferr(nr.err,'nrvia')}</div></div>
-      <label class="row small"><input type="checkbox" id="nrnotify" ${nr.notify?'checked':''}> Tell me when a trip like this opens</label>
-      ${nr.sendErr?reqFail():''}<div class="row"><button class="btn solid sm" data-nrsend="1" ${nr.busy?'disabled aria-busy="true"':''}>${nr.busy?'Sending…':'Send to the team'}</button><span class="mono muted">No account needed</span></div>`}
-    </div>
-    <div class="box"><span class="eyebrow">Talk to a person</span><h3>Rather just ask someone?</h3>
-      <div class="who"><i></i><span class="small"><b>The Hajeela team</b><br><span class="muted">Sun to Thu, 10 am to 6 pm</span></span></div>
-      <p class="muted small">Send a message or a voice note. We will ask a couple of questions to understand what you want, then suggest something.</p>
-      ${nr.call?`<span class="status neutral">Call back requested</span>`:`<div class="row"><a class="btn solid sm" href="https://wa.me/201277113337" target="_blank" rel="noopener">WhatsApp us</a><a class="btn sm" href="mailto:info@hajeela.com">Email us</a></div><p class="small muted" style="margin:0">+20 127 711 3337 · info@hajeela.com</p>`}
-    </div>
-  </div></div>
-  <div class="row"><span class="mono muted">Want something fully your own?</span><button class="btn sm" data-go="create">Create your trip</button></div>
+  return `<div class="nores reveal">${N('E','Empty state: one message, one action')}
+  <h2>Can't find your trip?</h2>
+  <p class="muted">Tell us what you have in mind. We'll help you make it happen.</p>
+  <button class="btn solid" data-go="create-form">Create your own trip</button>
+  <button class="nores-link" data-clearf="1">Clear filters and explore all upcoming trips.</button>
 </div>`;
 }
 /* Listing */
@@ -4158,7 +4144,7 @@ V.trips=(pre)=>{
   <div class="tl-refine ${state.tlOpen?'open':''}"><button class="tl-rb" data-trefine="1" aria-expanded="${!!state.tlOpen}"><b>Refine your search</b><span class="muted">When · Duration · Activity · Budget</span></button>${state.tlOpen?`<div class="filters tl-filters">${sentence(false)}</div>`:''}</div>
 </section>
 <section class="sec" id="results">
-  <div class="row between tl-count"><span class="muted">${featDeps(list).length} trip${featDeps(list).length===1?'':'s'} leaving soon${active.length?' · '+active.join(' · '):''}${active.length?' <button class="btn ghost sm" data-clearf="1">Clear all</button>':''}</span><label class="tl-sort"><span>Sort:</span><select id="tsort" aria-label="Sort trips"><option value="soon" ${sort==='soon'?'selected':''}>Soonest first</option><option value="price" ${sort==='price'?'selected':''}>Price, low to high</option></select></label></div>
+  <div class="row between tl-count"><span class="muted">${featDeps(list).length} trip${featDeps(list).length===1?'':'s'} leaving soon${active.length?' · '+active.join(' · '):''}${active.length&&featDeps(list).length?' <button class="btn ghost sm" data-clearf="1">Clear all</button>':''}</span><label class="tl-sort"><span>Sort:</span><select id="tsort" aria-label="Sort trips"><option value="soon" ${sort==='soon'?'selected':''}>Soonest first</option><option value="price" ${sort==='price'?'selected':''}>Price, low to high</option></select></label></div>
   ${featDeps(list).length?`<div class="upc">${upRows(sort==='soon'?list:list)}</div>`:noResults(active)}
 </section>`;
 };
@@ -4735,7 +4721,8 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const TODAY=cairoToday();
 function calData(){if(calData.c)return calData.c;const days={},get=k=>days[k]||(days[k]={trips:[]});
   LW.forEach((l,i)=>{const d0=new Date(l.start+'T12:00:00');l.days.forEach((k,j)=>{const d=new Date(d0);d.setDate(d.getDate()+j);const c=get(iso(d));c.lw=i;if(k==='off')c.hol=l.name;if(k==='bridge')c.take=true})});
-  TRIPS.forEach(t=>t.dates.forEach(x=>{const p=x.iso.split('-').map(Number),y=p[0],m=p[1]-1,start=x.iso,off=[];
+  const tk=+cairoToday().replace(/-/g,'');
+  TRIPS.forEach(t=>t.dates.forEach(x=>{if(x.k<tk)return;const p=x.iso.split('-').map(Number),y=p[0],m=p[1]-1,start=x.iso,off=[];
     const run={t,x,start,off};
     for(let j=0;j<t.dur;j++){const d=new Date(y,m,p[2]+j,12),c=get(iso(d)),wd=d.getDay();c.trips.push({run,first:j===0});if(t.dur>1&&wd!==5&&wd!==6&&!c.hol){c.take=true;off.push(DNS[wd]+' '+d.getDate())}}}));
   return calData.c=days}
@@ -5373,7 +5360,7 @@ document.addEventListener('click',e=>{
   if(d.f){const [k,v]=d.f.split(':');const val=k==='max'||k==='lvl'?+v:k==='open'?true:v;const off=k==='max'?1000000:k==='lvl'?0:k==='open'?false:k==='mo'?'':null;state.f[k]=String(state.f[k])===String(val)?off:val;if(k==='w'){state.f.dest=null;setWorld(state.f.w)}if(k==='dest'){state.f.w=null;setWorld(null)}if(k!=='open')state.fslot=null;rerender();say();return}
   if(d.fw){const w=d.fw==='all'||state.f.w===d.fw?null:d.fw;state.f.w=w;state.f.dest=null;state.fslot=null;setWorld(w);const h=location.hash.slice(1);if(/^trips-(sand|sea|summit|snow)$/.test(h))go(w?'trips-'+w:'trips');else rerender();return}
   if(el.id==='moreBtn'){state.moreOpen=!state.moreOpen;rerender();return}
-  if(d.clearf){state.mapSel=null;state.xtab=null;state.nr={sent:false,call:false,notify:false};state.fslot=null;setWorld(null);state.f={q:'',w:null,kind:null,dest:null,exp:null,mo:'',dur:'',max:1000000,lvl:0,open:false};rerender();return}
+  if(d.clearf){state.mapSel=null;state.xtab=null;state.nr={sent:false,call:false,notify:false};state.fslot=null;setWorld(null);state.f={q:'',w:null,kind:null,dest:null,exp:null,mo:'',dur:'',max:1000000,lvl:0,open:false};if(/^#trips-/.test(location.hash)){go('trips');return}rerender();return}
   if(d.ans!=null){const s=state.play;if(s.picked==null){s.prev=s.score;s.picked=+d.ans;if(+d.ans===PLAY[s.w].qs[s.i][2]){s.score++;s.last='right'}else s.last='wrong'}if(!stageUpdate('answer'))rerender();return}
   if(d.next){const s=state.play;s.i++;s.picked=null;s.prev=s.score;s.last=null;if(!stageUpdate('next'))rerender();return}
   if(d.retryq){const s=state.play;s.picked=null;s.last=null;const el=stageSync();if(el)el.classList.remove('wrong');else rerender();return}
