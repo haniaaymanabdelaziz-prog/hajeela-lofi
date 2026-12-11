@@ -4111,14 +4111,13 @@ const PRICED=['fayoum-day','fayoum-jan','aswan-eid'];TRIPS.forEach(t=>{if(!PRICE
    On a filtered list (one world) with none of these four, the list shows that world's next departures instead, so it never says 0 trips while one is bookable (B4). Always at most 4 cards. */
 const FEAT=[['fayoum-day','2026-12-31'],['fayoum-jan','2027-01-08'],['lebanon-cedars','2027-01-28'],['fayoum-jan','2027-01-29'],['aswan-eid','2027-03-10'],['lebanon-cedars','2027-03-10'],['st-catherine','2027-05-14']];
 function featDeps(list){const ids=new Set(list.map(t=>t.id)),all=departures().filter(d=>ids.has(d.t.id));
-  const hand=FEAT.map(f=>all.find(d=>d.t.id===f[0]&&d.x.iso===f[1])).filter(Boolean);if(hand.length)return hand;
-  const seen=new Set();return all.filter(d=>!seen.has(d.t.id)&&seen.add(d.t.id)).slice(0,4)}
+  /* Hania, 11 Dec 2026: only the valid (open) departures, never other trips as filler */
+  return FEAT.map(f=>all.find(d=>d.t.id===f[0]&&d.x.iso===f[1])).filter(Boolean)}
 /* Only the trips that are really open: the same four as the homepage (Hania, 8 Dec 2026) */
 /* Upcoming trips page (11 Dec 2026): Hania's featured departures first, then every other trip's next departure,
    soonest first, so "All trips" really lists all of them and the count matches the cards */
-function listDeps(list){const hand=featDeps(list),ids=new Set(hand.map(d=>d.t.id)),seen=new Set();
-  const rest=departures().filter(d=>list.some(t=>t.id===d.t.id)&&!ids.has(d.t.id)&&!seen.has(d.t.id)&&seen.add(d.t.id));
-  return hand.concat(rest.sort((a,b)=>(a.k||9e9)-(b.k||9e9)))}
+/* Upcoming trips page (Hania, 11 Dec 2026): the valid departures only */
+function listDeps(list){return featDeps(list)}
 function upRows(list){const ds=listDeps(list);if(state.tsort==='price')ds.sort((x,y)=>(x.t.price??1e12)-(y.t.price??1e12));return ds.length?`<div class="lsgrid">${ds.map(lsCard).join('')}</div>`:''}
 function tripRows(list,per,keep){per=per||4;let ds=list.map(t=>departures().find(d=>d.t.id===t.id)||{t,wd:'',day:'',mon:'',x:{left:0},k:0});if(!keep)ds=ds.sort((a,b)=>(a.k||9e9)-(b.k||9e9));const rows=[];for(let i=0;i<ds.length;i+=per)rows.push(ds.slice(i,i+per));return rows.map(r=>`<div class="lsgrid">${r.map(lsCard).join('')}</div>`).join('')}
 function pcard(o){const T=o.go?'a':'button';return `<${T} ${o.go?`href="#${o.go}" `:''}class="${o.go?'bl ':''}tcard pcard ${o.cls||''}" ${o.go?`data-go="${o.go}"`:''} ${o.attrs||''} aria-label="${esc(o.title)}"><div class="tcard-img">${ph(o.img,260)}${o.tag?`<span class="tcard-tag">${o.tag}</span>`:''}${o.cta?`<span class="tc-cta">${/soon/i.test(o.cta)?o.cta:'Explore '+ARW('ne')}</span>`:''}</div><div class="tc-row">${o.go?`<h3>${o.title}</h3>`:`<span class="h3t">${o.title}</span>`}${o.pills&&o.pills.length?`<span class="tc-pills">${o.pills.map(x=>`<span>${x}</span>`).join('')}</span>`:''}</div>${o.desc?`<p class="muted small" style="margin:0">${o.desc}</p>`:''}</${T}>`}
