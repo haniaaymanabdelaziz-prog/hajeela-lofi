@@ -3215,9 +3215,9 @@ html:not(.over-hero) .nav{background:rgba(244,244,234,.96)!important;border-bott
 .cv .cv-prog ol{position:relative;background:transparent!important;border:0!important;padding:4px 2px!important;gap:clamp(10px,3vw,34px)!important;align-items:center;overflow:visible}
 .cv .cv-prog ol::before{content:"";position:absolute;left:24px;right:24px;top:50%;border-top:3px dotted rgba(72,40,19,.45);z-index:0}
 .cv .cv-prog li{position:relative;z-index:1}
-.cv .cv-prog :is(button,a:where(.bl)),.cv .cv-prog li.cur :is(button,a:where(.bl)){background:transparent!important;box-shadow:none!important;transform:none!important;padding:0!important;gap:10px;color:rgba(72,40,19,.5)!important}
+.cv .cv-prog :is(button,a:where(.bl)),.cv .cv-prog li.cur :is(button,a:where(.bl)){background:transparent!important;box-shadow:none!important;transform:none!important;padding:0!important;gap:10px;color:rgba(72,40,19,.78)!important}
 @media (hover:hover) and (pointer:fine){
-.cv .cv-prog li.done :is(button,a:where(.bl)):hover{background:transparent!important;box-shadow:none!important;transform:none!important;padding:0!important;gap:10px;color:rgba(72,40,19,.5)!important}
+.cv .cv-prog li.done :is(button,a:where(.bl)):hover{background:transparent!important;box-shadow:none!important;transform:none!important;padding:0!important;gap:10px;color:rgba(72,40,19,.78)!important}
 }
 .cv .cv-prog li.cur :is(button,a:where(.bl)){color:#482813!important;background:#ebebdc!important;padding-right:8px!important}
 .cv .cv-prog li.done :is(button,a:where(.bl)){color:#482813!important}
@@ -3509,6 +3509,19 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
   .menuov .mo-side{position:sticky;bottom:calc(-1 * max(var(--sp3,24px),env(safe-area-inset-bottom,0px)));background:var(--site);padding:12px 0 max(12px,env(safe-area-inset-bottom,0px));margin-top:auto;width:100%;border-top:1px solid var(--line-2)}
   .menuov .mo-reach{margin-top:0}
 }
+
+/* Terms and Privacy: readable line length, sentence-case subheadings */
+.legal-pg p,.legal-pg li{max-width:70ch}
+.legal-pg .legal-h{text-transform:none!important;letter-spacing:-.01em!important}
+
+/* Readable secondary text (4.5:1): list rows that are not hovered stay readable; selection circles 3:1 */
+.al-row:not(.on):not(:hover):not(:focus-visible){opacity:.86!important}
+.mo-rows:not(.in) .al-row{opacity:0!important}
+.cv-card i{border-color:rgba(72,40,19,.6)!important}
+.cv .cv-prog li:not(.cur):not(.done) i{color:rgba(72,40,19,.82)!important;border-color:rgba(72,40,19,.6)!important}
+.cv-card span{color:#5f412d!important}
+.al-row .al-c{color:rgba(72,40,19,.88)!important}
+.pk-r .pk-count{color:rgba(72,40,19,.88)!important}
 
 /* 8. Reduced motion: gentler, not zero */
 @media (prefers-reduced-motion:reduce){
@@ -4910,7 +4923,7 @@ const SEG=[['corporate','Corporate Experiences','Offsites, away days and retreat
 const FLOW=[['Enquire','Tell us about your group in about three minutes.'],['Quote','A clear quote and invoice within 48 hours.'],['Plan','One coordinator shapes dates, places and safety with you.'],['Confirm','Approve the plan. We sort payment and invoices with you directly, then lock the details.'],['Delivery','A host with your group, from the first pickup to the bus home.']];
 const TRUST=[['Safety planning','A written safety plan before anything is booked, a trained host and a 24-hour contact.'],['One dedicated coordinator','One person who knows your trip from first call to the last photo.'],['Quotations in 48 hours','Clear per-person prices, with options if the budget moves.'],['Invoicing for finance','Proper invoices and payment terms your finance team can approve.'],['Flexible arrangements','Date changes, headcount changes and a plan B for the weather.']];
 const L=['Your group','Where and when','Your needs','Contact'],st=g.step||1,an=g.anim||'';g.anim=null;
-const orgT=fv.gt||'Company';
+const orgT=fv.gt||'';
 let b='';
 if(st===1)b=`<div class="cv-more"><span class="eyebrow">What kind of group?</span><div class="cv-cards two">${[['Company','Company','Teams, departments and leadership groups.'],['University','University','Clubs, faculties and graduating classes.'],['School','School','Classes, year groups and school societies.'],['Other','Another organised group','Associations, sports clubs, families on a big occasion.']].map(x=>`<button class="cv-card ${orgT===x[0]?'on':''}" data-gpick="gt:${x[0]}" aria-pressed="${orgT===x[0]}"><b>${x[1]}</b><span>${x[2]}</span><i aria-hidden="true">✓</i></button>`).join('')}</div></div>
   <div class="grid g2"><div class="field"><label for="go">Organisation name</label><input id="go" name="go" autocomplete="organization"></div>
@@ -5873,7 +5886,7 @@ document.addEventListener('click',e=>{
   if(d.gsend){const G=state.gr;if(G.busy)return;const fv=state.fv||{},E={},nm=val('gn'),em=val('ge'),ph=val('gp');
     if(!nm)E.gn='Tell us your name and role.';if(!okEmail(em))E.ge='Enter an email like name@company.com.';
     if(Object.keys(E).length){G.err=E;keepInputs(rerender);const f=document.querySelector('[aria-invalid=true]');if(f)f.focus();return}G.err=null;
-    const rows=[['Organisation',fv.go||'Not given'],['Type and size',(fv.gt||'Company')+' · '+(fv.gs||fv.gs_||'Not given')],['Dates',fv.gd&&fv.gd2?fv.gd+' to '+fv.gd2:(fv.gflex?'Flexible':'Not given')],['Where',fv.gw||'Not sure'],['Budget per person',fv.gb||'Not given'],['Goals',((G.fu||{}).goal||[]).join(', ')||'Not given'],['Requirements',((G.fu||{}).req||[]).join(', ')||'None noted'],['Name and role',nm],['Email',em],['Phone',ph||'Not given']];
+    const rows=[['Organisation',fv.go||'Not given'],['Type and size',(fv.gt||'Type not given')+' · '+(fv.gs||fv.gs_||'Not given')],['Dates',fv.gd&&fv.gd2?fv.gd+' to '+fv.gd2:(fv.gflex?'Flexible':'Not given')],['Where',fv.gw||'Not sure'],['Budget per person',fv.gb||'Not given'],['Goals',((G.fu||{}).goal||[]).join(', ')||'Not given'],['Requirements',((G.fu||{}).req||[]).join(', ')||'None noted'],['Name and role',nm],['Email',em],['Phone',ph||'Not given']];
     G.busy=true;G.sendErr=false;keepInputs(rerender);
     sendRequest('group','Group quote request: '+(fv.go||fv.gt||'a group'),rows,{name:nm,email:em,phone:ph})
       .then(()=>{state.sentInfo={kind:'group',name:nm.split(' ')[0],rows};state.gr={sent:false,step:1,fu:{}};state.fv={};go('sent');setTimeout(()=>scrollTo(0,0),30)})
