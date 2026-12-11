@@ -3581,3 +3581,8 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
   .memed .k-1{left:2%!important;right:auto!important;top:748px!important;bottom:auto!important;--sw:100px}
   .memed .k-7{display:none}
 }
+/* 12 Dec 2026 (Hania): stickers on the far-left photos too (desktop) */
+@media (min-width:701px){
+  .memed .k-2{left:13%;right:auto;top:44%;--sr:-7deg}
+  .memed .k-1{left:1%;right:auto;top:83%;--sr:6deg}
+}
