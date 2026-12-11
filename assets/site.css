@@ -3564,3 +3564,5 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 img.hb-stk,img.tg-s,img.stk{height:auto}
 img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rotate(8deg)}
 @media (max-width:640px){img.tg-s2{width:86px;right:-6px;left:auto;top:auto;bottom:-58px}}
+/* 12 Dec 2026 (Hania): no picture on the app coming-soon page */
+.as{grid-template-columns:minmax(0,1fr);min-height:56vh}

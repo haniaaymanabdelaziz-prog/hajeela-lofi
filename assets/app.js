@@ -1761,7 +1761,6 @@ V.app=()=>`<section class="as">
     <p class="as-alt">Until then, book on the site or message us on WhatsApp: <a href="https://wa.me/201277113337">+20 127 711 3337</a></p>
     <div class="row"><a href="#trips" class="bl btn" data-go="trips">See upcoming trips</a><a href="#app-preview" class="bl btn ghost" data-go="app-preview">What the app will do</a></div>
   </div>
-  <div class="as-art" aria-hidden="true"></div>
 </section>`;
 V['app-preview']=()=>{const mock=(t,c)=>`<div class="mock ${c||''}" aria-hidden="true"><i class="notch"></i>${ph(t,200)}<div class="lines"><i></i><i style="width:70%"></i></div></div>`;
 const feat=[['Meet your people before you go','Every trip has its own group chat, opened when you book.',['Say hello in the trip chat','See who is coming','Ask your host anything'],'Trip chat'],['Everything for the day','The practical bits, in one place, the night before and on the day.',['Bus and pickup point','The packing list for your trip','Your host, one tap away','Changes shown the moment they happen'],'Trip day'],['Collect as you go','Every trip adds to your path.',['Win your environment’s badge','Level up with every trip','5% off when you get all five quiz answers (proposed)'],'Badges and levels'],['Keep the memories','The trip ends. The photos do not.',['One album for every trip','Everyone’s photos in one place','Save the best, share with friends'],'Shared album']];
