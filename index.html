@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#ebebdc">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
 <style>
 /* Focus (11 Dec 2026): the brand ring everywhere a component has not set its own */
 :where(:focus-visible){outline:3px solid #482813;outline-offset:2px}
@@ -3473,6 +3473,34 @@ html:has(#menuov:not([hidden])){overflow:hidden}
 .foot .social a{min-width:44px;min-height:44px}
 a[href^="tel:"],a[href^="mailto:"],.legal a,.legal :is(button,a:where(.bl)){padding-block:12px}
 
+/* Continuous motion (11 Dec 2026): only two collage photos sway, and nothing loops while the section is off screen */
+.memed .mem:not(.m-a):not(.m-g){animation:none!important}
+.memed.offscreen *,.memed.offscreen{animation-play-state:paused!important}
+#hl.off,#hl.off *{animation:none!important}
+
+/* First paint: the hero headline and buttons are there at once; they only animate on a mood change */
+html:not(.ready) .hero-copy>*{animation:none!important}
+
+/* Touch and safe areas (11 Dec 2026) */
+html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.nav{padding-top:env(safe-area-inset-top,0px)}
+.foot::after{content:"";display:block;height:env(safe-area-inset-bottom,0px)}
+.menuov{padding-bottom:max(var(--sp3,24px),env(safe-area-inset-bottom,0px))!important;overscroll-behavior:contain}
+.moodwrap,.wsw-wrap{margin-bottom:env(safe-area-inset-bottom,0px)}
+/* Phones: filter chips stay on one row that scrolls sideways, with a fade at the edge; the trip tab bar fades too */
+@media (max-width:700px){
+  #view .dfil{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);padding-right:32px}
+  #view .dfil::-webkit-scrollbar{display:none}
+  #view .dfil>*{flex:none;scroll-snap-align:start}
+  .tx-nav-in{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);scroll-snap-type:x proximity}
+  .tx-nav-in>*{scroll-snap-align:start}
+}
+
+/* Numbers line up: prices, spots, dates, calendar, booking summary */
+.ls-date,.ls-av,.ls-meta b,.calgrid,.calpill,.bk-rv,.bk-count,.bk-row .mono,.tx-mbar,.tx-book,.money,.mono{font-variant-numeric:tabular-nums}
+#tsort,.tl-sort select{background-color:var(--site,#ebebdc);color:var(--ink,#482813)}
+
 /* 8. Reduced motion: gentler, not zero */
 @media (prefers-reduced-motion:reduce){
   .rvl{opacity:0;translate:none;transition:opacity 200ms ease-out}
@@ -3547,12 +3575,11 @@ a[href^="tel:"],a[href^="mailto:"],.legal a,.legal :is(button,a:where(.bl)){padd
 (function(){
   var L=document.getElementById('hl');if(!L)return;
   var t0=performance.now(),MINW=0;
-  function draw(){L.innerHTML='<div class="hlw"><div class="hlz"><svg viewBox="0 0 100 54.5" aria-hidden="true"><use href="#hoshi"/></svg></div><div class="hlbar"><span class="hlfill"></span><span class="hlt">Loading<i>.</i><i>.</i><i>.</i></span></div></div>'}
+  function draw(){L.innerHTML='<div class="hlw"><div class="hlz"><svg viewBox="0 0 100 54.5" aria-hidden="true"><use href="#hoshi"/></svg></div><div class="hlbar"><span class="hlfill"></span><span class="hlt">Loading<span class="vh">…</span><span aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span></div></div>'}
   function hide(){var wait=Math.max(0,MINW-(performance.now()-t0));setTimeout(function(){var f=L.querySelector('.hlfill');if(f){f.style.animation='none';f.style.transition='transform .2s ease';f.style.transform='scaleX(1)'}setTimeout(function(){L.classList.add('off')},180)},wait)}
   window.hoshiLoad={show:function(){clearTimeout(fb);MINW=900;t0=performance.now();L.classList.remove('off');draw()},hide:hide,now:function(){clearTimeout(fb);L.classList.add('off')}};
-  draw();
-  if(document.readyState!=='loading')hide();else addEventListener('DOMContentLoaded',hide);
-  var fb=setTimeout(function(){if(!L.classList.contains('off'))hide()},2500);
+  /* 11 Dec 2026: no full-screen loader on first load, the page shows at once; the gecko only covers the quiz while it loads */
+  L.classList.add('off');var fb=0;
 })();
 </script>
 
@@ -4148,6 +4175,7 @@ function placeMoodPill(anim){const c=document.getElementById('moodpick');if(!c)r
   p.style.height=to.h+'px';p.style.setProperty('--pc',to.c);p.style.transform=`translate(${to.x}px,${to.y}px) scaleX(${to.w/base})`;
   clearTimeout(p._t);p._t=setTimeout(settle,320);MP_=to}
 addEventListener('resize',()=>placeMoodPill(false),{passive:true});
+{const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('offscreen',!e.isIntersecting)));const watch=()=>document.querySelectorAll('.memed:not([data-io])').forEach(m=>{m.dataset.io=1;io.observe(m)});watch();new MutationObserver(watch).observe(document.documentElement,{childList:true,subtree:true})}
 new MutationObserver(()=>{if(!slugLinks._q){slugLinks._q=1;requestAnimationFrame(()=>{slugLinks._q=0;slugLinks()})}}).observe(document.documentElement,{childList:true,subtree:true});
 function heroScene(w){let s=document.getElementById('hsStrip');if(s&&HS_&&HS_!==s&&!HS_.isConnected){s.replaceWith(HS_);s=HS_}if(s)HS_=s;if(s){const n=Math.max(0,ORDER.indexOf(w)),o=+(s.style.getPropertyValue('--i'))||0;s.style.setProperty('--i',n);if(n!==o||!s.querySelector('img.on')){const imgs=[...s.querySelectorAll('img')],fwd=((n-o+4)%4)<=2,d=fwd?1:-1,inc=imgs[n],out=imgs[o];imgs.forEach(x=>x.classList.remove('off'));if(out&&out!==inc){out.classList.remove('on');out.classList.add('off');clearTimeout(out._t);out._t=setTimeout(()=>out.classList.remove('off'),1400)}if(inc){if(+getComputedStyle(inc).opacity<.02){inc.style.transition='none';inc.style.setProperty('--x',(d*4)+'%');void inc.offsetWidth;inc.style.transition=''}inc.classList.add('on')}}}const e=document.getElementById('hqEnter');if(e&&WORLDS[w]){e.dataset.hqenter=w;e.style.setProperty('--wc',`var(--c-${w})`);e.className=e.className.replace(/\bens-\w+/,'ens-'+w);document.getElementById('hqName').textContent=WORLDS[w].name;const k_=document.getElementById('hqK');if(k_)k_.textContent=WORLDS[w].name;const i_=document.getElementById('hqIc');if(i_)i_.innerHTML=wicon(w,30);requestAnimationFrame(fitEns);e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}
 function startCycle(){clearInterval(heroTimer);if(state.world||matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(max-width:700px)').matches)return;
@@ -5544,6 +5572,15 @@ const DEV=/[?&]dev\b/.test(location.search);document.documentElement.classList.t
 const CLEAN=[[/\s*\(proposed\)/g,''],[/\s*\((?:Placeholder[^)]*)\)\.?/g,''],[/\s*Placeholder\.(?=\s|$)/g,''],[/\s*·\s*placeholder quote/gi,''],[/^Placeholder link to the full terms\.$/,'The full terms are coming soon.'],[/^Placeholder link\.\s*/,''],[/^Placeholder: the story goes here[^.]*\.$/,'The full story is coming soon.'],[/^Placeholder tip:[^.]*\.$/,'A small tip is on its way.'],[/^Placeholder bio:.*$/,'More about our people is coming soon.'],[/^Placeholder$/,'Coming soon']];
 function cleanDev(root){if(DEV)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!/laceholder|proposed/.test(n.nodeValue))return;let v=n.nodeValue;CLEAN.forEach(r=>{v=v.replace(r[0],r[1])});n.nodeValue=v});root.querySelectorAll('[aria-label*="placeholder"]').forEach(e=>e.setAttribute('aria-label',e.getAttribute('aria-label').replace(/\s*\(placeholder\)/i,'')))}
 
+/* Typography (11 Dec 2026): after each render, straight quotes in visible copy become curly, and the brand name
+   is never machine-translated */
+function smartText(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('script,style,code,pre,textarea,input,svg,[data-raw]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(n=>{let v=n.nodeValue;if(!/['"]/.test(v))return;
+    v=v.replace(/(\p{L}|\d)'(\p{L})/gu,'$1’$2').replace(/(^|[\s(\[“—–-])'(?=\S)/gu,'$1‘').replace(/'/g,'’')
+     .replace(/(^|[\s(\[—–-])"(?=\S)/gu,'$1“').replace(/"/g,'”');n.nodeValue=v});
+  root.querySelectorAll('[aria-label*="\'"]').forEach(e=>e.setAttribute('aria-label',e.getAttribute('aria-label').replace(/(\p{L})'(\p{L})/gu,'$1’$2')))}
+function brandNoTranslate(root){root.querySelectorAll('h1,h2,h3,p,span,b,a,button,li,figcaption,small,em').forEach(e=>{if(e.children.length||e.hasAttribute('translate'))return;if(/Hajeela|حجيله/.test(e.textContent))e.setAttribute('translate','no')})}
+
 /* No photo twice on the same page (10 Dec 2026): after each render, a repeated photo is swapped for an unused one from the same place, then a related set. */
 const DPOOL={"journal/hajeela-5":["five-friends","from-the-ridge","hajeela-is-5-cup","pizza-after-dark","sunglasses-selfie","team-at-golden-hour","team-by-the-frame","the-hug","the-whole-wadi","three-friends","under-the-cliff"],"trips/marsa-alam":["first-dive-together","lagoon-in-the-rocks","sea-turtle-wide","sea-turtle","spinner-dolphins"],"trips/fayoum":["4x4s-and-drivers","am-fares","at-the-wheel","breakfast-table","bucket-hat-by-the-lake","dune","group-above-the-lakes","group-on-the-4x4","laughing-on-the-roof","my-first-pot","sandboarding","stop-in-the-sand","tunis-village-at-night"],"trips/fayoum-jan":["above-the-lake","at-the-wheel","breakfast-in-tunis","first-pot","hair-in-the-wind","handstand-on-the-dunes","laughing-in-the-sun","pottery-bowl","window-on-the-lake"],"trips/austria":["above-innsbruck","coffee-in-a-cone"],"trips/ras-mohamed":["anthias-on-the-reef","boat-on-the-reef","coral-table","freediver-rising","reef-from-the-surface"],"trips/hurghada":["boat-under-way","reef-from-the-surface","sergeant-fish","snorkeller-in-the-bubbles"],"trips/fayoum-lake":["boat-in-the-reeds","on-the-4x4-roof","reeds-in-the-wind","the-lake-through-the-reeds"],"trips/aswan":["abu-simbel-group","blue-nubian-house","blue-stairs-group","boats-at-the-marina","botanical-island-palms","crocodile-sign","friends-on-the-roof","high-dam-monument","into-the-temple","kendaka-mural","lake-nasser-from-above","land-of-gold-gate","lotus-ring","lunch-facing-the-nile","nile-boat-canopy","nubian-doorstep","nubian-house-walls","peace-sign-at-philae","philae-columns","philae-pylon","sunset-heissa","wall-of-names","welcome-steps","welcome-to-high-dam"],"trips/black-white-desert":["sunset-walk"],"trips/dahab":["dive-camp-on-the-shore"],"trips/sea-extra":["dinghy-to-the-reef","divers-by-the-anchor","first-breath-descent","glow-glasses-on-deck","group-on-the-top-deck","heart-glasses-on-deck","ok-sign-at-the-anchor","our-captain-laughing","ready-to-dive","resting-on-the-anchor","white-night-on-the-boat"],"trips/siwa":["garden-and-pots","life-is-sweet-sign","palm-fibre-arch","salt-lakes","sunflowers","sunset-over-the-lake"],"trips/marsa-alam-eid":["dolphins"],"trips/white-desert":["a-kick-on-the-chalk","silhouettes-at-sunset"],"trips/fayoum-getaway":["4x4-from-above","convoy-on-the-dunes","dinner-tent-tables","dune-ridge-convoy","pottery-wheel","sea-of-dunes","sunset-dinner-path"],"trips/fayoum-day":["4x4s-on-the-ridge","convoy-from-the-hood","dune-ridge","fire-torches","footprints-on-the-ridge","laughing-on-the-roof","looking-back-at-the-cars","roof-rack-break"],"created/greece":["01","02","03","04","05","06","07"],"created/lebanon":["01","02","03","04","05","06","07"],"created/alps":["01","02","03","04","05","06"],"created/st-catherine":["01","02","03","04","05","06","07"],"memories":["back-on-deck","first-dive","floating-break","friends-in-the-sand","going-up","last-light","our-captain","sea-breeze","whole-boat"],"memories/people":["above-wadi-el-rayan","athens-at-sunset","floating-together","flowers-on-board","glow-night","laughing-on-deck","through-the-canyon"],"exp/culture":["bread-from-the-fire","eggs-and-cucumber","gyros-to-go","lebanese-mezze","makanek","melon-slush-on-the-beach","moroccan-small-plates","seafood-risotto","seven-vegetable-couscous","shrimp-linguine","warm-bowl-cold-day","warm-kunafa"],"exp/hiking":["a-narrow-sandstone-pass","boulders-on-the-trail","canyon-with-our-guide","coming-down-at-sunrise","into-the-canyon","sandstone-and-acacia","scrambling-up-the-rock","shade-at-the-end","silhouettes-at-sunset","the-bay-from-above","the-lagoon-from-the-trail","up-the-ridge"],"exp/snow":["a-group-hug-in-the-snow","a-village-under-snow","jagged-peaks-at-dusk","on-top-of-the-ridge","sitting-in-fresh-snow","snowflakes-and-selfies","the-flag-and-the-ski-lift","the-slope-below-the-peak","three-friends-at-sunset","three-friends-up-top","walking-into-the-blue-hour"],"exp/boat":["all-smiles-at-the-rail","come-aboard","floats-off-the-back","friends-in-a-row-on-deck","garlands-and-laughter","glow-party-on-deck","golden-hour-on-deck","hat-on-looking-out","jumping-in-from-the-back","laughing-in-the-sun","looking-out-at-the-islands","selfie-with-garlands","sunset-on-the-top-deck","the-captain","the-whole-crew-on-deck","watermelon-float"],"exp/diving":["back-up-by-the-boat","butterflyfish-on-the-reef","clownfish-in-the-anemone","down-the-line","finding-your-rhythm","hi-from-the-reef","hovering-over-the-sand","instructor-beside-you","over-the-coral-garden","suited-up-on-deck","sun-rays-and-coral","waving-from-the-sand"],"exp/snorkelling":["coral-and-butterflyfish","divers-below-the-reef","just-under-the-surface","pink-sky-snorkeller","thumbs-up-underwater","zodiac-to-the-reef"],"exp/camping":["a-4x4-on-the-sand","a-boat-by-the-lake","a-walk-at-last-light","camp-at-sunset","chef-with-pan-and-oil","climbing-the-big-dune","coffee-on-the-camp-table","four-by-four-under-the-clouds","kettle-on-the-rug","long-shadows-above-the-oasis","our-guide-tells-a-story","out-the-window","parked-below-the-cliffs","sunset-over-the-dunes","tea-at-the-low-table","tents-and-cars-at-dusk","tents-in-the-haze","two-4x4s-ready-to-go","two-friends-on-a-dune","watching-the-sun-go-down"],"exp/stargazing":["a-tent-glowing-under-the-stars","by-the-fire","camp-under-the-moon","moonrise-over-the-dune","more-stars-than-you-can-count","our-4x4-under-the-stars"]},DREL={"trips/austria":[],"trips/dahab":["exp/diving","exp/snorkelling"],"trips/ras-mohamed":["trips/sea-extra","exp/boat","exp/snorkelling","exp/diving"],"trips/hurghada":["trips/sea-extra","exp/boat","exp/snorkelling","exp/diving"],"trips/marsa-alam":["trips/marsa-alam-eid","exp/diving","exp/snorkelling","exp/boat"],"trips/marsa-alam-eid":["trips/marsa-alam","exp/diving","exp/snorkelling","exp/boat"],"trips/sea-extra":["exp/boat","exp/snorkelling","exp/diving"],"trips/fayoum":["trips/fayoum-day","trips/fayoum-jan","trips/fayoum-getaway","trips/fayoum-lake","exp/camping"],"trips/fayoum-day":["trips/fayoum","trips/fayoum-jan","trips/fayoum-getaway","trips/fayoum-lake","exp/camping"],"trips/fayoum-jan":["trips/fayoum","trips/fayoum-day","trips/fayoum-getaway","trips/fayoum-lake","exp/camping"],"trips/fayoum-getaway":["trips/fayoum","trips/fayoum-day","trips/fayoum-jan","trips/fayoum-lake","exp/camping"],"trips/fayoum-lake":["trips/fayoum","trips/fayoum-day","trips/fayoum-jan","trips/fayoum-getaway"],"trips/white-desert":["trips/black-white-desert","exp/camping","exp/stargazing"],"trips/black-white-desert":["trips/white-desert","exp/camping","exp/stargazing"],"trips/siwa":["exp/camping","exp/stargazing"],"trips/aswan":["exp/culture"],"created/st-catherine":["exp/hiking","exp/stargazing","exp/camping"],"created/lebanon":["exp/snow"],"created/alps":["exp/snow"],"created/greece":["exp/boat","exp/culture"],"exp/boat":["trips/sea-extra","exp/snorkelling","exp/diving"],"exp/diving":["exp/snorkelling","exp/boat"],"exp/snorkelling":["exp/diving","exp/boat"],"exp/camping":["exp/stargazing"],"exp/stargazing":["exp/camping"],"exp/hiking":["created/st-catherine"],"exp/snow":[],"exp/culture":[]};
 const dnorm=s=>{s=(s||'').split('?')[0].replace(/^.*?\/?img\//,'');const a=[];s.split('/').forEach(p=>{if(p==='..')a.pop();else if(p&&p!=='.')a.push(p)});return a.join('/').replace(/-(640|1080)\.webp$/,'.webp')};
@@ -5623,7 +5660,7 @@ function route(){
   else if(V[h]&&h!=='notfound')html=V[h]();
   else if(h==='home')html=V.home();
   else {html=V.notfound();state.nf=true}
-  view.innerHTML=html;cleanDev(view);
+  view.innerHTML=html;cleanDev(view);smartText(view);brandNoTranslate(view);
   if(!document.documentElement.classList.contains('routed')){document.documentElement.classList.add('routed');/* Speed: the loader goes on the first frame after the first view, no minimum time */requestAnimationFrame(()=>{if(window.hoshiLoad)hoshiLoad.now()});{const l=view.querySelector('img[data-lcp]');if(l&&!l.complete){l.addEventListener('load',phOpen,{once:true});l.addEventListener('error',phOpen,{once:true});setTimeout(phOpen,2500)}else phOpen()}}
   document.title=pageTitle(h,base,arg);
   /* U-NAV1: the header button is 'Upcoming trips', or 'Request to book' on a trip page. Get the app lives in the menu and footer. */
@@ -5950,6 +5987,8 @@ function bindSwipe(){
 renderRules();
 {const m=new URLSearchParams(location.search).get('mood');if(m&&WORLDS[m]){setWorld(m);heroW=m}}
 route();
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
+{const fr=document.getElementById('frame');if(fr){smartText(fr);brandNoTranslate(fr)}}
 {const q=new URLSearchParams(location.search).get('quiz');if(q)setTimeout(()=>openQuiz(q,true),0)}
 })();
 
