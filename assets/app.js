@@ -557,7 +557,7 @@ const STKSVG={"cold-hands-full-hearts": "<svg viewBox=\"0 0 360 360\" xmlns=\"ht
 const stkSvg=(n,cls)=>(STKSVG[n]||'').replace('CLS','class="'+cls+'" aria-hidden="true" focusable="false"').replace(' role="img"','');
 const STK=(n,c)=>stkSvg(n,'stk '+(c||''));
 const ISTK=(n,c)=>`<img class="stk ${c}" src="/img/stickers/${n}.webp" alt="" aria-hidden="true" loading="lazy">`;
-function bstk(){return STK('making-memories','k-1')+STK('better-when-shared','k-2')+STK('a-little-off-route','k-3')+STK('phone-off-fins-on','k-4')+ISTK('came-alone-left-with-friends','k-5')+ISTK('hoshi-was-here','k-6')}/* 12 Dec 2026 (Hania): one sticker-sheet pair; more was too busy */
+function bstk(){return STK('making-memories','k-1')+STK('better-when-shared','k-2')+STK('a-little-off-route','k-3')+STK('phone-off-fins-on','k-4')+ISTK('strangers-on-day-1','k-5')+ISTK('mentally-on-a-trip','k-6')+ISTK('group-chat-made-it','k-7')+ISTK('nobody-knows-the-way','k-8')+ISTK('somehow-we-made-it','k-9')+ISTK('running-late-arriving-happy','k-10')}/* 12 Dec 2026 (Hania): six sticker-sheet stickers in pairs, no yellows (the section already has one) */
 function heroCopy(){
   const w=state.world;
   if(!w)return `<h1>The joy of exploring, together.</h1>
