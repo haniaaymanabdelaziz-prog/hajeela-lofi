@@ -3546,3 +3546,13 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
  .menuov .mo-links{gap:24px!important}
  .menuov .mo-links .mo-sub :is(button,a:where(.bl)){min-height:44px!important}/* 11 Dec 2026 (Hania): 44px for thumbs on phones; desktop keeps 30px */
 }
+
+/* 12 Dec 2026 (Hania): terms and privacy read like the FAQs, one + per section */
+.legal-faq{margin-top:14px;border-top:1px solid var(--line-2)}
+.legal-faq details.faq{padding:18px 0}
+.legal-faq details.faq summary{align-items:center}
+.legal-faq details.faq summary::-webkit-details-marker{display:none}
+.legal-faq details.faq summary::after{font-size:1.4rem;line-height:1}
+.legal-faq details.faq p{margin-top:10px;color:var(--ink-2)}
+.legal-faq details.faq p+p{margin-top:8px}
+.legal-faq details.faq summary .legal-h{font:600 clamp(1rem,1.4vw,1.15rem)/1.35 var(--body)!important;text-transform:none!important;letter-spacing:0!important;margin:0}
