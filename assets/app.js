@@ -1084,7 +1084,10 @@ ${d.noExpect?'':`<section class="tx-s" id="t-expect">${sh_(null,'What to expect'
   <div class="box" style="grid-template-columns:1fr auto;align-items:center;background:var(--band);border:0;padding:24px">
     <div class="stack">${N(10,'Community, not a guest list')}<h3>Every trip has a group chat in the app.</h3><p class="muted small">Once you've booked, you're in. Say hello, ask what to pack, swap photos after. Join in as much or as little as you like.</p></div><a href="#app" class="bl btn sm" data-go="app">Get the app</a></div>
 </section>
-<section class="sec"><div class="sec-head"><div class="stack"><h2>More from ${WORLDS[t.w].name}</h2></div></div><div class="lsgrid">${TRIPS.filter(x=>x.w===t.w&&x.id!==t.id).slice(0,3).map(tripCard).join('')}</div></section>`;
+${(()=>{/* Hania, 11 Dec 2026: suggest valid (open) departures only; same world first, else other open trips; nothing if none */
+  const open=featDeps(TRIPS).filter(d=>d.t.id!==t.id),seen=new Set(),one=ds=>ds.filter(d=>!seen.has(d.t.id)&&seen.add(d.t.id)).slice(0,3);
+  const same=one(open.filter(d=>d.t.w===t.w)),ds=same.length?same:one(open);
+  return ds.length?`<section class="sec"><div class="sec-head"><div class="stack"><h2>${same.length?'More from '+WORLDS[t.w].name:'More trips leaving soon'}</h2></div></div><div class="lsgrid">${ds.map(lsCard).join('')}</div></section>`:''})()}`;
 };
 
 /* ---------- Path 01: checkout ---------- */
