@@ -33,6 +33,7 @@ function page(m){let h=shell;
   while(q.length){const u=q.shift();if(seen.has(u))continue;await p.goto(B+u,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>document.documentElement.classList.contains('routed'));const m=await read();seen.set(u,m);
     for(const l of m.links)if(!seen.has(l)&&!q.includes(l))q.push(l);
     if(/^\/trips\/[^/]+$/.test(u)&&!/^\/trips\/(sand|sea|summit|snow|kind-)/.test(u)){const bk=u.replace('/trips/','/book/');if(!seen.has(bk)&&!q.includes(bk))q.push(bk)}}
+  for(const u0 of ['/sent','/play/sand','/play/sea','/play/summit','/play/snow']){if(!seen.has(u0)){await p.goto(B+u0);await p.waitForFunction(()=>document.documentElement.classList.contains('routed'));seen.set(u0,await read())}}
   for(const w of ['sand','sea','summit','snow']){const u='/trips/'+w;if(!seen.has(u)){await p.goto(B+u);await p.waitForFunction(()=>document.documentElement.classList.contains('routed'));seen.set(u,await read())}}
   /* not found */
   await p.goto(B+'/this-page-does-not-exist');await p.waitForFunction(()=>document.documentElement.classList.contains('routed'));const nf=await read();

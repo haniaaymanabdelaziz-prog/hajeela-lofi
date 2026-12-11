@@ -64,7 +64,12 @@ made/st-catherine.html
 manage.html
 match.html
 plan-your-trip.html
+play/sand.html
+play/sea.html
+play/snow.html
+play/summit.html
 privacy.html
+sent.html
 terms.html
 trips.html
 trips/aswan-eid.html

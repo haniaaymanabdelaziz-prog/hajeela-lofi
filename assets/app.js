@@ -975,7 +975,7 @@ function noResults(active){
 /* Listing */
 V.trips=(pre)=>{
   const f=state.f;
-  if(pre){Object.assign(f,{w:null,kind:null,dest:null,exp:null});if(pre.startsWith('kind-'))f.kind=pre.slice(5);else if(WORLDS[pre])f.w=pre}
+  if(pre&&pre!==f._pre){Object.assign(f,{w:null,kind:null,dest:null,exp:null});if(pre.startsWith('kind-'))f.kind=pre.slice(5);else if(WORLDS[pre])f.w=pre}f._pre=pre||null;/* a mood filter set from the address is applied once, so other filters on the page are kept */
   const q=(f.q||'').toLowerCase();
   const sort=state.tsort||'soon';let list=f.w?matchTrips():mixWorlds(matchTrips());if(sort==='price')list=list.slice().sort((x,y)=>(x.price??1e12)-(y.price??1e12));if(sort==='level')list=list.slice().sort((x,y)=>x.lvl-y.lvl||(x.price??1e12)-(y.price??1e12));
   const active=[f.w&&WORLDS[f.w].name,f.kind&&KINDS.find(k=>k[0]===f.kind)[1],f.dest&&destOf(f.dest).n,f.exp&&EXPS.find(e=>e[0]===f.exp)[1],f.mo,f.dur&&(f.dur==='1'?'1 day':f.dur+' days'),f.lvl&&'Level '+f.lvl,f.max<1000000&&'Under '+f.max.toLocaleString()+' EGP',f.open&&'Places left'].filter(Boolean);
@@ -2078,7 +2078,7 @@ function route(){
   document.documentElement.style.setProperty('--navh',document.querySelector('.nav').offsetHeight+'px');document.documentElement.style.setProperty('--navh0',document.querySelector('.nav').offsetHeight+'px');
   {const sw=document.querySelector('.wsw');if(sw){const on=sw.querySelector('button.on');if(on){const x=on.offsetLeft,w=on.offsetWidth;if(state.swX!=null&&state.swX!==x){sw.style.setProperty('--ix',state.swX+'px');sw.style.setProperty('--iw',state.swW+'px');void sw.offsetWidth;sw.classList.add('anim')}sw.style.setProperty('--ix',x+'px');sw.style.setProperty('--iw',w+'px');state.swX=x;state.swW=w}}}
 }
-function go(h){h=pubHash(h);NAV_NEW=true;state.share=null;if(state.play)state.play.imm=false;document.documentElement.classList.remove('tv-lock');{const u=pathOf(h);if(location.pathname===u&&!location.hash)route();else{history.pushState({},'',u+location.search);onHash()}}if(frame.getBoundingClientRect().top<0)frame.scrollIntoView({block:'start'})}
+function go(h){h=pubHash(h);if(/^trips/.test(h))state.f._pre=undefined;NAV_NEW=true;state.share=null;if(state.play)state.play.imm=false;document.documentElement.classList.remove('tv-lock');{const u=pathOf(h);if(location.pathname===u&&!location.hash)route();else{history.pushState({},'',u+location.search);onHash()}}if(frame.getBoundingClientRect().top<0)frame.scrollIntoView({block:'start'})}
 function animMarker(){const m=document.getElementById('tvMarker');if(!m)return;m.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>{m.style.transform=m.dataset.to}))}
 function initMotion(){
   if(MQ||!('IntersectionObserver' in window))return;
@@ -2277,7 +2277,7 @@ document.addEventListener('click',e=>{
   if(d.goKeep){go(d.goKeep);return}
   if(d.surprise){const t=TRIPS[Math.floor(Math.random()*TRIPS.length)];go('trip-'+t.id);return}
   if(d.f){const [k,v]=d.f.split(':');const val=k==='max'||k==='lvl'?+v:k==='open'?true:v;const off=k==='max'?1000000:k==='lvl'?0:k==='open'?false:k==='mo'?'':null;state.f[k]=String(state.f[k])===String(val)?off:val;if(k==='w'){state.f.dest=null;setWorld(state.f.w)}if(k==='dest'){state.f.w=null;setWorld(null)}if(k!=='open')state.fslot=null;rerender();say();return}
-  if(d.fw){const w=d.fw==='all'||state.f.w===d.fw?null:d.fw;state.f.w=w;state.f.dest=null;state.fslot=null;setWorld(w);const h=curH();if(/^trips-(sand|sea|summit|snow)$/.test(h))go(w?'trips-'+w:'trips');else rerender();return}
+  if(d.fw){const w=d.fw==='all'||state.f.w===d.fw?null:d.fw;state.f.w=w;state.f.dest=null;state.fslot=null;setWorld(w);const h=curH();if(h==='trips'||/^trips-(sand|sea|summit|snow)$/.test(h)){/* the mood chip changes the address too (/trips/sea), without leaving the page */state.f._pre=w||null;history.replaceState(history.state,'',pathOf(w?'trips-'+w:'trips')+location.search);LAST_PATH=location.pathname}rerender();return}
   if(el.id==='moreBtn'){state.moreOpen=!state.moreOpen;rerender();return}
   if(d.clearf){state.mapSel=null;state.xtab=null;state.nr={sent:false,call:false,notify:false};state.fslot=null;setWorld(null);state.f={q:'',w:null,kind:null,dest:null,exp:null,mo:'',dur:'',max:1000000,lvl:0,open:false};if(/^trips-/.test(curH())){go('trips');return}rerender();return}
   if(d.ans!=null){const s=state.play;if(s.picked==null){s.prev=s.score;s.picked=+d.ans;if(+d.ans===PLAY[s.w].qs[s.i][2]){s.score++;s.last='right'}else s.last='wrong'}if(!stageUpdate('answer'))rerender();return}
