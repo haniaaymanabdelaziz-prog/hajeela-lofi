@@ -3566,3 +3566,9 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
 @media (max-width:640px){img.tg-s2{width:86px;right:-6px;left:auto;top:auto;bottom:-58px}}
 /* 12 Dec 2026 (Hania): no picture on the app coming-soon page */
 .as{grid-template-columns:minmax(0,1fr);min-height:56vh}
+/* 12 Dec 2026 (Hania): sheet versions of the first four stickers kept at the old, lighter size */
+.memed .k-1{--sw:clamp(92px,7.5vw,112px)}
+.memed .k-2{--sw:clamp(66px,5.2vw,80px)}
+.memed .k-3{--sw:clamp(60px,4.8vw,74px)}
+.memed .k-4{--sw:clamp(60px,4.8vw,74px)}
+@media (max-width:700px){.memed .k-1{--sw:96px}.memed .k-2{--sw:74px}}
