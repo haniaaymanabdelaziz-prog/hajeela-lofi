@@ -3572,3 +3572,12 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
 .memed .k-3{--sw:clamp(60px,4.8vw,74px)}
 .memed .k-4{--sw:clamp(60px,4.8vw,74px)}
 @media (max-width:700px){.memed .k-1{--sw:96px}.memed .k-2{--sw:74px}}
+/* 12 Dec 2026 (Hania): five gallery stickers; on phones every one sits on a photo corner, none floating */
+@media (max-width:700px){
+  .memed{padding-bottom:var(--sp5,64px)!important}
+  .memed .k-5{left:auto!important;right:1%!important;top:318px!important;bottom:auto!important;--sw:100px}
+  .memed .k-2{left:1%!important;right:auto!important;top:322px!important;bottom:auto!important;--sw:76px}
+  .memed .k-9{left:auto!important;right:2%!important;top:556px!important;bottom:auto!important;--sw:82px}
+  .memed .k-1{left:2%!important;right:auto!important;top:748px!important;bottom:auto!important;--sw:100px}
+  .memed .k-7{display:none}
+}
