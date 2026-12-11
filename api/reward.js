@@ -38,7 +38,7 @@ module.exports = async (req, res) => {
 
   const secret = process.env.REWARD_SECRET, key = process.env.RESEND_API_KEY, from = process.env.REQUEST_FROM;
   if (!secret || !key || !from) return res.status(503).json({ ok: false, error: 'Rewards are not set up yet' });
-  const to = (process.env.REQUEST_TO || 'info@hajeela.com,haniaayman.abdelaziz@gmail.com').split(',').map((x) => x.trim()).filter(isEmail);
+  const to = (process.env.REQUEST_TO || 'info@hajeela.com').split(',').map((x) => x.trim()).filter(isEmail);
 
   const code = codeFor(secret, device, world);
   const dev = crypto.createHash('sha256').update(device).digest('hex').slice(0, 10);

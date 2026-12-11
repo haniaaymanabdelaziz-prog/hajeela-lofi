@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hajeela · Group trips in Egypt and beyond</title>
+<title>Hajeela · The joy of exploring, together.</title>
 <meta name="description" content="Group trips in Egypt and abroad: desert nights, Red Sea boats, Sinai summits and snow. Small groups, local hosts, and trips built for friends, families and teams.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hajeela">
-<meta property="og:title" content="Hajeela · Group trips in Egypt and beyond">
+<meta property="og:title" content="The joy of exploring, together.">
 <meta property="og:description" content="Group trips in Egypt and abroad: desert nights, Red Sea boats, Sinai summits and snow. Small groups, local hosts, and trips built for friends, families and teams.">
 <meta property="og:image" content="https://hajeela-lofi.vercel.app/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -5646,7 +5646,7 @@ V.notfound=()=>{const up=featDeps(TRIPS).slice(0,3);return `<section class="sec"
 <section class="sec">${up.length?`<div class="lsgrid">${up.map(lsCard).join('')}</div>`:'<p class="muted">New dates are coming soon.</p>'}<div class="row" style="margin-top:var(--sp3)"><a href="#trips" class="bl btn solid" data-go="trips">Upcoming trips</a><a href="#home" class="bl btn ghost" data-go="home">Home</a></div></section>`};
 /* B11 (10 Dec 2026): a document title for every route, e.g. 'Fayoum day trip · 8 Jan · Hajeela' */
 const TITLES={explore:'Explore',destinations:'Destinations',experiences:'Experiences',weekends:'Calendar of long weekends',create:'Create your own trip','create-form':'Plan your trip with us','create-team':'Trips for companies, universities and schools',groups:'Trips for companies, universities and schools',world:'About us',favs:'Hajeela favs',reads:'Travel journal',help:'Help',manage:'Manage your booking',app:'The Hajeela app','app-preview':'What the app will do',terms:'Terms and Conditions',privacy:'Privacy Policy',match:'Find your travel match',sent:'Request sent'};
-function pageTitle(h,base,arg){const S=' · Hajeela';if(state.nf)return 'Page not found'+S;if(h==='home')return 'Hajeela · Group trips in Egypt and beyond';
+function pageTitle(h,base,arg){const S=' · Hajeela';if(state.nf)return 'Page not found'+S;if(h==='home')return 'Hajeela · The joy of exploring, together.';
   const t=(base==='trip'||base==='book')&&byId(arg);if(t){const n=departures().find(d=>d.t.id===t.id);return (base==='book'?'Request to book: ':'')+t.t+(n?' · '+n.day+' '+n.mon:'')+S}
   if(base==='trips')return (arg?WORLDS[arg].name+' trips':'Upcoming trips')+S;
   if(base==='dest')return destOf(arg).n+S;if(base==='exp')return EXPS.find(x=>x[0]===arg)[1]+S;if(base==='read')return READS.find(x=>x.id===arg).t+S;

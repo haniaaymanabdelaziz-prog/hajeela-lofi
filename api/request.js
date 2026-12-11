@@ -1,12 +1,11 @@
 // Hajeela website: every request form posts here, and this emails it to the team.
 // The website never takes payment. Bookings, custom trips, group quotes, "Host with us"
-// and booking messages all arrive at info@hajeela.com AND haniaayman.abdelaziz@gmail.com
-// (Hania, 8 Dec 2026), and the team replies by hand.
+// and booking messages all arrive at info@hajeela.com (Hania, 11 Dec 2026), and the team replies by hand.
 //
 // Set these in Vercel (Project > Settings > Environment Variables), then redeploy:
 //   RESEND_API_KEY  an API key from resend.com (free tier is enough)
 //   REQUEST_FROM    a sender on a domain verified in Resend, e.g. "Hajeela website <website@hajeela.com>"
-//   REQUEST_TO      optional, comma-separated; defaults to info@hajeela.com and Hania's Gmail
+//   REQUEST_TO      optional, comma-separated; defaults to info@hajeela.com
 //
 // The page shows "sent" only when this answers {ok:true}. If the key is missing or the
 // email service refuses, it answers an error and the page says nothing was sent.
@@ -61,7 +60,7 @@ module.exports = async (req, res) => {
   if (email && !isEmail(email)) return res.status(400).json({ ok: false, error: 'Email looks wrong' });
 
   const key = process.env.RESEND_API_KEY, from = process.env.REQUEST_FROM;
-  const to = (process.env.REQUEST_TO || 'info@hajeela.com,haniaayman.abdelaziz@gmail.com').split(',').map((x) => x.trim()).filter(isEmail);
+  const to = (process.env.REQUEST_TO || 'info@hajeela.com').split(',').map((x) => x.trim()).filter(isEmail);
   if (!key || !from) return res.status(503).json({ ok: false, error: 'Email is not set up yet' });
 
   const attachments = [];
