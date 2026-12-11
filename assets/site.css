@@ -3546,3 +3546,18 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
  .menuov .mo-links{gap:24px!important}
  .menuov .mo-links .mo-sub :is(button,a:where(.bl)){min-height:44px!important}/* 11 Dec 2026 (Hania): 44px for thumbs on phones; desktop keeps 30px */
 }
+
+/* 12 Dec 2026 (Hania): sticker-sheet stickers in the gallery, placed in overlapping pairs */
+.memed .k-5{left:35%;top:5%;--sw:clamp(96px,8vw,126px);--sr:-9deg}
+.memed .k-6{left:42%;top:12%;--sw:clamp(80px,6.5vw,100px);--sr:7deg;z-index:4}
+.memed .k-7{right:35%;top:5%;--sw:clamp(92px,7.5vw,118px);--sr:8deg}
+.memed .k-8{right:30%;top:12%;--sw:clamp(74px,6vw,92px);--sr:-6deg;z-index:4}
+.memed .k-9{right:30%;top:76%;--sw:clamp(96px,8vw,124px);--sr:-7deg}
+.memed .k-10{right:36%;top:85%;--sw:clamp(110px,9vw,140px);--sr:5deg;z-index:4}
+@media (max-width:700px){
+  .memed .k-5,.memed .k-8{display:none}
+  .memed .k-9{left:auto;right:1%;top:29%;--sw:96px;--sr:8deg}
+  .memed .k-6{left:auto;right:25%;top:28%;--sw:70px;--sr:-8deg}
+  .memed .k-10{left:1%;right:auto;top:71%;--sw:108px;--sr:-6deg}
+  .memed .k-7{left:27%;right:auto;top:75%;--sw:76px;--sr:9deg}
+}
