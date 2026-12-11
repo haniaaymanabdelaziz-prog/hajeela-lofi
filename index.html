@@ -1990,6 +1990,7 @@ body :is(h1,h2).pg.mq-big{font-size:var(--fs-1)!important;text-align:center;max-
 .mq-under b{font-size:1.1rem;font-weight:500}
 .mq-under span{color:var(--ink-2);font-size:.95rem}
 .mq-under .mono{font-size:.75rem}
+.mq-undo{margin-top:6px}
 .swipe .stamp.yes{font-size:1.05rem}
 @media (min-width:641px){.match-c .deck{height:min(500px,58vh)}}
 
@@ -3331,8 +3332,11 @@ html body .tc-cta{display:none!important}
 }
 /* Speed (10 Dec 2026): the footer waits for the first view, so it never paints at the top and then jumps down (was CLS 0.9) */
 html:not(.routed) #frame>footer.foot{display:none}
-/* B18 (10 Dec 2026): on phones every link and button is at least 44px tall. Only the hit box grows; links inside a sentence stay inline (WCAG 2.5.8 exception). */
-@media (max-width:640px){
+/* B18 (10 Dec 2026), all sizes since 11 Dec 2026: every link and button is at least 44px tall. Only the hit box grows; links inside a sentence stay inline (WCAG 2.5.8 exception). */
+.skip{min-height:44px;display:inline-flex;align-items:center}
+#frame .pin{min-width:44px;min-height:44px}
+#frame .foot a.bl{min-width:44px}
+@media all{
   #frame :is(button,a:where(.bl)),#frame summary,#frame select,#frame [role=button],#frame a:not(:where(.bl))[href]:not(p a:not(:where(.bl))):not(li>span a:not(:where(.bl))){min-height:44px}
   #frame a:not(:where(.bl))[href]:not(p a:not(:where(.bl))):not(li>span a:not(:where(.bl))),#frame .tx-back,#frame .foot :is(button,a:where(.bl)),#frame .legal :is(button,a:where(.bl)){display:inline-flex;align-items:center}
   #frame summary{display:flex;align-items:center}
@@ -4032,7 +4036,9 @@ const RESULTS={
  Classic:{w:'sea',trip:'ras-mohamed',line:"You're happiest by the water: mornings on a boat, a reef below you and the sea right outside. Here's one to start with."},
  Adventurer:{w:'summit',trip:'sinai-sunrise',line:"You'd rather earn the view. Early starts and long trails sound good to you."},
  Uncharted:{w:'sand',trip:'white-desert',line:"You want quiet places few people reach: open desert, a fire at night and nothing but stars."},
- 'Snow chaser':{w:'snow',trip:'lebanon-cedars',line:'For you, the best days are cold, bright and ended by something warm.'}
+ 'Snow chaser':{w:'snow',trip:'lebanon-cedars',line:'For you, the best days are cold, bright and ended by something warm.'},
+ /* 11 Dec 2026: liking nearly every card gives a mixed result, not the last mood liked. Line drafted by Dev; Copy to confirm. */
+ 'All-rounder':{w:null,line:"Sea, sand, summit or snow: you'd say yes to all of it. Here's one of each to start with."}
 };
 const PLANS=[
  ['friends','A getaway with friends','Your group, your dates, your kind of trip.'],
@@ -4327,12 +4333,13 @@ function swipeDoor(){
   if(m.i>=CARDS.length){
     const sc={sand:0,sea:0,summit:0,snow:0};m.likes.forEach(w=>sc[w]++);
     const vals=Object.values(sc),mx=Math.max(...vals);
-    const tied=ORDER.filter(k=>sc[k]===mx),lastW=[...m.likes].reverse().find(k=>tied.includes(k))||tied[0];const BADGE={sea:'Classic',summit:'Adventurer',sand:'Uncharted',snow:'Snow chaser'};let res=mx===0?'Uncharted':BADGE[lastW];
-    const R=RESULTS[res],w=mx?lastW:R.w,places=DESTS.filter(d=>d.w===w).slice(0,3);
-    state.persona={res,w};const trips=TRIPS.filter(t=>t.w===w).slice(0,3);
-    return `<div class="xresult reveal"><div class="stack" style="justify-items:center;text-align:center;gap:6px"><span class="stampc solid">${sym(w,30)}${res}</span><h2>You're ${res==='Adventurer'||res==='Uncharted'?'an':'a'} ${res}.</h2><span class="muted" style="max-width:44ch">${R.line}</span></div>
+    const tied=ORDER.filter(k=>sc[k]===mx),lastW=[...m.likes].reverse().find(k=>tied.includes(k))||tied[0];const BADGE={sea:'Classic',summit:'Adventurer',sand:'Uncharted',snow:'Snow chaser'};
+    const mixed=m.likes.length>=CARDS.length-1||(mx>0&&tied.length>=3);let res=mixed?'All-rounder':mx===0?'Uncharted':BADGE[lastW];
+    const R=RESULTS[res],w=mixed?null:mx?lastW:R.w;
+    state.persona={res,w};const trips=w?TRIPS.filter(t=>t.w===w).slice(0,3):ORDER.map(k=>TRIPS.find(t=>t.w===k)).filter(Boolean);
+    return `<div class="xresult reveal"><div class="stack" style="justify-items:center;text-align:center;gap:6px"><span class="stampc solid">${w?sym(w,30):''}${res}</span><h2>You're ${/^[AEIOU]/.test(res)?'an':'a'} ${res}.</h2><span class="muted" style="max-width:44ch">${R.line}</span></div>
       <div class="stack"><span class="eyebrow">Trips that match you</span>${tripRows(trips)}</div>
-      <div class="row" style="justify-content:center"><button class="btn" data-xmode="map" data-xw="${w}" data-xgo="1">See your places on the map</button><a href="#create" class="bl btn" data-go="create">Create your own</a><button class="btn ghost" data-restart="1">Swipe again</button></div></div>`;
+      <div class="row" style="justify-content:center"><button class="btn" data-xmode="map"${w?` data-xw="${w}"`:''} data-xgo="1">See your places on the map</button><a href="#create" class="bl btn" data-go="create">Create your own</a><button class="btn ghost" data-undo="1">Undo last swipe</button><button class="btn ghost" data-restart="1">Swipe again</button></div></div>`;
   }
   const c=CARDS[m.i],nx=CARDS[m.i+1];
   return `<div class="match-c" style="gap:var(--sp3)"><h1 class="pg mq">Find your travel match</h1><h2 class="pg mq-big" id="mqTitle">${c.t}</h2>
@@ -4341,7 +4348,7 @@ function swipeDoor(){
     <div class="deck">${nx?`<div class="swipe behind">${cardPh(nx)}</div>`:''}<div class="swipe" id="topCard">${cardPh(c)}<span class="swipe-sym">${sym(c.w,26)}</span><span class="stamp yes">THAT'S FOR ME</span><span class="stamp no">NOT FOR ME</span></div></div>
     <button class="arrow yes" data-swipe="1" aria-label="That's for me, swipe right"><i></i><span>That's for me</span></button>
   </div><div class="progress"><i style="--p:${m.i/CARDS.length}"></i></div>
-  <div class="mq-under"><b class="mq-q">Does this feel like you?</b><span class="mq-sub">Eight photos, thirty seconds. No need to know any place or activity.</span><span class="mono mq-cnt">${m.i+1} of ${CARDS.length}<span class="mq-hint"> · swipe right if it's for you, left if not</span></span></div></div>`;
+  <div class="mq-under"><b class="mq-q">Does this feel like you?</b><span class="mq-sub">Eight photos, thirty seconds. No need to know any place or activity.</span><span class="mono mq-cnt">${m.i+1} of ${CARDS.length}<span class="mq-hint"> · swipe right if it's for you, left if not</span></span>${m.i>0?'<button class="btn ghost sm mq-undo" data-undo="1">Undo last swipe</button>':''}</div></div>`;
 }
 function playDoor(){
   const fl=state.flip=state.flip||[],n=fl.length;
@@ -4352,7 +4359,7 @@ function playDoor(){
   ${n===EXPS.length?`<div class="notice reveal" style="justify-items:center;text-align:center"><b>All eight discovered. You earned the Curious badge.</b><span>It is waiting in your passport in the app.</span></div>`:''}</div>`;
 }
 V.explore=()=>{const f=state.f,mode=state.xmode==='play'?'play':'map',g=glowSet();
-const DOORI=["<path fill=\"currentColor\" opacity=\".55\" d=\"M22 30C21 25 24 21 29 20L56 16C61 15 65 18 66 23L73 66C74 71 71 75 66 76L39 80C34 81 30 78 29 73Z\" transform=\"rotate(-10 47 48)\"/><path fill=\"currentColor\" d=\"M34 24C34 19 38 16 43 16H70C75 16 79 20 79 25L78 78C78 83 74 86 69 86H42C37 86 33 82 33 77Z\" transform=\"rotate(8 56 51)\"/>", "<path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M50 92C43 81 20 63 21 40C22 22 35 9 51 10C67 11 79 24 78 41C77 63 57 80 50 92ZM50 29C44 29 40 34 40 40C40 46 45 50 50 50C56 50 60 46 60 40C60 34 56 29 50 29Z\"/>", "<path fill=\"currentColor\" d=\"M50 8C53 30 58 42 90 50C58 57 53 69 50 92C47 69 42 57 10 50C42 42 47 30 50 8Z\"/><path fill=\"currentColor\" d=\"M80 10C81 18 83 20 90 21C83 22 81 24 80 32C79 24 77 22 70 21C77 20 79 18 80 10Z\"/>"];const DOORS=[['trips','Upcoming trips','Everything you can book now.'],['map','Places','Every place we go, on the map.'],['play','Discover activities','Turn the cards. Find what you would love.']];const P=state.persona,rec=P?TRIPS.filter(t=>t.w===P.w).slice(0,3):['fayoum-day','ras-mohamed','marsa-alam'].map(byId);
+const DOORI=["<path fill=\"currentColor\" opacity=\".55\" d=\"M22 30C21 25 24 21 29 20L56 16C61 15 65 18 66 23L73 66C74 71 71 75 66 76L39 80C34 81 30 78 29 73Z\" transform=\"rotate(-10 47 48)\"/><path fill=\"currentColor\" d=\"M34 24C34 19 38 16 43 16H70C75 16 79 20 79 25L78 78C78 83 74 86 69 86H42C37 86 33 82 33 77Z\" transform=\"rotate(8 56 51)\"/>", "<path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M50 92C43 81 20 63 21 40C22 22 35 9 51 10C67 11 79 24 78 41C77 63 57 80 50 92ZM50 29C44 29 40 34 40 40C40 46 45 50 50 50C56 50 60 46 60 40C60 34 56 29 50 29Z\"/>", "<path fill=\"currentColor\" d=\"M50 8C53 30 58 42 90 50C58 57 53 69 50 92C47 69 42 57 10 50C42 42 47 30 50 8Z\"/><path fill=\"currentColor\" d=\"M80 10C81 18 83 20 90 21C83 22 81 24 80 32C79 24 77 22 70 21C77 20 79 18 80 10Z\"/>"];const DOORS=[['trips','Upcoming trips','Everything you can book now.'],['map','Places','Every place we go, on the map.'],['play','Discover activities','Turn the cards. Find what you would love.']];const P=state.persona,rec=P&&P.w?TRIPS.filter(t=>t.w===P.w).slice(0,3):['fayoum-day','ras-mohamed','marsa-alam'].map(byId);
 return `
 <section class="sec xmap-sec">
   <div class="stack" style="justify-items:center;text-align:center;gap:4px">${N('D','Explore: places on the map, activity cards, or straight to trips. One at a time.')}<h1 class="pg">Where to next?</h1></div>
@@ -5948,7 +5955,8 @@ document.addEventListener('click',e=>{
   if(d.pk){state.packed[d.pk]=!state.packed[d.pk];pkSync();return}
   if(d.nrcall){state.nr.call=true;rerender();return}
   if(d.swipe!=null){fling(+d.swipe);return}
-  if(d.restart){state.match={i:0,likes:[]};rerender();return}
+  if(d.restart){state.match={i:0,likes:[],hist:[]};rerender();return}
+  if(d.undo){const m=state.match,h=m.hist||[];if(!m.i)return;const was=h.pop();m.i--;if(was)m.likes.pop();state.persona=null;rerender();const t=document.getElementById('mqTitle'),lr=document.getElementById('routeLive'),b=document.querySelector('[data-swipe="'+(was?1:0)+'"]');if(b)b.focus({preventScroll:true});if(lr)lr.textContent='Undone. '+(t?t.textContent:'');return}
 });
 document.addEventListener('change',e=>{
   if(e.target.closest&&e.target.closest('.enq-pane')&&e.target.id&&e.target.tagName==='SELECT'){(state.fv=state.fv||{})[e.target.id]=e.target.value}
@@ -5999,7 +6007,7 @@ function fling(like){
   if(busy)return;const card=$('#topCard');if(!card)return;busy=true;
   card.style.transform=`translateX(${like?520:-520}px) rotate(${like?24:-24}deg)`;
   card.querySelector(like?'.yes':'.no').style.opacity=1;
-  const m=state.match;if(like)m.likes.push(CARDS[m.i].w);m.i++;
+  const m=state.match;(m.hist=m.hist||[]).push(!!like);if(like)m.likes.push(CARDS[m.i].w);m.i++;
   setTimeout(()=>{busy=false;rerender();const b=document.querySelector('[data-swipe="'+(like?1:0)+'"]'),t=document.getElementById('mqTitle'),lr=document.getElementById('routeLive');if(b)b.focus({preventScroll:true});if(lr)lr.textContent=t?t.textContent:''},matchMedia('(prefers-reduced-motion: reduce)').matches?0:280);
 }
 function bindSwipe(){
