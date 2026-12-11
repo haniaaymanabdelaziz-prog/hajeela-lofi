@@ -3553,8 +3553,8 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 /* 12 Dec 2026 (Hania): "Win 5% off" sticker on the quiz stamp. Decorative only, the stamp stays the thing you tap */
 .hq-stk{position:absolute;inset:0;pointer-events:none}
 .hq-stk img{position:absolute;height:auto;filter:drop-shadow(0 6px 12px rgba(72,40,19,.2))}
-.hq-win{width:140px;right:calc(max(4vw,24px) + 186px);top:calc(44% - 58px);transform:rotate(-12deg);z-index:5}
-@media (max-width:700px){
-  .hq-win{width:86px;right:118px;top:auto;bottom:318px}
-  }
-@media (max-width:370px){.hq-win{width:74px;right:100px}}
+.hq-win{width:92px;right:calc(max(4vw,24px) + 152px);top:calc(44% - 26px);transform:rotate(-14deg);z-index:5}
+@media (max-width:700px){.hq-win{width:62px;right:108px;top:auto;bottom:392px}}
+@media (max-width:600px){.hq-win{right:100px}}
+@media (max-width:400px){.hq-win{width:58px;right:90px;bottom:384px}}
+@media (max-width:370px){.hq-win{width:54px;right:78px;bottom:370px}}
