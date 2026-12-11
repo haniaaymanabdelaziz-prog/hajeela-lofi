@@ -5225,7 +5225,9 @@ const TODAY=cairoToday();
 function calData(){if(calData.c)return calData.c;const days={},get=k=>days[k]||(days[k]={trips:[]});
   LW.forEach((l,i)=>{const d0=new Date(l.start+'T12:00:00');l.days.forEach((k,j)=>{const d=new Date(d0);d.setDate(d.getDate()+j);const c=get(iso(d));c.lw=i;if(k==='off')c.hol=l.name;if(k==='bridge')c.take=true})});
   const tk=+cairoToday().replace(/-/g,'');
-  TRIPS.forEach(t=>t.dates.forEach(x=>{if(x.k<tk)return;const p=x.iso.split('-').map(Number),y=p[0],m=p[1]-1,start=x.iso,off=[];
+  /* Hania, 11 Dec 2026: the calendar shows only the departures listed on Upcoming trips */
+  const ON=new Set(listDeps(TRIPS).map(d=>d.t.id+'|'+d.x.iso));
+  TRIPS.forEach(t=>t.dates.forEach(x=>{if(x.k<tk||!ON.has(t.id+'|'+x.iso))return;const p=x.iso.split('-').map(Number),y=p[0],m=p[1]-1,start=x.iso,off=[];
     const run={t,x,start,off};
     for(let j=0;j<t.dur;j++){const d=new Date(y,m,p[2]+j,12),c=get(iso(d)),wd=d.getDay();c.trips.push({run,first:j===0});if(t.dur>1&&wd!==5&&wd!==6&&!c.hol){c.take=true;off.push(DNS[wd]+' '+d.getDate())}}}));
   return calData.c=days}
