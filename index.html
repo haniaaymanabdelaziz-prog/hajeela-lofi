@@ -4118,8 +4118,8 @@ function featDeps(list){const ids=new Set(list.map(t=>t.id)),all=departures().fi
 /* Only the trips that are really open: the same four as the homepage (Hania, 8 Dec 2026) */
 /* Upcoming trips page (11 Dec 2026): Hania's featured departures first, then every other trip's next departure,
    soonest first, so "All trips" really lists all of them and the count matches the cards */
-/* Upcoming trips page (Hania, 11 Dec 2026): the valid departures only */
-function listDeps(list){return featDeps(list)}
+/* 11 Dec 2026 (Hania): only real departures show. The other trips in the data (White Desert, Siwa and the rest) are not running, so the list is Hania's featured departures, soonest first. */
+function listDeps(list){return featDeps(list).slice().sort((a,b)=>(a.k||9e9)-(b.k||9e9))}
 function upRows(list){const ds=listDeps(list);if(state.tsort==='price')ds.sort((x,y)=>(x.t.price??1e12)-(y.t.price??1e12));return ds.length?`<div class="lsgrid">${ds.map(lsCard).join('')}</div>`:''}
 function tripRows(list,per,keep){per=per||4;let ds=list.map(t=>departures().find(d=>d.t.id===t.id)||{t,wd:'',day:'',mon:'',x:{left:0},k:0});if(!keep)ds=ds.sort((a,b)=>(a.k||9e9)-(b.k||9e9));const rows=[];for(let i=0;i<ds.length;i+=per)rows.push(ds.slice(i,i+per));return rows.map(r=>`<div class="lsgrid">${r.map(lsCard).join('')}</div>`).join('')}
 function pcard(o){const T=o.go?'a':'button';return `<${T} ${o.go?`href="#${o.go}" `:''}class="${o.go?'bl ':''}tcard pcard ${o.cls||''}" ${o.go?`data-go="${o.go}"`:''} ${o.attrs||''} aria-label="${esc(o.title)}"><div class="tcard-img">${ph(o.img,260)}${o.tag?`<span class="tcard-tag">${o.tag}</span>`:''}${o.cta?`<span class="tc-cta">${/soon/i.test(o.cta)?o.cta:'Explore '+ARW('ne')}</span>`:''}</div><div class="tc-row">${o.go?`<h3>${o.title}</h3>`:`<span class="h3t">${o.title}</span>`}${o.pills&&o.pills.length?`<span class="tc-pills">${o.pills.map(x=>`<span>${x}</span>`).join('')}</span>`:''}</div>${o.desc?`<p class="muted small" style="margin:0">${o.desc}</p>`:''}</${T}>`}
@@ -4263,7 +4263,8 @@ function homeJournal(){return `<section class="sec" id="journal">
   <div class="grid g3">${READS.slice(0,3).map(readCard).join('')}</div>
 </section>`}
 V.home=()=>{
-const ls=featDeps(TRIPS).slice(0,4);return `
+/* 11 Dec 2026 (Hania): the homepage row is Fayoum New Year, Fayoum 8 Jan, Fayoum 29 Jan, then Aswan at Eid. Lebanon shows on the Upcoming trips page. */
+const ls=featDeps(TRIPS).filter(d=>d.t.id!=='lebanon-cedars').slice(0,4);return `
 <section class="hero">
   <div class="hero-art" id="heroArt">
     <div class="hero-scenes" id="heroScenes" aria-hidden="true"><div class="hs-strip" id="hsStrip" style="--i:${Math.max(0,ORDER.indexOf(heroW))}">${ORDER.map((w,i)=>`<img src="img/scenes/${w}.svg" alt="" draggable="false" class="${i===Math.max(0,ORDER.indexOf(heroW))?'on':''}">`).join('')}</div></div>
