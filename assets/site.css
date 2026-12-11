@@ -3549,3 +3549,14 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 
 /* 12 Dec 2026 (Hania): on phones the hero buttons stack, quiz first, both full width */
 @media (max-width:700px){.hero-copy .row{flex-direction:column;align-items:stretch;gap:10px}.hero-copy .row>.btn{width:100%;justify-content:center}}
+
+/* 12 Dec 2026 (Hania): sticker cluster with the quiz stamp. Decorative only, the stamp stays the thing you tap */
+.hq-stk{position:absolute;inset:0;pointer-events:none}
+.hq-stk img{position:absolute;height:auto;filter:drop-shadow(0 6px 12px rgba(72,40,19,.2))}
+.hq-win{width:140px;right:calc(max(4vw,24px) + 186px);top:calc(44% - 58px);transform:rotate(-12deg);z-index:5}
+.hq-mood{width:150px;right:calc(max(4vw,24px) + 176px);top:calc(44% + 118px);transform:rotate(9deg);z-index:2}
+@media (max-width:700px){
+  .hq-win{width:86px;right:118px;top:auto;bottom:318px}
+  .hq-mood{width:98px;right:136px;top:auto;bottom:226px}
+}
+@media (max-width:370px){.hq-win{width:74px;right:100px}.hq-mood{width:84px;right:112px}}
