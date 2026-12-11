@@ -3397,7 +3397,14 @@ html:not(.routed) #frame>footer.foot{display:none}
 .ls-img:active{scale:1}
 .ls{transition:scale 160ms var(--ease-o)}
 .ls.rvl{transition:opacity 450ms var(--ease-o) calc(var(--i,0) * 50ms),translate 450ms var(--ease-o) calc(var(--i,0) * 50ms),scale 160ms var(--ease-o)}
-.ls:has(>.ls-img:active){scale:.98}
+.ls:has(.ls-go:active){scale:.98}
+/* 11 Dec 2026 (Hania): the photo and View trip are one link. View trip stretches over the whole card; Request to book sits above it. */
+.ls{position:relative}
+.ls>.ls-act{position:static}
+.ls-act .ls-go::after{content:'';position:absolute;inset:0;z-index:3;border-radius:inherit}
+.ls-act>:not(.ls-go){position:relative;z-index:4}
+.ls-img{cursor:pointer}
+.ls .ls-go:active,.ls .ls-go:active:not(:disabled){scale:none;transform:none}/* the stretched link must not shrink mid-click; the card scales instead */
 /* things that are dragged or scripted keep their own feel */
 .swipe:active,.stage :is(button,a:where(.bl)):active,.lay:active,.hs-strip:active{scale:none}
 
@@ -4099,12 +4106,12 @@ const ENVS={desert:{n:'Desert',line:'Dunes, canyons and long quiet roads.',feel:
  oasis:{n:'Oasis',line:'Springs, palms and old mud-brick towns.',feel:'Green in the middle of nowhere, and nobody is in a hurry.',dests:['siwa','fayoum'],trips:['siwa','fayoum-day']},
  nightsky:{n:'Night Sky',line:'Campfires, silence and more stars than you knew.',feel:'Torches off. Look up. Stay a while.',dests:['white-desert','st-catherine','siwa'],trips:['white-desert','sinai-sunrise','st-catherine','siwa']}};
 function lsCard(d){const t=d.t,st=depState(d);return `<article class="ls ${depAvail(d.t,d.x).full?'full':''}">
-  <a href="#trip-${t.id}" class="bl ls-img" data-go="trip-${t.id}" aria-label="View ${esc(t.t)}">${ph('The moment · '+MOMENT[t.id],170,(t.id==='fayoum-jan'&&+d.day===29)?'img/trips/fayoum-jan/hair-in-the-wind.webp':timg(t.id,'card'))}<span class="ls-date"><small>${d.wd}</small><b>${d.day}</b><small>${d.mon}</small></span><span class="ls-tag">${sym(t.w,18)}<span class="vh">${WORLDS[t.w].name} · </span>${destOf(t.dest).n.replace(' & Mount Sinai','')}</span></a>
+  <span class="ls-img" aria-hidden="true">${ph('The moment · '+MOMENT[t.id],170,(t.id==='fayoum-jan'&&+d.day===29)?'img/trips/fayoum-jan/hair-in-the-wind.webp':timg(t.id,'card'))}<span class="ls-date"><small>${d.wd}</small><b>${d.day}</b><small>${d.mon}</small></span><span class="ls-tag">${sym(t.w,18)}<span class="vh">${WORLDS[t.w].name} · </span>${destOf(t.dest).n.replace(' & Mount Sinai','')}</span></span>
   <div class="xp"><span class="tcard-moment">“${MOMENT[t.id]}”</span></div>
   <h3>${esc(t.t)}</h3>
   <div class="xp"><div class="ls-meta"><span><small>Duration</small><b>${t.dur===1?'1 day':t.dur+' days'}</b></span><span><small>${t.price==null?'Price':'From, per person'}</small><b>${money(t.price)}</b></span></div></div>
   <span class="ls-av av-${st[3]}"><i></i>${st[0]}</span>
-  <div class="ls-act"><a href="#trip-${t.id}" class="bl btn ghost sm" data-go="trip-${t.id}">View trip</a><button class="btn sm solid" ${st[2]}>${depAvail(t,d.x).btn}</button></div></article>`}
+  <div class="ls-act"><a href="#trip-${t.id}" class="bl btn ghost sm ls-go" data-go="trip-${t.id}">View trip<span class="vh">: ${esc(t.t)}, ${d.wd} ${d.day} ${d.mon}</span></a><button class="btn sm solid" ${st[2]}>${depAvail(t,d.x).btn}</button></div></article>`}
 /* Featured departures, shown first on the homepage and on the Upcoming trips page */
 /* Prices: only trips Hania has confirmed show a number; every other trip is 'Price on request' (9 Dec 2026) */
 const PRICED=['fayoum-day','fayoum-jan','aswan-eid'];TRIPS.forEach(t=>{if(!PRICED.includes(t.id))t.price=null});
@@ -4231,7 +4238,7 @@ function heroCopy(){
   const i=ORDER.indexOf(w)+1;
   return `<h1>${HEAD[w][1]}</h1>
     <p class="lead">${HEROLINE[w]}</p>
-    <div class="row"><a href="#trips-${w}" class="bl btn solid" data-go="trips-${w}">See ${WORLDS[w].name} trips</a><button class="btn" data-hqenter="${w}">Play ${WORLDS[w].name} quiz</button></div>`;
+    <div class="row"><a href="#trips-${w}" class="bl btn solid" data-go="trips-${w}">See ${WORLDS[w].name} trips</a></div>`;/* 11 Dec 2026 (Hania): one quiz entry on the hero, the sticker */
 }
 function heroCap(){return ''}
 function worldPanel(){return '<span id="worldPanel" hidden></span>';
