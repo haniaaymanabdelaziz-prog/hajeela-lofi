@@ -3501,6 +3501,15 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 .ls-date,.ls-av,.ls-meta b,.calgrid,.calpill,.bk-rv,.bk-count,.bk-row .mono,.tx-mbar,.tx-book,.money,.mono{font-variant-numeric:tabular-nums}
 #tsort,.tl-sort select{background-color:var(--site,#ebebdc);color:var(--ink,#482813)}
 
+/* Phone menu: Home and a primary Upcoming trips button first; WhatsApp and Call pinned at the bottom */
+.mo-top{display:none}
+@media (max-width:760px){
+  .mo-top{display:flex;align-items:center;justify-content:space-between;gap:var(--sp2);width:100%;margin-bottom:var(--sp3);padding-right:60px;box-sizing:border-box}
+  .mo-top .mo-home{font:700 1.05rem/1.2 var(--display,inherit);text-transform:uppercase;color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;background:none;border:0;padding:0}
+  .menuov .mo-side{position:sticky;bottom:calc(-1 * max(var(--sp3,24px),env(safe-area-inset-bottom,0px)));background:var(--site);padding:12px 0 max(12px,env(safe-area-inset-bottom,0px));margin-top:auto;width:100%;border-top:1px solid var(--line-2)}
+  .menuov .mo-reach{margin-top:0}
+}
+
 /* 8. Reduced motion: gentler, not zero */
 @media (prefers-reduced-motion:reduce){
   .rvl{opacity:0;translate:none;transition:opacity 200ms ease-out}
@@ -3607,6 +3616,7 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
   <div class="menuov" id="menuov" role="dialog" aria-modal="true" aria-label="Menu" hidden>
     <button class="mo-close" id="menuClose" aria-label="Close menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
     <div class="mo-main">
+      <div class="mo-top"><a href="#home" class="bl mo-home" data-go="home">Home</a><a href="#trips" class="bl btn solid" data-go="trips">Upcoming trips</a></div>
       <nav class="mo-links" aria-label="Main">
         <div class="mo-grp"><a href="#explore" class="bl" data-go="explore">Explore</a><div class="mo-sub"><a href="#trips" class="bl" data-go="trips">Upcoming trips</a><a href="#destinations" class="bl" data-go="destinations">Destinations</a><a href="#experiences" class="bl" data-go="experiences">Experiences</a><a href="#weekends" class="bl" data-go="weekends">Calendar</a><a href="#match" class="bl" data-go="match">Find your travel match</a></div></div>
         <div class="mo-grp"><a href="#create" class="bl" data-go="create">Create</a><div class="mo-sub"><a href="#create-form" class="bl" data-go="create-form">Friends and family</a><a href="#groups" class="bl" data-go="groups">Company, university or school</a><a href="#create" class="bl" data-go="create" data-after="made">Trips we've created</a></div></div>
@@ -3621,7 +3631,7 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
   <main id="view" tabindex="-1"></main>
   <div id="routeLive" class="vh" aria-live="polite"></div>
   <footer class="foot">
-    <div class="foot-hero"><h2>The joy of exploring,<em>together.</em></h2></div>
+    <div class="foot-hero"><h2>The joy of exploring, <em>together.</em></h2></div>
     <div class="foot-main">
       <div class="foot-contact">
         <a class="big" href="tel:+201277113337">+20 127 711 3337</a>
@@ -4061,7 +4071,7 @@ const REQ_LINE='Request to book · we confirm within 24 hours';
 /* Hania, 10 Dec 2026: the spot counts in the data are real, so they show wherever a date has one. Every trip is still a request the team confirms. */
 function depAvail(t,x){const live=!!x&&x.left!=null;if(!live)return {txt:REQ_LINE,cls:'req',btn:'Request to book',full:false};const l=x.left;
   return l===0?{txt:'Fully booked · join the waitlist',cls:'out',btn:'Join waitlist',full:true}:{txt:x.few?'Few spots left':l<=8?`Only ${l} spots left`:`${l} spots left`,cls:x.few||l<=8?'few':'open',btn:'Request to book',full:false}}
-function depState(d){const a=depAvail(d.t,d.x),l=d.x.left,go=l===0||l==null?`data-go="trip-${d.t.id}"`:`data-book="${d.t.id}" data-bdep="${d.t.dates.indexOf(d.x)}"`;return [a.txt,a.full?'Waitlist':'Request to book',go,a.cls]}
+function depState(d){const a=depAvail(d.t,d.x),l=d.x.left,go=l===0?`data-go="trip-${d.t.id}"`:`data-book="${d.t.id}" data-bdep="${d.t.dates.indexOf(d.x)}"`;return [a.txt,a.full?'Waitlist':'Request to book',go,a.cls]}
 function depRow(d){const t=d.t,st=depState(d);return `<button class="dep ${st[3]==='out'?'full':''}" ${st[2]}><span class="dd"><small>${d.wd}</small><b>${d.day}</b><small>${d.mon}</small></span><span class="dph" aria-hidden="true"></span><span class="di"><b>${esc(t.t)}</b><span class="small muted">${sym(t.w,14)} ${destOf(t.dest).n} · ${t.dur===1?'1 day':t.dur+' days'} · ${t.price==null?'price on request':'from '+money(t.price)}</span><span class="mono ds">${st[0]}</span></span><span class="btn sm ${st[1]!=='Full'?'solid':''}">${st[1]}</span></button>`}
 function nextBar(){const d=departures().find(x=>!depAvail(x.t,x.x).full);if(!d)return '';return `<button class="nextbar" ${depState(d)[2]}><span class="mono">Next trip out</span><b>${esc(d.t.t)}</b><span>${d.wd} ${d.day} ${d.mon} · ${depAvail(d.t,d.x).txt}</span><span class="nb-go">Request to book</span></button>`}
 const ENVS={desert:{n:'Desert',line:'Dunes, canyons and long quiet roads.',feel:'Wide open, golden, and quieter than you expect.',dests:['white-desert','fayoum','st-catherine'],trips:['fayoum-day','white-desert','sinai-sunrise','st-catherine']},
@@ -4942,9 +4952,9 @@ V.world=()=>`
   <div class="ostory-r"><h1 class="ostory-q">Hajeela (<span lang="ar" dir="rtl">حجيله</span>) is the Bedouin word for a trip taken for the joy of it: no mission, no fixed destination, just the joy of going together and finding out what's ahead.</h1><p class="ostory-cap">Bedouins call a group of family or friends travelling with a purpose, like work or hunting in the desert, a qabeela (<span lang="ar" dir="rtl">قبيله</span>). When the same group sets off just for the joy of it, it becomes a hajeela.</p>
    <div class="ostory-imgs"><div>${ph('Photo · a hajeela on a dune',460)}</div><div>${ph('Photo · the first trip',460)}<p class="favE-cap">Who you go with matters more than where. Hajeela started with two friends who loved to travel, and now brings more people along. Arrive as strangers, leave with stories.</p></div></div></div></section>
 <section class="sec phil"><div class="stack"><h2>What we care about</h2></div><div class="grid g3">${[['We care','About the people who travel with us, the places we visit and every detail in between. We take care of what matters without taking over.'],["We're curious",'About places, people and cultures, for what they really are. We stay open to wherever the trip leads.'],['We bring people together','The people you meet on a trip can become part of your life. We make room for that, and never force it.']].map((v,k)=>`<div class="box val"><h3>${v[0]}</h3><p class="muted small">${v[1]}</p></div>`).join('')}</div></section>
-<section class="sec"><div class="stack">${N(6,'Our people: founders')}<h2>Friends who love to travel, and the hosts who make it work.</h2></div>
+${DEV?`<section class="sec"><div class="stack">${N(6,'Our people: founders')}<h2>Friends who love to travel, and the hosts who make it work.</h2></div>
 <div class="founders">${[['Mario','Co-founder'],['Hania','Co-founder'],['Nadim','Partner']].map(([n,r],i)=>`<article class="fcard">${ph('Portrait',420)}<div class="fcap"><span class="mono">${r}</span><h3>${n}</h3><div class="fmore"><div class="fmore-in"><p>Placeholder bio: their first trip, the thing they always pack, and the place they'd go back to tomorrow.</p><dl><div><dt>First trip</dt><dd>Placeholder</dd></div><div><dt>Always packs</dt><dd>Placeholder</dd></div></dl></div></div></div></article>`).join('')}</div>
-<div class="grid g4">${['Host','Host','Guide','Host'].map(x=>`<div class="box">${ph('Portrait',90)}<span class="mono muted">${x} · name</span></div>`).join('')}</div></section>
+<div class="grid g4">${['Host','Host','Guide','Host'].map(x=>`<div class="box">${ph('Portrait',90)}<span class="mono muted">${x} · name</span></div>`).join('')}</div></section>`:''}
 <section class="sec"><div class="sec-head"><div class="stack"><h2>From the road</h2></div><div class="row"><a href="#favs" class="bl btn ghost sm" data-go="favs">Hajeela favs</a><a href="#reads" class="bl btn sm" data-go="reads">All stories</a></div></div><div class="grid g3">${READS.slice(4,7).map(readCard).join('')}</div></section>
 ${homeFavs()}
 ${homeJournal()}
@@ -5664,7 +5674,8 @@ function route(){
   if(!document.documentElement.classList.contains('routed')){document.documentElement.classList.add('routed');/* Speed: the loader goes on the first frame after the first view, no minimum time */requestAnimationFrame(()=>{if(window.hoshiLoad)hoshiLoad.now()});{const l=view.querySelector('img[data-lcp]');if(l&&!l.complete){l.addEventListener('load',phOpen,{once:true});l.addEventListener('error',phOpen,{once:true});setTimeout(phOpen,2500)}else phOpen()}}
   document.title=pageTitle(h,base,arg);
   /* U-NAV1: the header button is 'Upcoming trips', or 'Request to book' on a trip page. Get the app lives in the menu and footer. */
-  {const c=$('#navCta'),t=base==='trip'&&byId(arg);if(c){if(t){c.textContent='Request to book';c.removeAttribute('data-go');c.dataset.book=t.id}else{c.textContent='Upcoming trips';delete c.dataset.book;c.dataset.go='trips'}}}
+  /* 11 Dec 2026: one Request to book at a time, so the header button stays 'Upcoming trips' on trip pages too */
+  {const c=$('#navCta');if(c){c.textContent='Upcoming trips';delete c.dataset.book;c.dataset.go='trips';c.setAttribute('href','#trips')}}
   $('#nextbar').innerHTML='';
   const cur=NAVMAP[(h==='create-form'||h==='create-team')?'create':base];
   document.querySelectorAll('.mo-links button,.mo-links a.bl').forEach(b=>b.classList.toggle('cur',b.dataset.go===cur));
