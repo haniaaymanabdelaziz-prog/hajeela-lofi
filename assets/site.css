@@ -3546,3 +3546,6 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
  .menuov .mo-links{gap:24px!important}
  .menuov .mo-links .mo-sub :is(button,a:where(.bl)){min-height:44px!important}/* 11 Dec 2026 (Hania): 44px for thumbs on phones; desktop keeps 30px */
 }
+
+/* 12 Dec 2026 (Hania): on phones the hero buttons stack, quiz first, both full width */
+@media (max-width:700px){.hero-copy .row{flex-direction:column;align-items:stretch;gap:10px}.hero-copy .row>.btn{width:100%;justify-content:center}}
