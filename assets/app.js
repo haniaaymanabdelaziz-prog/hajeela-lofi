@@ -566,7 +566,7 @@ function heroCopy(){
   const i=ORDER.indexOf(w)+1;
   return `<h1>${HEAD[w][1]}</h1>
     <p class="lead">${HEROLINE[w]}</p>
-    <div class="row"><a href="#trips-${w}" class="bl btn solid" data-go="trips-${w}">See ${WORLDS[w].name} trips</a></div>`;/* 11 Dec 2026 (Hania): one quiz entry on the hero, the sticker */
+    <div class="row"><button type="button" class="bl btn solid" data-hqenter="${w}">Play the ${WORLDS[w].name} quiz</button><a href="#trips-${w}" class="bl btn" data-go="trips-${w}">See ${WORLDS[w].name} trips</a></div>`;/* 12 Dec 2026 (Hania): the quiz gets a real button (solid), trips become secondary; the sticker stays clickable as a bonus */
 }
 function heroCap(){return ''}
 function worldPanel(){return '<span id="worldPanel" hidden></span>';
