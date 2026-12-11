@@ -1187,7 +1187,7 @@ table.t th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-tr
 @media (max-width:640px){:root{--edge:16px;--gut:16px;--sp5:40px}}
 .chooser{display:flex;gap:0;max-width:640px;margin:-28px auto 0;position:relative;z-index:3;padding:4px;border:1px solid var(--line-2);border-radius:999px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);background:var(--site);box-shadow:0 6px 24px rgba(0,0,0,.12)}
 .chooser :is(button,a:where(.bl)),.chooser :is(button,a:where(.bl)):last-child{flex:1;grid-template-columns:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border:0;border-radius:999px}
-.chooser :is(button,a:where(.bl)) h3{font-size:.92rem;font-weight:700}.chooser :is(button,a:where(.bl)) .wsym{width:22px;height:22px}.chooser .sub{display:none}
+.chooser :is(button,a:where(.bl)) :is(h3,.mlab){font-size:.92rem;font-weight:700}.chooser :is(button,a:where(.bl)) .wsym{width:22px;height:22px}.chooser .sub{display:none}
 .chooser-hint{margin-top:var(--sp2)}
 @media (max-width:560px){.chooser{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r-l);margin-inline:var(--sp2)}.chooser :is(button,a:where(.bl)):nth-child(-n+2){border-bottom:0}.chooser :is(button,a:where(.bl)):nth-child(2){border-right:0}}
 /* footer */
@@ -1211,7 +1211,7 @@ table.t th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-tr
 @media (hover:hover) and (pointer:fine){
 .ls:hover .ls-img .ph{transform:scale(1.05);transition:transform 400ms var(--ease-o)}
 }
-.ls::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.25) 55%,rgba(0,0,0,0) 80%);pointer-events:none}
+.ls::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.86) 0%,rgba(0,0,0,.72) 45%,rgba(0,0,0,.4) 66%,rgba(0,0,0,0) 86%);pointer-events:none}
 .ls>*:not(.ls-img){position:relative;z-index:2;margin-inline:var(--sp2)}
 .ls>.ls-act{margin-bottom:var(--sp2)}
 .ls-date{z-index:2}
@@ -1454,7 +1454,7 @@ table.t th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-tr
 .chooser :is(button,a:where(.bl)),.chooser :is(button,a:where(.bl)):last-child{border-radius:0;min-height:56px;border:0;border-right:1px solid var(--line-2);justify-content:flex-start;padding:0 var(--sp2)}
 .chooser :is(button,a:where(.bl)):first-child{border-left:1px solid var(--line-2)}
 .chooser :is(button,a:where(.bl)).on{background:var(--ink);color:var(--site)}
-.chooser :is(button,a:where(.bl)) h3{font-size:.95rem;font-weight:700}
+.chooser :is(button,a:where(.bl)) :is(h3,.mlab){font-size:.95rem;font-weight:700}
 .wsw-wrap{padding:0 var(--edge);background:var(--site)}
 .wsw{max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none}
 .wsw .ind{top:0;bottom:0;left:0;width:calc(100%/5);border-radius:0}
@@ -1469,7 +1469,7 @@ table.t th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-tr
 .chooser :is(button,a:where(.bl)):hover{background:var(--soft)}
 }
 .chooser :is(button,a:where(.bl)).on{background:var(--ink);color:var(--site)}
-.chooser :is(button,a:where(.bl)) h3{font-size:.85rem;font-weight:700}
+.chooser :is(button,a:where(.bl)) :is(h3,.mlab){font-size:.85rem;font-weight:700}
 .wsw-wrap{padding:var(--sp2) var(--edge);background:none;border-bottom:0;display:flex;justify-content:center}
 .wsw{display:flex;width:max-content;max-width:100%;padding:5px;gap:2px;border:1px solid var(--line-2);border-radius:var(--r-l);background:var(--site)}
 .wsw .ind{top:5px;bottom:5px;left:0;width:var(--iw,0);transform:translateX(var(--ix,0));border-radius:var(--r-m)}.wsw.anim .ind{transition:transform 300ms var(--ease-io)}
@@ -1598,7 +1598,7 @@ table.t th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-tr
 @media (max-width:640px){.navpill .np-app,.navpill .np-div{display:none}.nav{gap:var(--sp1)}}
 .chooser,.wsw{background:#482813;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid #482813;border-radius:999px;padding:6px;gap:0;box-shadow:none;color:#f2f2f2;--ink:#f2f2f2;--site:transparent;--soft:rgba(255,255,255,.1)}
 .chooser :is(button,a:where(.bl)),.chooser :is(button,a:where(.bl)):last-child,.chooser :is(button,a:where(.bl)):first-child,.wsw :is(button,a:where(.bl)){font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#f2f2f2;border-radius:999px!important;min-height:40px;padding:0 var(--sp3);background:none}
-.chooser :is(button,a:where(.bl)) h3,.wsw :is(button,a:where(.bl)) b{font-family:var(--mono);font-size:.74rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+.chooser :is(button,a:where(.bl)) :is(h3,.mlab),.wsw :is(button,a:where(.bl)) b{font-family:var(--mono);font-size:.74rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
 
 .chooser :is(button,a:where(.bl)){position:relative}
 @media (hover:hover) and (pointer:fine){
@@ -1828,7 +1828,7 @@ h3,body h3{font-size:var(--fs-3)!important;font-weight:700!important;letter-spac
 h4,body h4{font-size:var(--fs-4)!important;font-weight:700!important;letter-spacing:0!important;line-height:1.3!important}
 body .to-copy h2,body .foot-hero h2{font-size:var(--fs-display)!important;font-weight:700!important;letter-spacing:-.04em!important;line-height:1!important}
 body h1.pg.mq{font-size:1.05rem!important;font-weight:400!important;letter-spacing:0!important;line-height:1.4!important;color:var(--ink-2)}
-body .chooser :is(button,a:where(.bl)) h3{font-size:.85rem!important;font-weight:700!important;letter-spacing:0!important}
+body .chooser :is(button,a:where(.bl)) :is(h3,.mlab){font-size:.85rem!important;font-weight:700!important;letter-spacing:0!important}
 body .memed-head h2{font-size:var(--fs-1)!important}
 
 /* upcoming trips: inside the page grid, even gaps, still widen on hover */
@@ -3039,9 +3039,9 @@ body{font-weight:400}
 /* Category icons + colours in the lo-fi (6 Dec 2026) */
 .wsym-b circle{stroke:none!important}
 .wico{display:inline-block;vertical-align:-.15em;margin-right:.4em;flex:none}
-#moodpick :is(button,a:where(.bl)) h3{display:inline-flex;align-items:center}
+#moodpick :is(button,a:where(.bl)) :is(h3,.mlab){display:inline-flex;align-items:center}
 #moodpick :is(button,a:where(.bl)).on{background:var(--wc)!important;color:#482813!important}
-#moodpick :is(button,a:where(.bl)).on h3{color:#482813!important}
+#moodpick :is(button,a:where(.bl)).on :is(h3,.mlab){color:#482813!important}
 .dfil :is(button,a:where(.bl))[data-fw]{display:inline-flex;align-items:center}
 .dfil :is(button,a:where(.bl))[data-fw].on{background:var(--wc)!important;color:#482813!important}
 
@@ -3150,8 +3150,8 @@ html:not(.over-hero) .nav{background:rgba(244,244,234,.96)!important;border-bott
 .ls i{background:#ebebdc!important}
 .ls h3,.ls .ls-meta,.ls .tlink,.ls a:not(:where(.bl)),.ls :is(button,a:where(.bl)):not(.btn){color:#ebebdc!important}
 
-#moodpick :is(button,a:where(.bl)),#moodpick :is(button,a:where(.bl)) h3,#moodpick :is(button,a:where(.bl)) .wico{color:#ebebdc!important}
-#moodpick :is(button,a:where(.bl)).on,#moodpick :is(button,a:where(.bl)).on h3,#moodpick :is(button,a:where(.bl)).on .wico{color:#482813!important}
+#moodpick :is(button,a:where(.bl)),#moodpick :is(button,a:where(.bl)) :is(h3,.mlab),#moodpick :is(button,a:where(.bl)) .wico{color:#ebebdc!important}
+#moodpick :is(button,a:where(.bl)).on,#moodpick :is(button,a:where(.bl)).on :is(h3,.mlab),#moodpick :is(button,a:where(.bl)).on .wico{color:#482813!important}
 
 .to-copy h2,.ls .tlink,.ls :is(button,a:where(.bl)).tlink,#upcoming .ls :is(button,a:where(.bl)):not(.solid){color:#ebebdc!important}
 
@@ -3168,7 +3168,7 @@ html:not(.over-hero) .nav{background:rgba(244,244,234,.96)!important;border-bott
   .moodwrap{padding-inline:12px}
   #moodpick{gap:2px!important;max-width:100%;overflow:hidden}
   #moodpick :is(button,a:where(.bl)){padding:8px 10px!important;min-height:40px}
-  #moodpick :is(button,a:where(.bl)) h3{font-size:12px!important;letter-spacing:0}
+  #moodpick :is(button,a:where(.bl)) :is(h3,.mlab){font-size:12px!important;letter-spacing:0}
   #moodpick .wico{height:14px!important;margin-right:4px}
   .hq-enter{left:16px!important;right:16px!important;max-width:none!important}
   .hq-e1{font-size:20px!important}
@@ -3190,7 +3190,7 @@ html:not(.over-hero) .nav{background:rgba(244,244,234,.96)!important;border-bott
 }
 @media (max-width:380px){
   #moodpick :is(button,a:where(.bl)){padding:8px 7px!important}
-  #moodpick :is(button,a:where(.bl)) h3{font-size:11px!important}
+  #moodpick :is(button,a:where(.bl)) :is(h3,.mlab){font-size:12px!important}
   .hq-e2{font-size:12px}
 }
 /* board: marshmallow clip added (10 Dec 2026) */
@@ -3423,6 +3423,28 @@ a.bl.xback{display:flex;align-items:center;gap:.3em}
 .skip{position:fixed;left:12px;top:12px;z-index:10001;background:#482813;color:#ebebdc;padding:12px 18px;border-radius:999px;font:600 15px/1.2 var(--body,inherit);text-decoration:none;transform:translateY(-200%);transition:transform 150ms var(--ease-o)}
 .skip:focus,.skip:focus-visible{transform:none;outline:3px solid #ebebdc;outline-offset:2px}
 #view:focus{outline:none}
+
+/* Upcoming trips page grid (11 Dec 2026): 3 a row from 1001px, 4 from 1280px, 2 on tablets, 1 on phones */
+#results .lsgrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));height:auto!important;gap:var(--sp2)}
+#results .lsgrid>.ls{min-height:440px}
+@media (min-width:1280px){#results .lsgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:1000px){#results .lsgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){#results .lsgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* Booking consent (11 Dec 2026): a 22px box beside its label, the whole row clickable and 44px tall */
+.bk-consent label.row{display:flex!important;flex-wrap:nowrap;align-items:center;gap:12px;min-height:44px;cursor:pointer;text-align:left}
+.bk-consent input[type=checkbox]{flex:none;width:22px!important;height:22px!important;min-height:0!important;margin:0;padding:0;accent-color:#482813}
+
+/* Readable sizes (11 Dec 2026): body text 16px, nothing people read under 12px */
+body{font-size:16px}
+.navpill .np-app,.scrollcue span,.ls-date small,.ls-tag,.ls-av,.legal .mono,.tx-page dt,.tx-page .mono,.pin span,.maplegend span,.maplegend .lgt,.tcard-tag,
+.fcap .mono,.jc-cat,.jc-min,.calpill small,.calgrid .dow,.ct em,#view p.mono.muted,#view span.mono.muted,.arrow span,.moodwrap .chooser button :is(h3,.mlab),body .moodwrap .chooser button :is(h3,.mlab){font-size:max(12px,1em)!important}
+.ls-date small,.ls-av,.ls-tag,.calgrid .dow,.ct em,.moodwrap .chooser button :is(h3,.mlab),#view dt{font-size:12px!important}
+.ct em{white-space:normal;overflow-wrap:anywhere}
+
+/* Phone booking bar never covers the footer, and clears the home indicator (11 Dec 2026) */
+.tx-mbar{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+@media (max-width:1100px){body:has(.tx-mbar) .foot{padding-bottom:calc(var(--sp5,64px) + 72px + env(safe-area-inset-bottom,0px))!important}}
 
 /* 8. Reduced motion: gentler, not zero */
 @media (prefers-reduced-motion:reduce){
@@ -4012,7 +4034,12 @@ function featDeps(list){const ids=new Set(list.map(t=>t.id)),all=departures().fi
   const hand=FEAT.map(f=>all.find(d=>d.t.id===f[0]&&d.x.iso===f[1])).filter(Boolean);if(hand.length)return hand;
   const seen=new Set();return all.filter(d=>!seen.has(d.t.id)&&seen.add(d.t.id)).slice(0,4)}
 /* Only the trips that are really open: the same four as the homepage (Hania, 8 Dec 2026) */
-function upRows(list){const ds=featDeps(list);if(state.tsort==='price')ds.sort((x,y)=>(x.t.price??1e12)-(y.t.price??1e12));return ds.length?`<div class="lsgrid">${ds.map(lsCard).join('')}</div>`:''}
+/* Upcoming trips page (11 Dec 2026): Hania's featured departures first, then every other trip's next departure,
+   soonest first, so "All trips" really lists all of them and the count matches the cards */
+function listDeps(list){const hand=featDeps(list),ids=new Set(hand.map(d=>d.t.id)),seen=new Set();
+  const rest=departures().filter(d=>list.some(t=>t.id===d.t.id)&&!ids.has(d.t.id)&&!seen.has(d.t.id)&&seen.add(d.t.id));
+  return hand.concat(rest.sort((a,b)=>(a.k||9e9)-(b.k||9e9)))}
+function upRows(list){const ds=listDeps(list);if(state.tsort==='price')ds.sort((x,y)=>(x.t.price??1e12)-(y.t.price??1e12));return ds.length?`<div class="lsgrid">${ds.map(lsCard).join('')}</div>`:''}
 function tripRows(list,per,keep){per=per||4;let ds=list.map(t=>departures().find(d=>d.t.id===t.id)||{t,wd:'',day:'',mon:'',x:{left:0},k:0});if(!keep)ds=ds.sort((a,b)=>(a.k||9e9)-(b.k||9e9));const rows=[];for(let i=0;i<ds.length;i+=per)rows.push(ds.slice(i,i+per));return rows.map(r=>`<div class="lsgrid">${r.map(lsCard).join('')}</div>`).join('')}
 function pcard(o){const T=o.go?'a':'button';return `<${T} ${o.go?`href="#${o.go}" `:''}class="${o.go?'bl ':''}tcard pcard ${o.cls||''}" ${o.go?`data-go="${o.go}"`:''} ${o.attrs||''} aria-label="${esc(o.title)}"><div class="tcard-img">${ph(o.img,260)}${o.tag?`<span class="tcard-tag">${o.tag}</span>`:''}${o.cta?`<span class="tc-cta">${/soon/i.test(o.cta)?o.cta:'Explore '+ARW('ne')}</span>`:''}</div><div class="tc-row"><h3>${o.title}</h3>${o.pills&&o.pills.length?`<span class="tc-pills">${o.pills.map(x=>`<span>${x}</span>`).join('')}</span>`:''}</div>${o.desc?`<p class="muted small" style="margin:0">${o.desc}</p>`:''}</${T}>`}
 const depOf=t=>departures().find(d=>d.t.id===t.id)||{t,wd:'',day:'',mon:'',x:{left:0},k:0};
@@ -4171,7 +4198,7 @@ const ls=featDeps(TRIPS).slice(0,4);return `
   
   </div>
   
-  <div class="moodwrap"><span class="pill-lab">Pick a mood</span><div class="chooser" id="moodpick" role="group" aria-label="Pick a mood">${ORDER.map(w=>`<button data-pick="${w}" class="${state.world===w?'on':''}" aria-pressed="${state.world===w}" style="--wc:var(--c-${w})"><h3>${wicon(w,18)}${WORLDS[w].name}</h3></button>`).join('')}</div></div>
+  <div class="moodwrap"><span class="pill-lab">Pick a mood</span><div class="chooser" id="moodpick" role="group" aria-label="Pick a mood">${ORDER.map(w=>`<button data-pick="${w}" class="${state.world===w?'on':''}" aria-pressed="${state.world===w}" style="--wc:var(--c-${w})"><span class="mlab">${wicon(w,18)}${WORLDS[w].name}</span></button>`).join('')}</div></div>
 </section>
 
 <section class="takeover" id="takeover" aria-label="Upcoming trips"><div class="to-stick"><div class="to-img">${ph('Photo · the convoy heading into the dunes',100,'img/trips/fayoum-day/dune-ridge.webp')}<div class="to-copy"><h2>Upcoming trips</h2></div></div></div></section>
@@ -4540,8 +4567,8 @@ V.trips=(pre)=>{
   <div class="tl-refine ${state.tlOpen?'open':''}"><button class="tl-rb" data-trefine="1" aria-expanded="${!!state.tlOpen}"><b>Refine your search</b><span class="muted">When · Duration · Activity · Budget</span></button>${state.tlOpen?`<div class="filters tl-filters">${sentence(false)}</div>`:''}</div>
 </section>
 <section class="sec" id="results">
-  <div class="row between tl-count"><span class="muted">${featDeps(list).length} trip${featDeps(list).length===1?'':'s'} leaving soon${active.length?' · '+active.join(' · '):''}${active.length&&featDeps(list).length?' <button class="btn ghost sm" data-clearf="1">Clear all</button>':''}</span><label class="tl-sort"><span>Sort:</span><select id="tsort" aria-label="Sort trips"><option value="soon" ${sort==='soon'?'selected':''}>Soonest first</option><option value="price" ${sort==='price'?'selected':''}>Price, low to high</option></select></label></div>
-  ${featDeps(list).length?`<div class="upc">${upRows(sort==='soon'?list:list)}</div>`:noResults(active)}
+  <div class="row between tl-count"><span class="muted">${listDeps(list).length} trip${listDeps(list).length===1?'':'s'} leaving soon${active.length?' · '+active.join(' · '):''}${active.length&&listDeps(list).length?' <button class="btn ghost sm" data-clearf="1">Clear all</button>':''}</span><label class="tl-sort"><span>Sort:</span><select id="tsort" aria-label="Sort trips"><option value="soon" ${sort==='soon'?'selected':''}>Soonest first</option><option value="price" ${sort==='price'?'selected':''}>Price, low to high</option></select></label></div>
+  ${listDeps(list).length?`<div class="upc">${upRows(sort==='soon'?list:list)}</div>`:noResults(active)}
 </section>`;
 };
 
@@ -4690,8 +4717,8 @@ V.book=(id)=>{
     body=`<header class="bk-q"><h2>Check it, then send your request.</h2><p class="muted">This is a request, not a confirmed booking. We'll check availability, get back to you and arrange payment with you directly. Nothing is paid on the website.</p></header>
     <div class="bk-review">${row('Departure',t.dates[b.dep].d+' · '+b.n+' traveller'+(b.n>1?'s':''),1)}${row('Lead traveller',esc(nm(0))+(fv.le?' · '+esc(fv.le):''),2)}${b.n>1?row('Travelling with',Array.from({length:b.n-1},(_,k)=>{const i=k+1,x=[fv['tn'+i]?esc(fv['tn'+i]):'Traveller '+(i+1)+' <span class="muted">(details later)</span>',fv['tp'+i]&&esc(fv['tp'+i]),fv['ta'+i]&&esc(fv['ta'+i])].filter(Boolean);return x.join(' · ')}).join('<br>'),2):''}${row('Pickup',esc(pickupText(fv)),3)}${row('Dietary needs',(()=>{const all=[...new Set(Object.values(b.diet||{}).flat().filter(x=>x!=='No restrictions'))];return all.length?esc(all.join(', ')):'None noted'})(),3)}</div>
     <div class="field"><label for="bnote">Anything else we should know? (optional)</label><textarea id="bnote" rows="3" placeholder="A birthday on the trip, a quiz reward, a question for us…"></textarea></div>
-    <details class="bk-why" open><summary>Cancellation policy</summary><p class="muted small">Free date change up to 7 days before. Cancel more than 14 days before for a full refund, less the deposit. Within 14 days, no refund, but you can pass your place to a friend. (Placeholder.) <a href="#help" class="bl btn ghost sm" data-go="help">Read the full terms</a></p></details>
-    <div class="field"><label class="row small"><input type="checkbox" id="terms" ${b.terms?'checked':''} ${er.terms?'aria-invalid="true"':''}> I understand this is a request. Hajeela will confirm availability and arrange payment with me.</label>${fe('terms')}</div>
+    <details class="bk-why" open><summary>Cancellation policy</summary><p class="muted small">Free date change up to 7 days before. Cancel more than 14 days before for a full refund, less the deposit. Within 14 days, no refund, but you can pass your place to a friend. (Placeholder.) <a href="#terms" class="bl btn ghost sm" target="_blank" rel="noopener">Read the full terms<span class="vh"> (opens in a new tab)</span></a></p></details>
+    <div class="field bk-consent"><label class="row small"><input type="checkbox" id="terms" name="terms" aria-required="true" ${b.terms?'checked':''} ${er.terms?'aria-invalid="true"':''}> I understand this is a request. Hajeela will confirm availability and arrange payment with me.</label>${fe('terms')}</div>
     ${b.sendErr?reqFail():''}`;
   }
   if(b.step===5){
