@@ -3545,6 +3545,20 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
   .ls .xp{transition:none}
   .tprog i,.progress i,.pk-bar i{transition:none}
 }
+
+/* Menu spacing (11 Dec 2026, Hania): one clear rhythm. Headings close to their links, a steady gap between groups,
+   links tighter than before, and no empty contact strip now that WhatsApp and Call are out of the menu. */
+.menuov .mo-links{gap:28px!important}
+.menuov .mo-sub{gap:0!important;padding-top:6px!important}
+.menuov .mo-links .mo-sub :is(button,a:where(.bl)){min-height:38px;padding:0!important}
+.menuov .mo-side:has(#curWrap:empty){display:none}
+@media (max-width:640px){
+ .menuov{justify-content:flex-start!important;padding-top:88px!important}
+ .menuov .mo-main{margin-top:0!important;margin-bottom:auto!important}
+ .mo-top{margin-bottom:28px}
+ .menuov .mo-links{gap:24px!important}
+ .menuov .mo-links .mo-sub :is(button,a:where(.bl)){min-height:40px}
+}
 </style>
 </head>
 <body>
@@ -3635,7 +3649,7 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
       <div class="mo-top"><a href="#home" class="bl mo-home" data-go="home">Home</a><a href="#trips" class="bl btn solid" data-go="trips">Upcoming trips</a></div>
       <nav class="mo-links" aria-label="Main">
         <div class="mo-grp"><a href="#explore" class="bl" data-go="explore">Explore</a><div class="mo-sub"><a href="#trips" class="bl" data-go="trips">Upcoming trips</a><a href="#weekends" class="bl" data-go="weekends">Calendar</a></div></div>
-        <div class="mo-grp"><a href="#create" class="bl" data-go="create">Create</a><div class="mo-sub"><a href="#create-form" class="bl" data-go="create-form">Friends and family</a></div></div>
+        <div class="mo-grp"><a href="#create" class="bl" data-go="create">Create</a><div class="mo-sub"><a href="#create-form" class="bl" data-go="create-form">Friends and family</a><a href="#groups" class="bl" data-go="groups">Company, university or school</a></div></div>
         <div class="mo-grp"><a href="#world" class="bl" data-go="world">Our World</a><div class="mo-sub"><a href="#world" class="bl" data-go="world">About Hajeela</a></div></div>
       </nav>
       <div class="mo-side"><span id="curWrap"></span>
