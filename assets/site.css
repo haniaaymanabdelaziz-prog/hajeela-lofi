@@ -3688,3 +3688,5 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
   .memed .k-11{left:0!important;right:auto!important;top:792px!important;bottom:auto!important;--sw:74px!important;--sr:-7deg}
   .memed .k-9 {left:auto!important;right:1%!important;top:968px!important;bottom:auto!important;--sw:74px!important;--sr:7deg}
 }
+/* 12 Dec 2026 (Hania): Snow patrol sits on the right of the snow photo */
+@media (max-width:700px){.memed .k-11{left:calc(48% - 44px)!important;right:auto!important;top:800px!important}}
