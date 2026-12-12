@@ -1673,7 +1673,7 @@ const ART={'hajeela-5':{w:'sand',b:[['intro','Hajeela turned 5, so we did what w
   ['gal',[['/img/journal/hajeela-5/hajeela-is-5-cup.webp','Hajeela is 5'],['/img/journal/hajeela-5/sunglasses-selfie.webp','Golden hour selfies'],['/img/journal/hajeela-5/hajeela-on-a-dune.webp','Five friends, five years']]],
   ['sec','02','Welcome, Nadim','The same day, we welcomed Nadim to the Hajeela team. He made pizza for everyone, right there in the wadi, and nobody has stopped talking about it since.'],
   ['img','Pizza after dark','/img/journal/hajeela-5/pizza-after-dark.webp'],
-  ['gal',[['/img/journal/hajeela-5/team-at-golden-hour.webp','The team'],['/img/journal/hajeela-5/the-hug.webp','Happy day'],['/img/journal/hajeela-5/three-friends.webp','Under the cliff'],['/img/journal/hajeela-5/from-the-ridge.webp','The view from the ridge'],['/img/journal/hajeela-5/team-by-the-frame.webp','By the frame'],['/img/journal/hajeela-5/the-whole-wadi.webp','The wadi']]],
+  ['gal',[['/img/journal/hajeela-5/team-at-golden-hour.webp','The team'],['/img/journal/hajeela-5/the-hug.webp','Happy day'],['/img/journal/hajeela-5/three-friends.webp','Under the cliff'],['/img/journal/hajeela-5/from-the-ridge.webp','The view from the ridge'],['/img/journal/hajeela-5/the-whole-wadi.webp','The wadi']]],
   ['hj','Here\'s to the next five years of going together. Come find your next day out with us.','sand']]},
  'pack-boat':{w:'sea',b:[['intro',"A weekend on a boat is mostly sun, salt and not much space. Pack light, pack smart, and leave the rest on shore."],
   ['sec','01','Pack for the water, not the deck',"Everything you bring will get wet at some point. Soft bags, quick-dry layers and one dry set for the evening beat a big suitcase every time."],
