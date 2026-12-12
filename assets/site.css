@@ -3759,3 +3759,13 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
 @media (max-width:900px){.nye-top{grid-template-columns:1fr}.nye-steps{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.nye-steps{grid-template-columns:1fr}}
 .nye .btn,.nye-ar .btn{border-radius:999px}
+
+/* 12 Dec 2026 12:36 (Hania): 5% sticker a little more to the left on phones (touches the stamp's edge, not its words); stamp moves more and has a slightly deeper shadow so it reads as clickable. Smooth timing unchanged. */
+@media (max-width:700px){.hq-win{right:130px}}
+@media (max-width:600px){.hq-win{right:122px}}
+@media (max-width:400px){.hq-win{right:112px}}
+@media (max-width:370px){.hq-win{right:98px}}
+.hq-float{filter:drop-shadow(0 16px 18px rgba(40,20,5,.44))}
+@keyframes hqBob{from{translate:0 3px}to{translate:0 -18px}}
+@keyframes hqSway{from{rotate:-4deg}to{rotate:4deg}}
+@keyframes hqBreathe{0%,100%{scale:1}50%{scale:1.065}}
