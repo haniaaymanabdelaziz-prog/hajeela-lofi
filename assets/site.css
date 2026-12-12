@@ -3638,3 +3638,21 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
 .bud-in span{font:600 .85rem var(--body);color:var(--ink-2)}
 .bud-in:focus-within{outline:2px solid var(--focus);outline-offset:2px}
 .cv-more .field .seg{align-self:start;align-items:center}.cv-more .field .seg .chip{height:auto}
+
+/* 12 Dec 2026 (Hania): shorter footer on phones. Link lists fold into + rows (like the FAQs); contact block tighter */
+@media (max-width:700px){
+  .foot-main{grid-template-columns:1fr!important;gap:0!important}
+  .foot-contact{gap:6px!important;margin-bottom:22px}
+  .foot-contact a:not(:where(.bl)).big{font-size:1.25rem!important;min-height:40px;display:inline-flex;align-items:center}
+  .foot .social{margin:4px 0 6px;gap:6px}
+  .foot .legal{gap:14px;flex-wrap:wrap}
+  #frame .foot-col,.foot-col{display:block;border-top:1px solid var(--line-2);padding:0}
+  .foot-col:last-child{border-bottom:1px solid var(--line-2)}
+  .foot-col .fh{display:flex!important;justify-content:space-between;align-items:center;min-height:52px;margin:0!important;cursor:pointer;color:var(--ink)!important;font-weight:600}
+  .foot-col .fh::after{content:"+";font:400 1.3rem/1 var(--body);letter-spacing:0}
+  .foot-col.open .fh::after{content:"–"}
+  .foot-col>:not(.fh){display:none!important}
+  .foot-col.open>:not(.fh){display:flex!important;min-height:40px;align-items:center}
+  .foot-col.open{padding-bottom:10px}
+}
+@media (max-width:700px){.foot-contact a:not(:where(.bl)).big{padding:4px 0!important}}
