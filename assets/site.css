@@ -3630,3 +3630,5 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
 }
 #hqEnter.hq-enter:active{transform:rotate(-2deg) scale(.97)!important}
 @media (prefers-reduced-motion:reduce){.hq-float{animation:none}}
+/* 12 Dec 2026 (Hania): Star collector a little lower on the pottery photo */
+@media (min-width:701px){.memed .k-1{top:88%}}
