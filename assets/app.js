@@ -2555,3 +2555,9 @@ document.addEventListener('submit',async e=>{const f=e.target.closest('[data-soo
 (function(){function setup(){document.querySelectorAll('.foot-col').forEach(function(c){var h=c.querySelector('.fh');if(!h||h.dataset.fold)return;h.dataset.fold=1;h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','false');
   var t=function(){var o=c.classList.toggle('open');h.setAttribute('aria-expanded',o?'true':'false')};h.addEventListener('click',t);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})})}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();new MutationObserver(setup).observe(document.body,{childList:true,subtree:false})})();
+
+/* 12 Dec 2026 (Hania): three stickers on the right of the footer's contact block (phones); decoration only */
+(()=>{const fc=document.querySelector('.foot-contact');if(!fc||fc.querySelector('.foot-stk'))return;
+  const s=document.createElement('span');s.className='foot-stk';s.setAttribute('aria-hidden','true');
+  s.innerHTML=['see-you-out-there','mentally-on-a-trip','go-where-it-goes'].map((n,i)=>`<img class="fs fs-${i+1}" src="/img/stickers/svg/${n}.svg" alt="" loading="lazy" decoding="async">`).join('');
+  fc.appendChild(s)})();
