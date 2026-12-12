@@ -3738,9 +3738,10 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
   html body #hqEnter.ens-summit{width:184px!important;min-width:184px!important;max-width:none!important;padding:12px 38px!important}
   .hq-float:has(.ens-summit) .hq-win{right:166px!important;bottom:206px!important}
 /* 12 Dec 2026 (Hania): trip cards are light at rest and darken on hover, so the text stands out when you point at a card. */
+/* Hania 04:09: on hover the old, darker shade fades back in (same gradient as before 12 Dec); at rest cards stay light */
 @media (hover:hover) and (pointer:fine){
-  .ls .ls-img .ph{transition:filter .3s var(--ease-o,ease)}
-  .ls:hover .ls-img .ph,.ls:focus-within .ls-img .ph{filter:brightness(.62)}
+  .ls::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:linear-gradient(to top,rgba(0,0,0,.86) 0%,rgba(0,0,0,.72) 45%,rgba(0,0,0,.4) 66%,rgba(0,0,0,0) 86%);opacity:0;transition:opacity .3s var(--ease-o,ease)}
+  .ls:hover::before,.ls:focus-within::before{opacity:1}
 }
 /* 12 Dec 2026: a four-photo journal gallery sits two by two */
 @media (min-width:701px){.art-gal:has(>figure:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
