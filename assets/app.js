@@ -1759,7 +1759,7 @@ V.app=()=>`<section class="as">
     <p class="as-ok" id="soonOk" hidden>Thanks. We'll email you the day it's out.</p>
     <div id="soonFail"></div>
     <p class="as-alt">Until then, book on the site or message us on WhatsApp: <a href="https://wa.me/201277113337">+20 127 711 3337</a></p>
-    <div class="row"><a href="#trips" class="bl btn" data-go="trips">See upcoming trips</a><a href="#app-preview" class="bl btn ghost" data-go="app-preview">What the app will do</a></div>
+    <div class="row"><a href="#trips" class="bl btn" data-go="trips">See upcoming trips</a></div>
   </div>
 </section>`;
 V['app-preview']=()=>{const mock=(t,c)=>`<div class="mock ${c||''}" aria-hidden="true"><i class="notch"></i>${ph(t,200)}<div class="lines"><i></i><i style="width:70%"></i></div></div>`;
