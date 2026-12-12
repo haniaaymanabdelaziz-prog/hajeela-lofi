@@ -3720,3 +3720,9 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
   .foot .legal{padding-top:14px!important}
 }
 @media (min-width:701px) and (hover:hover){.foot-col :is(button,a:where(.bl)){min-height:30px!important;padding:3px 0!important}.foot-col .fh{margin-bottom:6px!important}}
+
+/* 12 Dec 2026 (Hania): lighter shade on trip cards. The shade stays low, behind the title and buttons only; a soft text shadow keeps white text readable on bright photos. */
+.ls::after{background:linear-gradient(to top,rgba(0,0,0,.66) 0%,rgba(0,0,0,.46) 24%,rgba(0,0,0,.16) 42%,rgba(0,0,0,0) 58%)}
+.ls h3,.ls .ls-t,.ls .ls-av,.ls .ls-meta{text-shadow:0 1px 12px rgba(0,0,0,.35)}
+@media (max-width:700px){.ls::after{background:linear-gradient(to top,rgba(0,0,0,.66) 0%,rgba(0,0,0,.5) 30%,rgba(0,0,0,.22) 52%,rgba(0,0,0,0) 70%)}}
+.ls .tcard-moment{text-shadow:0 1px 12px rgba(0,0,0,.35)}
