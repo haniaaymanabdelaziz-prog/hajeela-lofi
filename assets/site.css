@@ -3614,3 +3614,19 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
 .legal-faq details.faq p{margin-top:10px;color:var(--ink-2)}
 .legal-faq details.faq p+p{margin-top:8px}
 .legal-faq details.faq summary .legal-h{font:600 clamp(1rem,1.4vw,1.15rem)/1.35 var(--body)!important;text-transform:none!important;letter-spacing:0!important;margin:0}
+
+/* 12 Dec 2026 (Hania): the quiz stamp floats with a soft shadow so it reads as tappable.
+   The wrapper carries the shadow, because the stamp's own mask would clip it. */
+.hq-float{position:absolute;inset:0;pointer-events:none;z-index:3;animation:hqFloat 3.2s ease-in-out 1.2s infinite;filter:drop-shadow(0 8px 10px rgba(40,20,5,.4))}
+.hq-float #hqEnter{pointer-events:auto;filter:none!important}
+@keyframes hqFloat{
+  0%,100%{transform:translateY(0) rotate(0deg);filter:drop-shadow(0 8px 10px rgba(40,20,5,.4))}
+  50%{transform:translateY(-10px) rotate(-1deg);filter:drop-shadow(0 22px 18px rgba(40,20,5,.32))}
+}
+@media (hover:hover) and (pointer:fine){
+  .hq-float:has(#hqEnter:hover){animation-play-state:paused}
+  #hqEnter.hq-enter{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+  #hqEnter.hq-enter:hover{transform:rotate(-1deg) scale(1.06)!important}
+}
+#hqEnter.hq-enter:active{transform:rotate(-2deg) scale(.97)!important}
+@media (prefers-reduced-motion:reduce){.hq-float{animation:none}}
