@@ -386,6 +386,9 @@ const OCCASIONS=['Bachelorette','Bachelors','Birthday','Senior trip','Graduation
 
 /* ---------- Pieces ---------- */
 const RATE={USD:1/48.5,EUR:1/52.5};
+/* 12 Dec 2026: a trip can carry its own wording in place of 'Price on request' (priceLabel) */
+function tlabel(t){return (t&&t.priceLabel)||'Price on request'}
+function tprice(t){return t.price==null?tlabel(t):money(t.price)}
 function money(egp){
   if(egp==null||isNaN(egp))return 'Price on request';
   const s=`${Math.round(egp).toLocaleString()} EGP`;
@@ -428,7 +431,7 @@ const REQ_LINE='Request to book · we confirm within 24 hours';
 function depAvail(t,x){const live=!!x&&x.left!=null;if(!live)return {txt:REQ_LINE,cls:'req',btn:'Request to book',full:false};const l=x.left;
   return l===0?{txt:'Fully booked · join the waitlist',cls:'out',btn:'Join waitlist',full:true}:{txt:x.few?'Few spots left':l<=8?`Only ${l} spots left`:`${l} spots left`,cls:x.few||l<=8?'few':'open',btn:'Request to book',full:false}}
 function depState(d){const a=depAvail(d.t,d.x),l=d.x.left,go=l===0?`data-go="trip-${d.t.id}"`:`data-book="${d.t.id}" data-bdep="${d.t.dates.indexOf(d.x)}"`;return [a.txt,a.full?'Waitlist':'Request to book',go,a.cls]}
-function depRow(d){const t=d.t,st=depState(d);return `<button class="dep ${st[3]==='out'?'full':''}" ${st[2]}><span class="dd"><small>${d.wd}</small><b>${d.day}</b><small>${d.mon}</small></span><span class="dph" aria-hidden="true"></span><span class="di"><b>${esc(t.t)}</b><span class="small muted">${sym(t.w,14)} ${destOf(t.dest).n} · ${t.dur===1?'1 day':t.dur+' days'} · ${t.price==null?'price on request':'from '+money(t.price)}</span><span class="mono ds">${st[0]}</span></span><span class="btn sm ${st[1]!=='Full'?'solid':''}">${st[1]}</span></button>`}
+function depRow(d){const t=d.t,st=depState(d);return `<button class="dep ${st[3]==='out'?'full':''}" ${st[2]}><span class="dd"><small>${d.wd}</small><b>${d.day}</b><small>${d.mon}</small></span><span class="dph" aria-hidden="true"></span><span class="di"><b>${esc(t.t)}</b><span class="small muted">${sym(t.w,14)} ${destOf(t.dest).n} · ${t.dur===1?'1 day':t.dur+' days'} · ${t.price==null?tlabel(t).toLowerCase():'from '+tprice(t)}</span><span class="mono ds">${st[0]}</span></span><span class="btn sm ${st[1]!=='Full'?'solid':''}">${st[1]}</span></button>`}
 function nextBar(){const d=departures().find(x=>!depAvail(x.t,x.x).full);if(!d)return '';return `<button class="nextbar" ${depState(d)[2]}><span class="mono">Next trip out</span><b>${esc(d.t.t)}</b><span>${d.wd} ${d.day} ${d.mon} · ${depAvail(d.t,d.x).txt}</span><span class="nb-go">Request to book</span></button>`}
 const ENVS={desert:{n:'Desert',line:'Dunes, canyons and long quiet roads.',feel:'Wide open, golden, and quieter than you expect.',dests:['white-desert','fayoum','st-catherine'],trips:['fayoum-day','white-desert','sinai-sunrise','st-catherine']},
  sea:{n:'Sea',line:'Reefs, boats and salt on your skin.',feel:'Clear water, slow mornings, and the reef right below you.',dests:['ras-mohammed','dahab','hurghada','marsa-alam'],trips:['ras-mohamed','dahab','marsa-alam','hurghada']},
@@ -438,13 +441,15 @@ function lsCard(d){const t=d.t,st=depState(d);return `<article class="ls ${depAv
   <span class="ls-img" aria-hidden="true">${ph('The moment · '+MOMENT[t.id],170,(t.id==='fayoum-jan'&&+d.day===29)?'/img/trips/fayoum-jan/hair-in-the-wind.webp':timg(t.id,'card'))}<span class="ls-date"><small>${d.wd}</small><b>${d.day}</b><small>${d.mon}</small></span><span class="ls-tag">${sym(t.w,18)}<span class="vh">${WORLDS[t.w].name} · </span>${destOf(t.dest).n.replace(' & Mount Sinai','')}</span></span>
   <div class="xp"><span class="tcard-moment">“${MOMENT[t.id]}”</span></div>
   <h3>${esc(t.t)}</h3>
-  <div class="xp"><div class="ls-meta"><span><small>Duration</small><b>${t.dur===1?'1 day':t.dur+' days'}</b></span><span><small>${t.price==null?'Price':'From, per person'}</small><b>${money(t.price)}</b></span></div></div>
+  <div class="xp"><div class="ls-meta"><span><small>Duration</small><b>${t.dur===1?'1 day':t.dur+' days'}</b></span><span><small>${t.price==null?'Price':'From, per person'}</small><b>${tprice(t)}</b></span></div></div>
   <span class="ls-av av-${st[3]}"><i></i>${st[0]}</span>
   <div class="ls-act"><a href="#trip-${t.id}" class="bl btn ghost sm ls-go" data-go="trip-${t.id}">View trip<span class="vh">: ${esc(t.t)}, ${d.wd} ${d.day} ${d.mon}</span></a><button class="btn sm solid" ${st[2]}>${depAvail(t,d.x).btn}</button></div></article>`}
 /* Featured departures, shown first on the homepage and on the Upcoming trips page */
 /* Prices: only trips Hania has confirmed show a number; every other trip is 'Price on request' (9 Dec 2026) */
 /* 12 Dec 2026 18:15 (Hania): New Year's Bedouin party (fayoum-day) is Request to book, no price shown */
 const PRICED=['fayoum-jan','aswan-eid'];TRIPS.forEach(t=>{if(!PRICED.includes(t.id)){t.price=null;if(t.opts)t.opts=t.opts.map(o=>[o[0],null])}});
+/* 12 Dec 2026, Hania: the New Year's party says 'Request booking', not 'Price on request' */
+TRIPS.forEach(t=>{if(t.id==='fayoum-day')t.priceLabel='Request booking'});
 /* Upcoming trips page = the homepage's 'Leaving soon', continued (8 Dec 2026): the same card, the same four-up rows,
    the same featured departures first, then every other trip's next departure. Past dates never show. */
 /* Hania's featured departures: the four from 8 Dec 2026, plus Lebanon (28 Jan, 10 Mar) and St Catherine at Eid al-Adha (14 May), added by Hania on 10 Dec 2026.
@@ -1012,7 +1017,7 @@ V.trip=(id)=>{
     <div class="row between"><div class="stack" style="gap:2px"><span class="eyebrow">Share with friends</span><h3>Bring your people.</h3></div><button class="round" style="width:40px;height:40px;font-size:1rem" data-share="close" aria-label="Close">✕</button></div>
     <div class="sheet-grid">
       <div class="paper"><div class="row between"><b style="letter-spacing:.08em">HAJEELA</b><span class="mono muted">Itinerary · PDF</span></div>
-        ${ph('Trip photo',90,timg(t.id,'card'))}<h4>${esc(t.t)}</h4><span class="mono muted">${next.d} · ${t.dur===1?'1 day':t.dur+' days'} · Level ${t.lvl} · ${t.price==null?'price on request':'from '+money(t.price).replace(/<[^>]+>/g,'')}</span>
+        ${ph('Trip photo',90,timg(t.id,'card'))}<h4>${esc(t.t)}</h4><span class="mono muted">${next.d} · ${t.dur===1?'1 day':t.dur+' days'} · Level ${t.lvl} · ${t.price==null?tlabel(t).toLowerCase():'from '+tprice(t).replace(/<[^>]+>/g,'')}</span>
         <div class="stack" style="gap:4px">${d.exp.slice(0,4).map((x,i)=>`<div class="kv"><span class="mono">${String(i+1).padStart(2,'0')}</span><span style="flex:1;text-align:left">${x[0]}</span></div>`).join('')}</div>
         <span class="small muted">Included: transport, host, equipment${t.dur>1?', stay':''}.</span>
         <div class="row scanbox" style="flex-wrap:nowrap;gap:10px">${qr(41).replace('class="qr"','class="qr" style="width:54px;height:54px"')}<span class="small muted">Scan to see the trip and book the same date.</span></div></div>
@@ -1034,11 +1039,11 @@ V.trip=(id)=>{
       <h1 class="pg tx-h1">${esc(t.t)}</h1>
       <p class="tx-one">${d.one}</p>
     </div>
-    <dl class="tx-facts"><div><dt>Duration</dt><dd>${dur}</dd></div><div><dt>Pace</dt><dd>${paceOf(t)}</dd></div><div><dt>Group</dt><dd>12 to 20 people</dd></div><div><dt>${t.price==null?'Price':'From'}</dt><dd>${money(t.price)}</dd></div></dl>
+    <dl class="tx-facts"><div><dt>Duration</dt><dd>${dur}</dd></div><div><dt>Pace</dt><dd>${paceOf(t)}</dd></div><div><dt>Group</dt><dd>12 to 20 people</dd></div><div><dt>${t.price==null?'Price':'From'}</dt><dd>${tprice(t)}</dd></div></dl>
   </div>
   <div class="tx-photos">${ph('Hero · '+esc(t.t),100,timg(t.id,'hero'))}${ph('Photo · '+MOMENT[t.id],100,timg(t.id,'mom',0))}${ph('Photo · '+d.pop[0],100,timg(t.id,'mom',1))}<button class="btn sm tx-all" data-scroll="t-gallery">See the postcards</button>${STK({sand:'sand-between-plans',sea:'salt-in-my-hair',summit:'worth-the-uphill',snow:'cold-hands-full-hearts'}[t.w],'k-trip')}</div>
 </section>
-<nav class="tx-nav" aria-label="On this page"><div class="tx-nav-in">${SEC.map((x,i)=>`<button class="${i?'':'on'}" data-scroll="t-${x[0]}">${x[1]}</button>`).join('')}</div><div class="tx-nav-cta">${t.price==null?'':'<span class="small muted">From</span>'}<b>${money(t.price)}</b><button class="btn solid sm" data-book="${t.id}">${av==='live'?'Book':'Request'}</button></div></nav>
+<nav class="tx-nav" aria-label="On this page"><div class="tx-nav-in">${SEC.map((x,i)=>`<button class="${i?'':'on'}" data-scroll="t-${x[0]}">${x[1]}</button>`).join('')}</div><div class="tx-nav-cta">${t.price==null?'':'<span class="small muted">From</span>'}<b>${tprice(t)}</b><button class="btn solid sm" data-book="${t.id}">${av==='live'?'Book':'Request'}</button></div></nav>
 <div class="tx-wrap">
 <main class="tx-main">
 <section class="tx-s" id="t-overview">${sh_(null,'Overview')}
@@ -1073,7 +1078,7 @@ ${d.noExpect?'':`<section class="tx-s" id="t-expect">${sh_(null,'What to expect'
 </main>
 </div>
 <aside class="tx-book" aria-label="Booking">
-  <div class="tx-price">${t.price==null?`<b>Price on request</b><span class="small muted">We send you the price with your quote</span>`:`<span class="small muted">From</span><b>${money(t.price)}</b><span class="small muted">per person</span>${d.priceNote?`<span class="small muted" style="margin-top:6px;display:block">${d.priceNote}</span>`:''}`}</div>
+  <div class="tx-price">${t.price==null?`<b>${tlabel(t)}</b><span class="small muted">We send you the price with your quote</span>`:`<span class="small muted">From</span><b>${tprice(t)}</b><span class="small muted">per person</span>${d.priceNote?`<span class="small muted" style="margin-top:6px;display:block">${d.priceNote}</span>`:''}`}</div>
   
   <span class="eyebrow">Departures</span><ul class="tx-deps">${dateRows}</ul>
   <ul class="tx-bf"><li><span>Duration</span><b>${dur}</b></li><li><span>Level</span><b>${LEVELS[t.lvl]}</b></li><li><span>Group</span><b>12 to 20</b></li></ul>
@@ -1083,7 +1088,7 @@ ${d.noExpect?'':`<section class="tx-s" id="t-expect">${sh_(null,'What to expect'
   <span class="small muted">${av==='live'?'Instant confirmation':'We confirm within 24 hours'} · no account needed</span>
 </aside>
 </div>
-<div class="tx-mbar"><div>${t.price==null?'':'<span class="small muted">From</span>'}<b>${money(t.price)}</b></div><button class="btn solid" data-book="${t.id}">${av==='live'?'Book this trip':'Request to book'}</button></div>
+<div class="tx-mbar"><div>${t.price==null?'':'<span class="small muted">From</span>'}<b>${tprice(t)}</b></div><button class="btn solid" data-book="${t.id}">${av==='live'?'Book this trip':'Request to book'}</button></div>
 <section class="sec">
   <div class="box" style="grid-template-columns:1fr auto;align-items:center;background:var(--band);border:0;padding:24px">
     <div class="stack">${N(10,'Community, not a guest list')}<h3>Every trip has a group chat in the app.</h3><p class="muted small">Once you've booked, you're in. Say hello, ask what to pack, swap photos after. Join in as much or as little as you like.</p></div><a href="#app" class="bl btn sm" data-go="app">Get the app</a></div>
@@ -1122,10 +1127,10 @@ V.book=(id)=>{
   let body='';
   if(b.step===1&&b.dep==null){const open=t.dates.map((x,i)=>[x,i]).filter(([x])=>!depAvail(t,x).full);if(open.length===1&&t.dates.length===1)b.dep=open[0][1]}
   if(b.step===1)body=`<header class="bk-q"><h2>Choose your departure.</h2><p class="muted">Pick a date and tell us how many of you are coming. We check availability and get back to you. Nothing is paid on the website.</p></header>
-    ${er.dep?`<span class="ferr" id="depErr" role="alert">${er.dep}</span>`:''}<div class="bk-rows" role="radiogroup" aria-label="Departures" ${er.dep?'aria-describedby="depErr"':''}>${t.dates.map((x,i)=>{const full=depAvail(t,x).full;return `<button class="bk-row ${b.dep===i?'on':''}" role="radio" aria-checked="${b.dep===i}" data-bdep="${i}" ${full?'disabled':''}><i aria-hidden="true"></i><b>${x.d}</b><span>${dst(x)}</span><span class="mono">${money(price)}</span></button>`}).join('')}</div>
-    ${t.opts?`<div class="bk-q" style="margin-top:var(--sp3)"><b>Where do you want to sleep?</b></div><div class="bk-rows" role="radiogroup" aria-label="Where you sleep">${t.opts.map((o,i)=>`<button class="bk-row ${(b.opt||0)===i?'on':''}" role="radio" aria-checked="${(b.opt||0)===i}" data-bopt="${i}"><i aria-hidden="true"></i><b>${o[0]}</b><span></span><span class="mono">${money(o[1])}</span></button>`).join('')}</div>`:''}
+    ${er.dep?`<span class="ferr" id="depErr" role="alert">${er.dep}</span>`:''}<div class="bk-rows" role="radiogroup" aria-label="Departures" ${er.dep?'aria-describedby="depErr"':''}>${t.dates.map((x,i)=>{const full=depAvail(t,x).full;return `<button class="bk-row ${b.dep===i?'on':''}" role="radio" aria-checked="${b.dep===i}" data-bdep="${i}" ${full?'disabled':''}><i aria-hidden="true"></i><b>${x.d}</b><span>${dst(x)}</span><span class="mono">${price==null?tlabel(t):money(price)}</span></button>`}).join('')}</div>
+    ${t.opts?`<div class="bk-q" style="margin-top:var(--sp3)"><b>Where do you want to sleep?</b></div><div class="bk-rows" role="radiogroup" aria-label="Where you sleep">${t.opts.map((o,i)=>`<button class="bk-row ${(b.opt||0)===i?'on':''}" role="radio" aria-checked="${(b.opt||0)===i}" data-bopt="${i}"><i aria-hidden="true"></i><b>${o[0]}</b><span></span><span class="mono">${o[1]==null?'':money(o[1])}</span></button>`).join('')}</div>`:''}
     ${t.dates.some(x=>live&&x.left===0)?'<p class="small muted">The fully booked date has a waitlist: we message you if a place opens up.</p>':''}
-    <div class="bk-count"><div><b>How many travellers?</b><span class="small muted">${b.dep!=null&&price!=null?b.n+' × '+money(price).replace(/<[^>]+>/g,'')+' = '+money(sub).replace(/<[^>]+>/g,''):price==null?'Price on request':'Choose a date to see the price'}</span></div><div class="counter"><button data-bn="-1" aria-label="Fewer travellers">−</button><output aria-live="polite">${b.n}</output><button data-bn="1" aria-label="More travellers">+</button></div></div>`;
+    <div class="bk-count"><div><b>How many travellers?</b><span class="small muted">${b.dep!=null&&price!=null?b.n+' × '+money(price).replace(/<[^>]+>/g,'')+' = '+money(sub).replace(/<[^>]+>/g,''):price==null?tlabel(t):'Choose a date to see the price'}</span></div><div class="counter"><button data-bn="-1" aria-label="Fewer travellers">−</button><output aria-live="polite">${b.n}</output><button data-bn="1" aria-label="More travellers">+</button></div></div>`;
   if(b.step===2){
     b.ids=b.ids||{};
     const idBox=i=>{const v=b.ids[i];return `<div class="idup ${v==='up'?'done':v==='link'?'link':''}" data-idbox="${i}"><span class="ico" aria-hidden="true"></span><span class="small">${v==='up'?`<b>ID added</b> · id-front.jpg<br><span class="muted">Only our trip team can see it.</span>`:v==='link'?`<b>We'll send them a link</b><br><span class="muted">They add their own ID from their phone, up to 3 days before.</span>`:`<b>National ID or passport</b><br><span class="muted">A clear photo of the front. JPG, PNG or PDF. You can add it later.</span>`}</span><span class="acts">${v?`<button class="btn ghost sm" data-bid="${i}:">Change</button>`:`<button class="btn sm" data-bid="${i}:up">Upload a photo</button>${i?`<button class="btn sm" data-bid="${i}:link">Send them a link</button>`:''}`}</span></div>`};
@@ -1349,7 +1354,7 @@ return `<section class="sec nye"><div class="nye-top"><div class="stack" style="
   ${step('Midnight','Dinner in the desert, a bonfire with marshmallows, then a Bedouin party to count down together.')}
   ${step('New Year’s Day','The first sunrise of the year, breakfast, and we head back to Cairo at 11 am.')}
 </ol>
-<p class="nye-short"><strong>The short version:</strong> ${t.dur} days · 12 to 20 people · Easy going · Camp in the desert or a room in Tunis Village. ${t.price==null?'Price on request: tell us your group and we’ll send the price.':`From ${money(t.price)}.`}</p></section>
+<p class="nye-short"><strong>The short version:</strong> ${t.dur} days · 12 to 20 people · Easy going · Camp in the desert or a room in Tunis Village. ${t.price==null?tlabel(t)+': tell us your group and we’ll send the price.':`From ${money(t.price)}.`}</p></section>
 <section class="sec"><h2>Questions people ask</h2><div>
   ${q('I’m coming on my own. Is that okay?','Yes. One in three people do. We introduce everyone before the trip.')}
   ${q('How far is Fayoum from Cairo?','About two hours. Transport from Cairo and back is included.')}
@@ -2026,9 +2031,9 @@ function pageTitle(h,base,arg){const S=' · Hajeela';if(state.nf)return 'Page no
   if(TITLES[h])return TITLES[h]+S;const h1=document.querySelector('#view h1');return (h1&&h1.textContent.trim()?h1.textContent.trim():'Hajeela')+S}
 /* Per-page description for search and link previews (11 Dec 2026). Lines drafted by Dev from existing site copy; Copy to review. */
 const DESC0='Group trips in Egypt and abroad: desert nights, Red Sea boats, Sinai summits and snow. Small groups, local hosts, and trips built for friends, families and teams.';
-const DESCS={'new-years-eve-egypt':'See the year out in the Fayoum desert: pottery in Tunis Village, sandboarding at sunset, a Bedouin party at midnight and the first sunrise of the year. 2 days from Cairo. Request to book.',trips:'Every Hajeela trip you can book now, soonest first: Sand, Sea, Summit and Snow.',weekends:'Egypt\'s long weekends for the year ahead, and the Hajeela trips that fit them.',explore:'Places on the map, activity cards, and every trip you can book now.',destinations:'Every place we go, from Fayoum and Siwa to Dahab, Sinai and the snow.',experiences:'Diving, snorkelling, boat days, sandboarding, camping, hiking, stargazing, culture and snow.',create:'Tell us your people and your dates, and we will build the trip around you.','create-form':'Plan a trip with Hajeela: your group, your dates, your kind of trip.',groups:'Trips for companies, universities and schools, planned with you from start to finish.','create-team':'Trips for companies, universities and schools, planned with you from start to finish.',world:'Hajeela is a people-led travel brand from Egypt. The joy of exploring, together.',favs:'The places, stays and small things the Hajeela team loves most.',reads:'Stories, packing lists and first-time tips from the Hajeela team.',help:'Answers about booking, payments, what to bring and how our trips work.',manage:'Change or check a Hajeela booking.',app:'The Hajeela app: your trips, your group and your passport in one place.',match:'Swipe through eight photos and find the kind of trip that suits you.',terms:'Hajeela terms and conditions.',privacy:'How Hajeela uses and protects your information.'};
+const DESCS={'new-years-eve-egypt':'See the year out in the Fayoum desert: pottery in Tunis Village, sandboarding at sunset, a Bedouin party at midnight and the first sunrise of the year. 2 days from Cairo. Request booking.',trips:'Every Hajeela trip you can book now, soonest first: Sand, Sea, Summit and Snow.',weekends:'Egypt\'s long weekends for the year ahead, and the Hajeela trips that fit them.',explore:'Places on the map, activity cards, and every trip you can book now.',destinations:'Every place we go, from Fayoum and Siwa to Dahab, Sinai and the snow.',experiences:'Diving, snorkelling, boat days, sandboarding, camping, hiking, stargazing, culture and snow.',create:'Tell us your people and your dates, and we will build the trip around you.','create-form':'Plan a trip with Hajeela: your group, your dates, your kind of trip.',groups:'Trips for companies, universities and schools, planned with you from start to finish.','create-team':'Trips for companies, universities and schools, planned with you from start to finish.',world:'Hajeela is a people-led travel brand from Egypt. The joy of exploring, together.',favs:'The places, stays and small things the Hajeela team loves most.',reads:'Stories, packing lists and first-time tips from the Hajeela team.',help:'Answers about booking, payments, what to bring and how our trips work.',manage:'Change or check a Hajeela booking.',app:'The Hajeela app: your trips, your group and your passport in one place.',match:'Swipe through eight photos and find the kind of trip that suits you.',terms:'Hajeela terms and conditions.',privacy:'How Hajeela uses and protects your information.'};
 function pageDesc(h,base,arg){if(state.nf)return DESC0;const t=(base==='trip'||base==='book')&&byId(arg);
-  if(t){const n=departures().find(d=>d.t.id===t.id),dd=destOf(t.dest);return (MOMENT[t.id]?MOMENT[t.id]+'. ':'')+(t.dur===1?'A day trip':t.dur+' days')+(dd?' in '+dd.n:'')+(n?', leaving '+n.wd+' '+n.day+' '+n.mon:'')+'. '+(t.price==null?'Price on request':'From '+money(t.price)+' per person')+'. Small group, local hosts.'}
+  if(t){const n=departures().find(d=>d.t.id===t.id),dd=destOf(t.dest);return (MOMENT[t.id]?MOMENT[t.id]+'. ':'')+(t.dur===1?'A day trip':t.dur+' days')+(dd?' in '+dd.n:'')+(n?', leaving '+n.wd+' '+n.day+' '+n.mon:'')+'. '+(t.price==null?tlabel(t):'From '+tprice(t)+' per person')+'. Small group, local hosts.'}
   if(base==='trips'&&arg&&WORLDS[arg])return WORLDS[arg].name+' trips you can book now with Hajeela, soonest first.';
   if(base==='trips'&&arg){const k=KINDS.find(x=>'kind-'+x[0]===arg);if(k)return k[1]+' with Hajeela. '+k[2]}
   if(base==='dest'){const d=destOf(arg);if(d)return d.l}
