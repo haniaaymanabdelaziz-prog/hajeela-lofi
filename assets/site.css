@@ -3675,3 +3675,20 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
 @media (max-width:700px){.foot-contact a:not(:where(.bl)).big{padding:4px 0!important}}
 /* 12 Dec 2026 (Hania): less space between the social icons and the Terms / Privacy / (c) line on phones */
 @media (max-width:700px){.foot .social{margin-bottom:0!important}.foot .legal{padding-top:4px!important;margin-top:0!important}}
+/* 12 Dec 2026 (Hania): footer spacing and layout, desktop and tablet (phones keep their folded layout) */
+@media (min-width:701px){
+  .foot-main{align-items:stretch!important}
+  .foot-contact{display:flex!important;flex-direction:column;gap:2px!important}
+  .foot-contact a:not(:where(.bl)).big{padding:2px 0!important;line-height:1.25}
+  .foot .social{margin:14px 0 0 -11px;gap:2px}
+  .foot .legal{margin-top:auto!important;padding-top:24px!important;display:flex;gap:20px;align-items:baseline;flex-wrap:wrap}
+  #frame .foot-col,.foot-col{display:flex!important;flex-direction:column;gap:4px!important}
+  .foot-col .fh{margin:0 0 10px!important;padding-top:10px}
+  .foot-col :is(button,a:where(.bl)){padding:5px 0!important;line-height:1.35}
+}
+@media (min-width:701px) and (max-width:1023px){
+  .foot-main{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:24px!important;row-gap:36px!important}
+  .foot-contact{grid-column:1/-1}
+  .foot .legal{padding-top:14px!important}
+}
+@media (min-width:701px) and (hover:hover){.foot-col :is(button,a:where(.bl)){min-height:30px!important;padding:3px 0!important}.foot-col .fh{margin-bottom:6px!important}}
