@@ -1049,7 +1049,7 @@ V.trip=(id)=>{
   <ol class="tx-rail" aria-label="Itinerary at a glance">${d.exp.map((x,i)=>`<li><button data-scroll="t-step${i}"><span class="mono">${String(i+1).padStart(2,'0')}</span>${x[0]}</button></li>`).join('')}</ol>
   <ol class="tx-days">${d.exp.map((x,i)=>`<li class="tx-day" id="t-step${i}"><div class="tx-when"><span class="mono">${String(i+1).padStart(2,'0')}</span><b>${x[0]}</b></div><div class="tx-what"><p>${x[1]}</p>${CAP[x[2]]?`<figure class="pcw">${ph('Photo',100,x[2])}${pcap(x[2],t.w)}</figure>`:ph('Photo · '+x[0].toLowerCase()+' on this trip',100,x[2])}</div></li>`).join('')}</ol>
   <dl class="tx-logi"><div><dt>Transport</dt><dd>${d.transport||'From Cairo and back'}</dd></div><div><dt>Stay</dt><dd>${t.dur>1?d.stay:'Day trip, home by night'}</dd></div><div><dt>Meals</dt><dd>As listed on the plan</dd></div><div><dt>Host</dt><dd>With you the whole trip</dd></div></dl>
-  <p class="tx-ph small muted">Placeholder: exact times, meal by meal and room details per day come from operations and are not in this prototype yet.</p>
+  ${DEV?`<p class="tx-ph small muted">Placeholder: exact times, meal by meal and room details per day come from operations and are not in this prototype yet.</p>`:''}
 </section>
 <section class="tx-s" id="t-included">${sh_(null,"What's included")}
   <div class="tx-incl"><ul>${(d.incl||[['Transport',d.transport||'From Cairo and back'],['Stay',t.dur>1?d.stay.split('.')[0]:'Day trip, home by night'],['Meals','As listed on the plan'],['Host','With you the whole trip'],['Equipment','Everything for the activities'],['Your badge','Added to your passport in the app']]).map(x=>`<li><i aria-hidden="true">✓</i><span><b>${x[0]}</b>${x[1]}</span></li>`).join('')}</ul>
@@ -1331,6 +1331,29 @@ ${[['Booking process',[['How do I book?','Choose a trip and a date, add your tra
 ['Payment information',[['How do I pay?','Not on the website. Once we confirm your places, our team gets in touch to arrange payment with you directly.'],['Can I pay a deposit?','Ask us when we get in touch. We go through the options for your trip with you.'],['Do you take card details online?','No. We never ask for card details on the website.']]],
 ['Cancellation policy',[['Can I change my date?','Free up to 7 days before the trip. (Placeholder.)'],['Can I cancel?','Request it from Manage your booking. Refunds follow the policy shown when you booked.'],['What if Hajeela cancels?','You get a full refund or a free move to another date, whichever you prefer.']]],
 ['Terms & privacy',[['Terms and conditions','Read them on the <a href="#terms">terms and conditions</a> page.'],['Privacy policy','We only use your details to run your trip and, if you agree, to tell you about new ones. Read the full <a href="#privacy">privacy policy</a>.']]]].map(s=>`<section class="sec"><h3>${s[0]}</h3><div>${s[1].map(x=>`<details class="faq"><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</div></section>`).join('')}`;
+
+/* 12 Dec 2026 (Hania, Google): New Year's Eve in Egypt landing page. Copy: working draft by Copy (project doc claude/nye-page-copy-2026-12-12.md). Facts and prices come from the trip itself. */
+V['new-years-eve-egypt']=()=>{const t=byId('fayoum-day');if(!t)return V.notfound();const o=t.opts||[],img=timg(t.id,'hero'),
+  step=(a,b)=>`<li class="nye-step"><span class="mono">${a}</span><p>${b}</p></li>`,
+  q=(a,b)=>`<details class="faq"><summary>${a}</summary><p>${b}</p></details>`;
+return `<section class="sec nye"><div class="nye-top"><div class="stack" style="gap:14px">
+  <span class="mono muted">New Year's Eve · Thu 31 Dec 2026</span>
+  <h1 class="pg">Count down in the desert.</h1>
+  <p class="lead">Leave Cairo in the morning, see the year out around a fire in Fayoum, and watch the first sunrise of the year before heading home.</p>
+  <div class="row"><a href="#trip-${t.id}" class="bl btn solid" data-go="trip-${t.id}">See the trip</a><a href="#book-${t.id}" class="bl btn" data-go="book-${t.id}">Request to book</a></div>
+  </div>${img?`<div class="nye-img">${ph('Photo · the convoy heading into the Fayoum desert',420,img)}</div>`:''}</div></section>
+<section class="sec"><h2>How the night goes</h2><ol class="nye-steps">
+  ${step('Morning','Breakfast in Tunis Village, and the pottery wheel if you’d like to try it.')}
+  ${step('Afternoon','The Fayoum lakes, then 4x4s and sandboarding as the sun goes down.')}
+  ${step('Midnight','Dinner in the desert, a bonfire with marshmallows, then a Bedouin party to count down together.')}
+  ${step('New Year’s Day','The first sunrise of the year, breakfast, and we head back to Cairo at 11 am.')}
+</ol>
+<p class="nye-short"><strong>The short version:</strong> ${t.dur} days · 12 to 20 people · Easy going · ${o.length>1?`Camp in the desert from ${money(o[0][1])}, or a room in Tunis Village for ${money(o[1][1])}.`:`From ${money(t.price)}.`}</p></section>
+<section class="sec"><h2>Questions people ask</h2><div>
+  ${q('I’m coming on my own. Is that okay?','Yes. One in three people do. We introduce everyone before the trip.')}
+  ${q('How far is Fayoum from Cairo?','About two hours. Transport from Cairo and back is included.')}
+  ${q('Is it safe?','Every trip has a trained host, a safety plan and a 24-hour contact number.')}
+</div></section>`};
 
 /* Trivia, mood test, weekends, favs, reads, app */
 const SPOS={
@@ -1994,7 +2017,7 @@ V.privacy=()=>LEGAL('Privacy policy',"This page explains what we collect through
 V.notfound=()=>{const up=featDeps(TRIPS).slice(0,3);return `<section class="sec"><div class="stack" style="gap:8px;max-width:60ch"><span class="eyebrow">Page not found</span><h1 class="pg">We couldn't find that page.</h1><p class="muted" style="margin:0">The link may be old, or the trip may have finished. Here is what is leaving next.</p></div></section>
 <section class="sec">${up.length?`<div class="lsgrid">${up.map(lsCard).join('')}</div>`:'<p class="muted">New dates are coming soon.</p>'}<div class="row" style="margin-top:var(--sp3)"><a href="#trips" class="bl btn solid" data-go="trips">Upcoming trips</a><a href="#home" class="bl btn ghost" data-go="home">Home</a></div></section>`};
 /* B11 (10 Dec 2026): a document title for every route, e.g. 'Fayoum day trip · 8 Jan · Hajeela' */
-const TITLES={explore:'Explore',destinations:'Destinations',experiences:'Experiences',weekends:'Calendar of long weekends',create:'Create your own trip','create-form':'Plan your trip with us','create-team':'Trips for companies, universities and schools',groups:'Trips for companies, universities and schools',world:'About us',favs:'Hajeela favs',reads:'Travel journal',help:'Help',manage:'Manage your booking',app:'The Hajeela app','app-preview':'What the app will do',terms:'Terms and Conditions',privacy:'Privacy Policy',match:'Find your travel match',sent:'Request sent'};
+const TITLES={'new-years-eve-egypt':'New Year\'s Eve in Egypt: a Bedouin party in Fayoum',explore:'Explore',destinations:'Destinations',experiences:'Experiences',weekends:'Calendar of long weekends',create:'Create your own trip','create-form':'Plan your trip with us','create-team':'Trips for companies, universities and schools',groups:'Trips for companies, universities and schools',world:'About us',favs:'Hajeela favs',reads:'Travel journal',help:'Help',manage:'Manage your booking',app:'The Hajeela app','app-preview':'What the app will do',terms:'Terms and Conditions',privacy:'Privacy Policy',match:'Find your travel match',sent:'Request sent'};
 function pageTitle(h,base,arg){const S=' · Hajeela';if(state.nf)return 'Page not found'+S;if(h==='home')return 'Hajeela · The joy of exploring, together.';
   const t=(base==='trip'||base==='book')&&byId(arg);if(t){const n=departures().find(d=>d.t.id===t.id);return (base==='book'?'Request to book: ':'')+t.t+(n?' · '+n.day+' '+n.mon:'')+S}
   if(base==='trips'){const k=arg&&/^kind-/.test(arg)&&KINDS.find(x=>'kind-'+x[0]===arg);return (k?k[1]:arg&&WORLDS[arg]?WORLDS[arg].name+' trips':'Upcoming trips')+S}
@@ -2002,7 +2025,7 @@ function pageTitle(h,base,arg){const S=' · Hajeela';if(state.nf)return 'Page no
   if(TITLES[h])return TITLES[h]+S;const h1=document.querySelector('#view h1');return (h1&&h1.textContent.trim()?h1.textContent.trim():'Hajeela')+S}
 /* Per-page description for search and link previews (11 Dec 2026). Lines drafted by Dev from existing site copy; Copy to review. */
 const DESC0='Group trips in Egypt and abroad: desert nights, Red Sea boats, Sinai summits and snow. Small groups, local hosts, and trips built for friends, families and teams.';
-const DESCS={trips:'Every Hajeela trip you can book now, soonest first: Sand, Sea, Summit and Snow.',weekends:'Egypt\'s long weekends for the year ahead, and the Hajeela trips that fit them.',explore:'Places on the map, activity cards, and every trip you can book now.',destinations:'Every place we go, from Fayoum and Siwa to Dahab, Sinai and the snow.',experiences:'Diving, snorkelling, boat days, sandboarding, camping, hiking, stargazing, culture and snow.',create:'Tell us your people and your dates, and we will build the trip around you.','create-form':'Plan a trip with Hajeela: your group, your dates, your kind of trip.',groups:'Trips for companies, universities and schools, planned with you from start to finish.','create-team':'Trips for companies, universities and schools, planned with you from start to finish.',world:'Hajeela is a people-led travel brand from Egypt. The joy of exploring, together.',favs:'The places, stays and small things the Hajeela team loves most.',reads:'Stories, packing lists and first-time tips from the Hajeela team.',help:'Answers about booking, payments, what to bring and how our trips work.',manage:'Change or check a Hajeela booking.',app:'The Hajeela app: your trips, your group and your passport in one place.',match:'Swipe through eight photos and find the kind of trip that suits you.',terms:'Hajeela terms and conditions.',privacy:'How Hajeela uses and protects your information.'};
+const DESCS={'new-years-eve-egypt':'See the year out in the Fayoum desert: pottery in Tunis Village, sandboarding at sunset, a Bedouin party at midnight and the first sunrise of the year. 2 days from Cairo, from 4,900 EGP.',trips:'Every Hajeela trip you can book now, soonest first: Sand, Sea, Summit and Snow.',weekends:'Egypt\'s long weekends for the year ahead, and the Hajeela trips that fit them.',explore:'Places on the map, activity cards, and every trip you can book now.',destinations:'Every place we go, from Fayoum and Siwa to Dahab, Sinai and the snow.',experiences:'Diving, snorkelling, boat days, sandboarding, camping, hiking, stargazing, culture and snow.',create:'Tell us your people and your dates, and we will build the trip around you.','create-form':'Plan a trip with Hajeela: your group, your dates, your kind of trip.',groups:'Trips for companies, universities and schools, planned with you from start to finish.','create-team':'Trips for companies, universities and schools, planned with you from start to finish.',world:'Hajeela is a people-led travel brand from Egypt. The joy of exploring, together.',favs:'The places, stays and small things the Hajeela team loves most.',reads:'Stories, packing lists and first-time tips from the Hajeela team.',help:'Answers about booking, payments, what to bring and how our trips work.',manage:'Change or check a Hajeela booking.',app:'The Hajeela app: your trips, your group and your passport in one place.',match:'Swipe through eight photos and find the kind of trip that suits you.',terms:'Hajeela terms and conditions.',privacy:'How Hajeela uses and protects your information.'};
 function pageDesc(h,base,arg){if(state.nf)return DESC0;const t=(base==='trip'||base==='book')&&byId(arg);
   if(t){const n=departures().find(d=>d.t.id===t.id),dd=destOf(t.dest);return (MOMENT[t.id]?MOMENT[t.id]+'. ':'')+(t.dur===1?'A day trip':t.dur+' days')+(dd?' in '+dd.n:'')+(n?', leaving '+n.wd+' '+n.day+' '+n.mon:'')+'. '+(t.price==null?'Price on request':'From '+money(t.price)+' per person')+'. Small group, local hosts.'}
   if(base==='trips'&&arg&&WORLDS[arg])return WORLDS[arg].name+' trips you can book now with Hajeela, soonest first.';
@@ -2016,8 +2039,20 @@ const OGJPG=['fayoum','siwa','white-desert','ras-mohammed','dahab','hurghada','m
 function setMeta(h,base,arg){const d=pageDesc(h,base,arg).trim(),T=document.title,u='https://www.hajeela.com'+pathOf(h);
   const m=(sel,attr,val)=>{let e=document.head.querySelector(sel);if(!e){e=document.createElement(sel.startsWith('link')?'link':'meta');const k=/\[(\w+)="([^"]+)"\]/.exec(sel);e.setAttribute(k[1],k[2]);document.head.appendChild(e)}e.setAttribute(attr,val)};
   m('meta[name="description"]','content',d);m('meta[property="og:description"]','content',d);m('meta[property="og:title"]','content',h==='home'?'The joy of exploring, together.':T.replace(/ · Hajeela$/,''));m('meta[property="og:url"]','content',u);m('link[rel="canonical"]','href',u);
-  {const t=(base==='trip'||base==='book')&&byId(arg),dd=base==='dest'?arg:t&&t.dest;m('meta[property="og:image"]','content','https://www.hajeela.com/'+(dd&&OGJPG.includes(dd)?dd:'og-image')+'.jpg')}
-  m('meta[name="robots"]','content',state.nf||/^book-|^sent$/.test(h)||INTERNAL.includes(h)?'noindex':'index,follow')}
+  {const t=(base==='trip'||base==='book')&&byId(arg),dd=base==='dest'?arg:t&&t.dest;m('meta[property="og:image"]','content','https://www.hajeela.com/'+(dd&&OGJPG.includes(dd)?dd:'og-logo')+'.jpg')}
+  m('meta[name="robots"]','content',state.nf||/^book-|^sent$/.test(h)||INTERNAL.includes(h)?'noindex':'index,follow');
+  /* 12 Dec 2026 (Hania, Google): labels that tell Google what Hajeela is, and each trip's dates as events with price, place and availability */
+  {const S='https://www.hajeela.com',org={'@type':'TravelAgency','@id':S+'/#hajeela',name:'Hajeela',url:S+'/',logo:S+'/img/brand/icon-512.png',image:S+'/og-logo.jpg',slogan:'The joy of exploring, together',description:DESC0,telephone:'+201277113337',email:'info@hajeela.com',areaServed:{'@type':'Country',name:'Egypt'},sameAs:['https://www.instagram.com/hajeela.egy/','https://www.tiktok.com/@hajeela.egy']};
+   const g=[org,{'@type':'WebSite','@id':S+'/#site',url:S+'/',name:'Hajeela',publisher:{'@id':S+'/#hajeela'}}];
+   const t=base==='trip'&&!state.nf&&byId(arg);
+   if(t){const de=destOf(t.dest)||{},cc={greece:'GR',switzerland:'CH',austria:'AT',lebanon:'LB'}[t.dest]||'EG',img=timg(t.id,'hero')||timg(t.id,'card');
+     t.dates.filter(x=>x.left!==0&&/^\d{4}-\d\d-\d\d$/.test(x.iso||'')).forEach(x=>{const e=new Date(x.iso+'T00:00:00Z');e.setUTCDate(e.getUTCDate()+Math.max(0,(t.dur||1)-1));
+       g.push({'@type':'Event',name:t.t,description:d,startDate:x.iso,endDate:e.toISOString().slice(0,10),eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',
+         location:{'@type':'Place',name:String(de.n||t.dest).split(' · ')[0],address:{'@type':'PostalAddress',addressRegion:String(de.n||t.dest).split(' · ')[0],addressCountry:cc}},
+         image:img?[S+img]:[S+'/og-logo.jpg'],organizer:{'@id':S+'/#hajeela'},
+         offers:t.price==null?undefined:{'@type':'Offer',url:u,price:String(t.price),priceCurrency:'EGP',availability:'https://schema.org/'+(x.few||(x.left!=null&&x.left<=8)?'LimitedAvailability':'InStock'),validFrom:'2026-01-01'}})})}
+   let el=document.getElementById('ldjson');if(!el){el=document.createElement('script');el.type='application/ld+json';el.id='ldjson';document.head.appendChild(el)}
+   el.textContent=JSON.stringify({'@context':'https://schema.org','@graph':g})}}
 /* B9: internal pages (UX flows, states, sitemap, proposal) only with ?dev; in production they are not found */
 const INTERNAL=['flows','states','sitemap','proposal'];
 /* Trip addresses (11 Dec 2026): the public slug matches the title. Internal ids stay as they are; old addresses
@@ -2067,7 +2102,7 @@ function route(){
   else if(V[h]&&h!=='notfound')html=V[h]();
   else if(h==='home')html=V.home();
   else {html=V.notfound();state.nf=true}
-  view.innerHTML=html;cleanDev(view);smartText(view);brandNoTranslate(view);
+  view.innerHTML=html;view.removeAttribute('data-pre');/* 12 Dec 2026: the page file's prewritten copy (for Google) is replaced in this same step */cleanDev(view);smartText(view);brandNoTranslate(view);
   if(!document.documentElement.classList.contains('routed')){document.documentElement.classList.add('routed');/* Speed: the loader goes on the first frame after the first view, no minimum time */requestAnimationFrame(()=>{if(window.hoshiLoad)hoshiLoad.now()});{const l=view.querySelector('img[data-lcp]');if(l&&!l.complete){l.addEventListener('load',phOpen,{once:true});l.addEventListener('error',phOpen,{once:true});setTimeout(phOpen,2500)}else phOpen()}}
   document.title=pageTitle(h,base,arg);setMeta(h,base,arg);
   /* U-NAV1: the header button is 'Upcoming trips', or 'Request to book' on a trip page. Get the app lives in the menu and footer. */
