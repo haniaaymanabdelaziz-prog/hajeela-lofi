@@ -3769,3 +3769,12 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
 @keyframes hqBob{from{translate:0 3px}to{translate:0 -18px}}
 @keyframes hqSway{from{rotate:-4deg}to{rotate:4deg}}
 @keyframes hqBreathe{0%,100%{scale:1}50%{scale:1.065}}
+/* 12 Dec 2026 (Hania, phone): Snow patrol sits centred on the gap between the Ras Mohammed and Alps photos; "Somehow, we made it" hangs off the Aswan photo's bottom-right corner */
+@media (max-width:700px){
+  .memed .k-11{top:762px!important}
+  .memed .k-9{top:992px!important;left:auto!important;right:6px!important}
+}
+
+/* 12 Dec 2026 (Hania: weird shadow behind "Better when shared"): the SVG now has a transparent margin so iPhone Safari doesn't cut its shadow into a box; sizes grow by the same margin so the sticker looks the same size */
+img.tg-s2{width:136px;right:-90px;bottom:-56px}
+@media (max-width:640px){img.tg-s2{width:104px!important;right:-15px!important;bottom:-67px!important}}
