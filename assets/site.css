@@ -3614,3 +3614,12 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
 .legal-faq details.faq p{margin-top:10px;color:var(--ink-2)}
 .legal-faq details.faq p+p{margin-top:8px}
 .legal-faq details.faq summary .legal-h{font:600 clamp(1rem,1.4vw,1.15rem)/1.35 var(--body)!important;text-transform:none!important;letter-spacing:0!important;margin:0}
+
+/* 12 Dec 2026 (Hania): plan form, type the budget as well as slide it */
+.bud-type{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.bud-type label{font-size:.9rem;color:var(--ink-2)}
+.bud-in{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;background:var(--site)}
+.bud-in input{width:9ch;border:0;background:none;font:600 1rem var(--body);color:var(--ink);outline:none;text-align:right}
+.bud-in span{font:600 .85rem var(--body);color:var(--ink-2)}
+.bud-in:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.cv-more .field .seg{align-self:start;align-items:center}.cv-more .field .seg .chip{height:auto}
