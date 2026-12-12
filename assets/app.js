@@ -325,7 +325,7 @@ const STORY={
 };
 const FAVS=[
  {w:'sand',k:'Fav moment',t:'First light over the Magic Lake',c:"Early, before the heat, the dunes go quiet and gold. Some people sandboard. Some just sit and watch. Either way, breakfast is waiting at the bottom.",trip:'fayoum-day'},
- {w:'sea',k:'Fav moment',t:'The second dive at Ras Mohammed',c:"The first time under, you're thinking about your breathing. The second time, you look around. That's when the reef opens up, and most people come up asking when they can go again.",trip:'ras-mohamed'},
+ {w:'sea',k:'Fav moment',t:'The second dive at Ras Mohammed',c:"The first time we took a group under, half the boat was scared. On the second dive, the same people wouldn't come up. That's when we knew.",trip:'ras-mohamed'},
  {w:'sand',k:'Fav people',t:'Tea with our Bedouin hosts',c:"A fire, sweet tea and stories told in a dialect older than the road in. No show and no stage. It's where our name comes from, so it's part of every desert trip we run.",trip:'white-desert'},
  {w:'summit',k:'Fav moment',t:'Sunrise from the top of Mount Sinai',c:"You start in the dark, torch in hand, walking next to people you met that evening. By the time the light comes up, you're not strangers anymore.",trip:'sinai-sunrise'},
  {w:'sand',k:'Fav corner',t:"Floating in Siwa's salt lakes",c:"Turquoise water so salty you can't sink. Lie back, look up and let the quiet do the rest.",trip:'siwa'},
@@ -1639,7 +1639,7 @@ V.weekends=()=>{if(state.calM==null){const c=calStart();state.calM=c[0];state.ca
 
 const FAVX=[
  ['2018','Six of us, a bus we found that morning, and no plan. We got lost twice, found a lake nobody mentioned, and drank tea with a stranger who became Am Fares, our favourite Bedouin friend and part of our family. Every trip since, we kept the best bits.','Am Fares','Our Bedouin friend in Fayoum since 2018. We know his family, he knows ours: he is part of the Hajeela family. Every dune we climb, he showed us first. And nobody leaves his fire without a second cup of tea.'],
- ['2017','The first time we took a group under, half the boat was scared. On the second dive the same people would not come up. That is when we knew.','Captain Hany','Twenty years on this reef. He taught most of our team how to read the water before he let us bring anyone else.'],
+ ['2017','The first time we took a group under, half the boat was scared. On the second dive, the same people wouldn\'t come up. That\'s when we knew.','Captain Hany','Twenty years on this reef. He taught most of our team how to read the water before he let us bring anyone else.'],
  ['2018','The first night we were invited to sit, we did not understand half the words. We understood the welcome. Our name comes from that fire.','Sheikh Salem','He told us what a hajeela is: going out together for the joy of it. He still pours the first glass.'],
  ['2018','Our first climb, we got the timing wrong and reached the top in the dark. We sat close and waited. Nobody has forgotten that hour.','Mousa','A Jebeliya guide who has walked this path since he was a boy. He sets the pace, and he has never left anyone behind.'],
  ['2019','The first time in Siwa, one of us lay back in the lake and went quiet for twenty minutes. We built the whole trip around that silence.','Youssef','Born in Shali. He showed us the lake that is not on the map, on the condition that we keep it slow.'],
