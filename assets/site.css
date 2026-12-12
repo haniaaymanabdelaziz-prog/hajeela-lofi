@@ -3614,3 +3614,19 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
 .legal-faq details.faq p{margin-top:10px;color:var(--ink-2)}
 .legal-faq details.faq p+p{margin-top:8px}
 .legal-faq details.faq summary .legal-h{font:600 clamp(1rem,1.4vw,1.15rem)/1.35 var(--body)!important;text-transform:none!important;letter-spacing:0!important;margin:0}
+
+/* 12 Dec 2026 (Hania): the quiz stamp floats with a soft shadow so it reads as tappable.
+   The wrapper carries the shadow, because the stamp's own mask would clip it. */
+.hq-float{position:absolute;inset:0;pointer-events:none;z-index:3;will-change:transform;filter:drop-shadow(0 12px 14px rgba(40,20,5,.34));animation:hqFloat 4.2s cubic-bezier(.45,0,.55,1) 1.2s infinite}
+.hq-float #hqEnter{pointer-events:auto;filter:none!important}
+/* transform only, so the browser can animate it on the GPU without repainting the shadow every frame */
+@keyframes hqFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}
+@media (hover:hover) and (pointer:fine){
+  .hq-float:has(#hqEnter:hover){animation-play-state:paused}
+  #hqEnter.hq-enter{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+  #hqEnter.hq-enter:hover{transform:rotate(-1deg) scale(1.06)!important}
+}
+#hqEnter.hq-enter:active{transform:rotate(-2deg) scale(.97)!important}
+@media (prefers-reduced-motion:reduce){.hq-float{animation:none}}
+/* 12 Dec 2026 (Hania): Star collector a little lower on the pottery photo */
+@media (min-width:701px){.memed .k-1{top:88%}}
