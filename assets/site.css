@@ -3605,3 +3605,12 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
 .memed .k-5{--sw:clamp(70px,5.6vw,88px)}
 .memed .k-7{--sw:clamp(100px,8vw,124px)}
 @media (max-width:700px){.memed .k-1{--sw:88px}.memed .k-2{--sw:100px}.memed .k-5{--sw:74px}}
+/* 12 Dec 2026 (Hania): terms and privacy read like the FAQs, one + per section */
+.legal-faq{margin-top:14px;border-top:1px solid var(--line-2)}
+.legal-faq details.faq{padding:18px 0}
+.legal-faq details.faq summary{align-items:center}
+.legal-faq details.faq summary::-webkit-details-marker{display:none}
+.legal-faq details.faq summary::after{font-size:1.4rem;line-height:1}
+.legal-faq details.faq p{margin-top:10px;color:var(--ink-2)}
+.legal-faq details.faq p+p{margin-top:8px}
+.legal-faq details.faq summary .legal-h{font:600 clamp(1rem,1.4vw,1.15rem)/1.35 var(--body)!important;text-transform:none!important;letter-spacing:0!important;margin:0}
