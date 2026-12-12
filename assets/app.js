@@ -2191,7 +2191,7 @@ function renderRules(){
 function pick(w,e_scroll){
   capMoodPill();
   if(state.world===w)setWorld(null);else setWorld(w);
-  {const u=new URL(location.href);if(state.world)u.searchParams.set('mood',state.world);else u.searchParams.delete('mood');history.replaceState(history.state,'',u)}
+  /* 12 Dec 2026 (Hania): no ?mood= in the address any more; the mood stays on screen without changing the link */
   clearInterval(heroTimer);
   if(!e_scroll){rerender();return}
   document.querySelectorAll('[data-pick]').forEach(b=>{const on=b.dataset.pick===state.world;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
@@ -2399,7 +2399,7 @@ function bindSwipe(){
   card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
 }
 renderRules();
-{const m=new URLSearchParams(location.search).get('mood');if(m&&WORLDS[m]){setWorld(m);heroW=m}}
+{const m=new URLSearchParams(location.search).get('mood');if(m&&WORLDS[m]){setWorld(m);heroW=m}if(m!==null){const u=new URL(location.href);u.searchParams.delete('mood');history.replaceState(history.state,'',u)}}
 route();
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
 {const fr=document.getElementById('frame');if(fr){smartText(fr);brandNoTranslate(fr)}}
@@ -2492,12 +2492,14 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-host]')){e.prev
 /* The quiz has its own address (?quiz=sand): Back closes it, a shared link opens it, any page change closes it,
    the page behind is inert and focus goes back to whatever opened it (11 Dec 2026) */
 let QUIZ_TRIG=null,QUIZ_PUSHED=false;
-function quizURL(w){const u=new URL(location.href);if(w)u.searchParams.set('quiz',w);else u.searchParams.delete('quiz');return u}
+/* 12 Dec 2026 (Hania): no ?quiz= in the address; the open quiz is remembered in history.state so Back still closes it */
+const quizQ=()=>(history.state&&history.state.hqq)||new URLSearchParams(location.search).get('quiz');
+function quizURL(w){const u=new URL(location.href);u.searchParams.delete('quiz');return u}
 function closeQuizOverlay(f,viaPop){f=f||document.querySelector('iframe.hq-ovl');if(!f)return;f.remove();document.documentElement.classList.remove('hq-lock');const fr=document.getElementById('frame');if(fr)fr.inert=false;
-  if(!viaPop&&new URLSearchParams(location.search).get('quiz')){if(QUIZ_PUSHED){QUIZ_PUSHED=false;history.back()}else history.replaceState(history.state,'',quizURL(null))}
+  if(!viaPop&&quizQ()){if(QUIZ_PUSHED){QUIZ_PUSHED=false;history.back()}else{const st=Object.assign({},history.state);delete st.hqq;history.replaceState(st,'',quizURL(null))}}
   QUIZ_PUSHED=false;const t=QUIZ_TRIG;QUIZ_TRIG=null;if(t&&t.isConnected)t.focus({preventScroll:true})}
-addEventListener('popstate',()=>{const q=new URLSearchParams(location.search).get('quiz'),f=document.querySelector('iframe.hq-ovl');if(!q&&f){QUIZ_PUSHED=false;closeQuizOverlay(f,true)}else if(q&&!f)openQuiz(q,true)});
-function openQuiz(w,fromUrl){if(!/^(sand|sea|summit|snow)$/.test(w)||document.querySelector('iframe.hq-ovl'))return;QUIZ_TRIG=document.activeElement;if(!fromUrl&&new URLSearchParams(location.search).get('quiz')!==w){history.pushState(Object.assign({},history.state),'',quizURL(w));QUIZ_PUSHED=true}const fr=document.getElementById('frame');if(fr)fr.inert=true;const f=document.createElement('iframe');f.className='hq hq-full hq-ovl';f.title=w.charAt(0).toUpperCase()+w.slice(1)+' quiz';f.src='/quiz?embed=1&enter=1#'+w;/* B15 (10 Dec 2026): the loader goes the moment the quiz says its first question is on screen (m.ready), with a safety timeout */if(window.hoshiLoad){hoshiLoad.show(w);setTimeout(function(){hoshiLoad.now()},6000)}document.body.appendChild(f);document.documentElement.classList.add('hq-lock');f.focus()}
+addEventListener('popstate',()=>{const q=quizQ(),f=document.querySelector('iframe.hq-ovl');if(!q&&f){QUIZ_PUSHED=false;closeQuizOverlay(f,true)}else if(q&&!f)openQuiz(q,true)});
+function openQuiz(w,fromUrl){if(!/^(sand|sea|summit|snow)$/.test(w)||document.querySelector('iframe.hq-ovl'))return;QUIZ_TRIG=document.activeElement;if(!fromUrl&&quizQ()!==w){history.pushState(Object.assign({},history.state,{hqq:w}),'',quizURL(w));QUIZ_PUSHED=true}else if(fromUrl&&new URLSearchParams(location.search).get('quiz')){history.replaceState(Object.assign({},history.state,{hqq:w}),'',quizURL(w))}const fr=document.getElementById('frame');if(fr)fr.inert=true;const f=document.createElement('iframe');f.className='hq hq-full hq-ovl';f.title=w.charAt(0).toUpperCase()+w.slice(1)+' quiz';f.src='/quiz?embed=1&enter=1#'+w;/* B15 (10 Dec 2026): the loader goes the moment the quiz says its first question is on screen (m.ready), with a safety timeout */if(window.hoshiLoad){hoshiLoad.show(w);setTimeout(function(){hoshiLoad.now()},6000)}document.body.appendChild(f);document.documentElement.classList.add('hq-lock');f.focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hqenter]');if(!b)return;e.preventDefault();e.stopPropagation();openQuiz(b.dataset.hqenter)},true);
 
 /* Header transparency while scrolling */
