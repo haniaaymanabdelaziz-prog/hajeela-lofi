@@ -3638,3 +3638,17 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
 .bud-in span{font:600 .85rem var(--body);color:var(--ink-2)}
 .bud-in:focus-within{outline:2px solid var(--focus);outline-offset:2px}
 .cv-more .field .seg{align-self:start;align-items:center}.cv-more .field .seg .chip{height:auto}
+
+/* 12 Dec 2026 (Hania): the stamp moves more obviously, a float plus a wiggle every few seconds, so it reads as tappable */
+.hq-float{animation:hqWiggle 4.5s cubic-bezier(.45,0,.55,1) 1s infinite}
+@keyframes hqWiggle{
+  0%,60%,100%{transform:translate3d(0,0,0) rotate(0)}
+  30%{transform:translate3d(0,-8px,0) rotate(0)}
+  68%{transform:translate3d(0,-14px,0) rotate(-4deg)}
+  74%{transform:translate3d(0,-14px,0) rotate(3.5deg)}
+  80%{transform:translate3d(0,-10px,0) rotate(-2.5deg)}
+  86%{transform:translate3d(0,-4px,0) rotate(1deg)}
+  92%{transform:translate3d(0,0,0) rotate(0)}
+}
+@media (prefers-reduced-motion:reduce){.hq-float{animation:none}}
+.hq-win{top:calc(44% + 140px)}/* 12 Dec 2026: stamp is shorter without the 5% line, so the sticker follows its corner */
