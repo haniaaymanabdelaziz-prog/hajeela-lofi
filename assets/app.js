@@ -2191,7 +2191,7 @@ function renderRules(){
 function pick(w,e_scroll){
   capMoodPill();
   if(state.world===w)setWorld(null);else setWorld(w);
-  {const u=new URL(location.href);if(state.world)u.searchParams.set('mood',state.world);else u.searchParams.delete('mood');history.replaceState(history.state,'',u)}
+  /* 12 Dec 2026 (Hania): no ?mood= in the address any more; the mood stays on screen without changing the link */
   clearInterval(heroTimer);
   if(!e_scroll){rerender();return}
   document.querySelectorAll('[data-pick]').forEach(b=>{const on=b.dataset.pick===state.world;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
@@ -2399,7 +2399,7 @@ function bindSwipe(){
   card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
 }
 renderRules();
-{const m=new URLSearchParams(location.search).get('mood');if(m&&WORLDS[m]){setWorld(m);heroW=m}}
+{const m=new URLSearchParams(location.search).get('mood');if(m&&WORLDS[m]){setWorld(m);heroW=m}if(m!==null){const u=new URL(location.href);u.searchParams.delete('mood');history.replaceState(history.state,'',u)}}
 route();
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
 {const fr=document.getElementById('frame');if(fr){smartText(fr);brandNoTranslate(fr)}}
