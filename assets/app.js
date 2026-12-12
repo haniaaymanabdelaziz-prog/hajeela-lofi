@@ -2513,3 +2513,8 @@ document.addEventListener('submit',async e=>{const f=e.target.closest('[data-soo
   try{await HJ.sendRequest('app-notify','App launch: tell me when it is ready',[['Email',v],['Asked for','An email when the Hajeela app is out']],{email:v});f.hidden=true;const ok=document.getElementById('soonOk');if(ok)ok.hidden=false}
   catch(x){if(fail)fail.innerHTML=HJ.reqFail()}
   finally{b.disabled=false;b.removeAttribute('aria-busy')}});
+
+/* 12 Dec 2026 (Hania): footer link lists open and close on phones */
+(function(){function setup(){document.querySelectorAll('.foot-col').forEach(function(c){var h=c.querySelector('.fh');if(!h||h.dataset.fold)return;h.dataset.fold=1;h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','false');
+  var t=function(){var o=c.classList.toggle('open');h.setAttribute('aria-expanded',o?'true':'false')};h.addEventListener('click',t);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();new MutationObserver(setup).observe(document.body,{childList:true,subtree:false})})();
