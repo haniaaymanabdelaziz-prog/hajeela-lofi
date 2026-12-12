@@ -564,7 +564,7 @@ function heroCopy(){
   const w=state.world;
   if(!w)return `<h1>The joy of exploring, together.</h1>
     <p class="lead">We take groups into Egypt's deserts, seas, oases and night skies. Join a trip that is leaving soon, or let us build one around your people. Come with friends or come on your own.</p>
-    <div class="row"><a href="#trips" class="bl btn solid" data-go="trips">Explore trips</a><a href="#create" class="bl btn" data-go="create">Customise your experience</a></div>
+    <div class="row"><a href="#trips" class="bl btn solid" data-go="trips">Explore trips</a><a href="#create" class="bl btn" data-go="create">Create your own trip</a></div>
     <button class="hero-film" data-scroll="memories"><span class="hplay" aria-hidden="true"><i></i></span><span>See what a trip feels like</span></button>`;
   const i=ORDER.indexOf(w)+1;
   return `<h1>${HEAD[w][1]}</h1>
@@ -661,7 +661,7 @@ ${worldPanel()}
     <svg class="cp-svg" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path class="cp-base" d="M80 136 C185 136,185 62,290 62 C395 62,395 136,500 136 C605 136,605 62,710 62 C815 62,815 136,920 136"/><path class="cp-line" pathLength="1" d="M80 136 C185 136,185 62,290 62 C395 62,395 136,500 136 C605 136,605 62,710 62 C815 62,815 136,920 136"/></svg>
     ${[['What you love','Sand, sea, snow, food, culture, quiet or loud.'],['Who is coming','Friends, family, a partner or a whole team.'],['The occasion','A birthday, a honeymoon, an away day, just because.'],['Where','Egypt or abroad. Or tell us to surprise you.'],['Budget','A range is fine. We build around it.']].map((x,i)=>`<div class="cp-stop" role="listitem" style="--i:${i}"><i class="cp-dot" style="--cc:${['var(--c-sand)','var(--c-sea)','var(--c-summit)','var(--c-snow)','#482813'][i]};--cr:${[-8,6,-4,8,-6][i]}deg"><svg class="cpi" viewBox="0 0 100 100" aria-hidden="true">${CPI[i]}</svg><em>${i+1}</em></i><b>${x[0]}</b><span class="cp-hint"><span>${x[1]}</span></span></div>`).join('')}
   </div>
-  <div class="cp-act"><a href="#create-form" class="bl btn lg" data-go="create-form">Customise your experience</a><a href="#create" class="bl cp-sec" data-go="create">See trips we've created</a></div>
+  <div class="cp-act"><a href="#create-form" class="bl btn lg" data-go="create-form">Create your own trip</a><a href="#create" class="bl cp-sec" data-go="create">See trips we've created</a></div>
 </section>
 
 `};
@@ -1182,7 +1182,7 @@ V.manage=()=>{const m=state.mg,E=m.err||{};
 
 /* ---------- Path 02: Create ---------- */
 V.create=()=>`
-<section class="sec"><div class="stack" style="gap:6px">${N(5,'Create: two equal doors, friends and corporate')}<h1 class="pg">Customise your experience.</h1><p class="muted" style="max-width:46ch">Tell us what you have in mind and we will figure out the adventure together. Who is it for?</p></div>
+<section class="sec"><div class="stack" style="gap:6px">${N(5,'Create: two equal doors, friends and corporate')}<h1 class="pg">Create your own trip.</h1><p class="muted" style="max-width:46ch">Tell us what you have in mind and we will figure out the adventure together. Who is it for?</p></div>
 <div class="twodoors">
   <div class="door2">${ph('Photo · friends on a boat',200)}<h2>A trip for your people.</h2><p class="muted">Getaways, birthdays, bachelorettes, honeymoons and family weekends, planned around you.</p><div class="mini">${PLANS.slice(0,4).map(p=>`<button class="chip" data-plan="${p[0]}">${p[1]}</button>`).join('')}</div><a href="#create-form" class="bl btn solid" data-go="create-form">Plan with friends & family</a></div>
   <div class="door2">${ph('Photo · a team on a dune',200)}<h2>A day your team will talk about.</h2><p class="muted">Away days, team building, graduation trips and school groups, with one contact and a clear quote.</p><div class="mini">${[['Corporate experiences','Company'],['Team building','Company'],['University trips','University'],['Student groups','School']].map(x=>`<button class="chip" data-gpick="gt:${x[1]}" data-teamform="1">${x[0]}</button>`).join('')}</div><a href="#create-team" class="bl btn solid" data-go="create-team">Plan for your team</a></div>
@@ -1605,7 +1605,7 @@ function calData(){if(calData.c)return calData.c;const days={},get=k=>days[k]||(
     for(let j=0;j<t.dur;j++){const d=new Date(y,m,p[2]+j,12),c=get(iso(d)),wd=d.getDay();c.trips.push({run,first:j===0});if(t.dur>1&&wd!==5&&wd!==6&&!c.hol){c.take=true;off.push(DNS[wd]+' '+d.getDate())}}}));
   return calData.c=days}
 function calTrip(run){const t=run.t;return `<a href="#trip-${t.id}" class="bl calrow" data-go="trip-${t.id}">${sym(t.w,26)}<span><b>${t.t}</b><span class="mono muted">${run.x.d} · ${t.dur===1?'1 day':t.dur+' days'} · ${run.off.length?'take '+run.off.join(' + ')+' off':'no leave needed'}</span></span></a>`}
-function calLW(i){const l=LW[i];return `<div class="box" style="gap:8px"><span class="eyebrow">National holiday${l.est?' · estimate':''}</span><h3 style="margin:0">${l.name}</h3><div class="daystrip">${strip(l)}</div><span class="mono muted">${l.days.length} days in a row · ${l.note}</span><div><a href="#create-form" class="bl btn sm" data-go="create-form" data-lwpick="${i}">Customise your own for these days</a></div></div>`}
+function calLW(i){const l=LW[i];return `<div class="box" style="gap:8px"><span class="eyebrow">National holiday${l.est?' · estimate':''}</span><h3 style="margin:0">${l.name}</h3><div class="daystrip">${strip(l)}</div><span class="mono muted">${l.days.length} days in a row · ${l.note}</span><div><a href="#create-form" class="bl btn sm" data-go="create-form" data-lwpick="${i}">Create your own for these days</a></div></div>`}
 /* B3: open on the current month; if it has no trips left, on the next month that has some, with a note */
 function calStart(){const has=i=>{const m=CALM[i];return departures().some(d=>d.x.y===m.getFullYear()&&_MN.indexOf(d.mon)===m.getMonth())};if(has(0))return [0,''];for(let i=1;i<CALM.length;i++)if(has(i))return [i,`No trips left in ${MNF[CALM[0].getMonth()]}, so we opened on ${MNF[CALM[i].getMonth()]}.`];return [0,'']}
 V.weekends=()=>{if(state.calM==null){const c=calStart();state.calM=c[0];state.calNote=c[1]}const D_=calData(),mi=state.calM,m0=CALM[mi],y=m0.getFullYear(),mo=m0.getMonth(),n=new Date(y,mo+1,0).getDate(),lead=new Date(y,mo,1).getDay(),sel=state.calD;
@@ -1621,11 +1621,11 @@ V.weekends=()=>{if(state.calM==null){const c=calStart();state.calM=c[0];state.ca
     <div class="row">${c.hol?'<span class="pill">National holiday</span>':''}${we?'<span class="pill">Weekend</span>':''}${c.take?'<span class="pill">Take this day off</span>':''}${!c.hol&&!we&&!c.take?'<span class="pill">Work day</span>':''}</div>
     ${c.lw!=null?calLW(c.lw):''}
     ${c.trips.length?`<span class="eyebrow">Hajeela trips on this day</span>${c.trips.map(tr=>calTrip(tr.run)).join('')}`:`<p class="muted small" style="margin:0">Nothing of ours leaves this day yet. Make it yours.</p>`}
-    <a href="#create-form" class="bl btn ghost" data-go="create-form">Customise your own trip</a>`}
+    <a href="#create-form" class="bl btn ghost" data-go="create-form">Create your own trip</a>`}
   else side=`<h2 class="hcard" style="margin:0">In ${MNF[mo]}</h2>
     ${[...lws].map(calLW).join('')||'<p class="muted small" style="margin:0">No national holidays this month. Weekends are still yours.</p>'}
     ${runs.length?`<span class="eyebrow">Hajeela trips leaving</span>${runs.map(calTrip).join('')}`:'<p class="muted small" style="margin:0">No trips scheduled yet this month.</p>'}
-    <a href="#create-form" class="bl btn ghost" data-go="create-form">Customise your own trip</a>`;
+    <a href="#create-form" class="bl btn ghost" data-go="create-form">Create your own trip</a>`;
   return `
 <section class="sec"><div class="row between" style="align-items:end"><div class="stack">${N(8,"Egypt's long weekends calendar")}<h1 class="pg">Your year of days off.</h1><p class="muted" style="max-width:52ch;margin:0">Tap any day. See the holiday, the trips leaving, and the one day worth asking for.</p></div></div>
 <div class="calkey" aria-label="Key"><span><i style="background:var(--ink);border-color:var(--ink)"></i>National holiday</span><span><i style="background:var(--fill-2);border-color:var(--fill-2)"></i>Weekend</span><span><span class="ct" style="padding-right:7px">${ORDER.map(w=>sym(w,13)).join('')}<em>Trip</em></span>Hajeela trip, marked with its world</span><span><i style="border:1.5px dashed var(--ink)"></i>Day you need to take off</span></div>
@@ -1844,7 +1844,7 @@ V.sitemap=()=>{const tree=[
  ['04 Our World','',[['About Hajeela','world'],['Our philosophy','world'],['Our people','world'],['Travel journal','reads'],['Hajeela favs','favs']]],
  ['05 Help & support','',[['Manage your booking','manage'],['FAQs','help'],['Contact us','help'],['Booking process','help'],['Payment information','help'],['Cancellation policy','help'],['Terms & privacy','help']]],
  ['Booking flow','Transactional',[['Select departure','book-ras-mohamed'],['Traveller details','book-ras-mohamed'],['Booking summary','book-ras-mohamed'],['Payment','book-ras-mohamed'],['Confirmation','book-ras-mohamed']]]];
- const ideas=[[1,'App QR code','Home, booking confirmation, app page','app'],[2,'Discover, book, pay, download the app','Path 01 checkout','book-ras-mohamed'],[3,'Level system + 4 logos','Home chooser, listing filters, trip page','trips'],[4,'Hajeela favs','Our World','favs'],[5,'Customise your own trip','Path 02: Create','create'],[6,'About + founders','Our World','world'],[7,'Destination details','Trip detail','trip-ras-mohamed'],[8,'Long weekends','Explore, Create form','weekends'],[9,'Mood test','Explore','match'],[10,'Community in the app (was: who is travelling)','Trip detail, confirmation','trip-siwa'],[11,'Reason first','Create, step 1','create-form'],[12,'Reads','Travel journal','reads']];
+ const ideas=[[1,'App QR code','Home, booking confirmation, app page','app'],[2,'Discover, book, pay, download the app','Path 01 checkout','book-ras-mohamed'],[3,'Level system + 4 logos','Home chooser, listing filters, trip page','trips'],[4,'Hajeela favs','Our World','favs'],[5,'Create your own trip','Path 02: Create','create'],[6,'About + founders','Our World','world'],[7,'Destination details','Trip detail','trip-ras-mohamed'],[8,'Long weekends','Explore, Create form','weekends'],[9,'Mood test','Explore','match'],[10,'Community in the app (was: who is travelling)','Trip detail, confirmation','trip-siwa'],[11,'Reason first','Create, step 1','create-form'],[12,'Reads','Travel journal','reads']];
  const tpl=[['Homepage','Home'],['Listing','All trips, upcoming, search results'],['Destination','Siwa, Dahab, Fayoum…'],['Experience category','Diving, camping, hiking…'],['Trip detail','Every trip'],['Custom experience','Create landing'],['B2B landing','Groups'],['Editorial','About, stories, careers'],['Form','Planning form, group enquiry'],['Transactional','Checkout, payment, confirmation, proposal'],['Support','FAQs, policies, contact, manage booking']];
  return `<section class="sec"><div class="stack"><h1 class="pg">Sitemap</h1><p class="muted">Main navigation: Explore · Create · Our World · Get the app · Upcoming trips. Discover yourself lives in Explore, Groups in Create. Contact and FAQs live in the footer and Help.</p></div>
  <div class="grid g3">${tree.map(s=>`<div class="box"><h3>${s[0]}</h3>${s[1]?`<span class="mono muted">${s[1]}</span>`:''}<div class="stack" style="gap:4px">${s[2].map(p=>`<a href="#${p[1]}" class="bl btn ghost sm" style="justify-content:flex-start" data-go="${p[1]}">${p[0]}</a>`).join('')}</div></div>`).join('')}</div></section>
