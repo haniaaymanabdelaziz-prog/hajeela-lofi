@@ -3733,3 +3733,8 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
 .ls.mo-card.in .ls-img .ph{animation-duration:.6s}
 .hq-float{will-change:transform}
 
+/* 12 Dec 2026 (Hania: "Enter Summit and 5% overlap too much"): on phones the six-sided Summit stamp is wider so its words sit inside the shape, and the 5% sticker sits at the stamp's lower-left corner instead of over the words. Other moods unchanged. */
+@media (max-width:700px){
+  html body #hqEnter.ens-summit{width:184px!important;min-width:184px!important;max-width:none!important;padding:12px 38px!important}
+  .hq-float:has(.ens-summit) .hq-win{right:166px!important;bottom:206px!important}
+}
