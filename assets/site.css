@@ -3673,3 +3673,5 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
   .foot-col.open{padding-bottom:10px}
 }
 @media (max-width:700px){.foot-contact a:not(:where(.bl)).big{padding:4px 0!important}}
+/* 12 Dec 2026 (Hania): less space between the social icons and the Terms / Privacy / (c) line on phones */
+@media (max-width:700px){.foot .social{margin-bottom:0!important}.foot .legal{padding-top:4px!important;margin-top:0!important}}
