@@ -3737,6 +3737,7 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
 @media (max-width:700px){
   html body #hqEnter.ens-summit{width:184px!important;min-width:184px!important;max-width:none!important;padding:12px 38px!important}
   .hq-float:has(.ens-summit) .hq-win{right:166px!important;bottom:206px!important}
+}
 /* 12 Dec 2026 (Hania): trip cards are light at rest and darken on hover, so the text stands out when you point at a card. */
 /* Hania 04:09: on hover the old, darker shade fades back in (same gradient as before 12 Dec); at rest cards stay light */
 @media (hover:hover) and (pointer:fine){
