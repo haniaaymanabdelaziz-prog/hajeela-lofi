@@ -3759,3 +3759,12 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
 @media (max-width:900px){.nye-top{grid-template-columns:1fr}.nye-steps{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.nye-steps{grid-template-columns:1fr}}
 .nye .btn,.nye-ar .btn{border-radius:999px}
+
+/* 12 Dec 2026 (Hania): Host with us. "Get in touch" is a real button (the site's rounded pill) so the action is clear; on phones the card loses its empty bottom space and the sticker sits on the card's bottom-right corner */
+.hb-go{background:#482813;color:#ebebdc;border-bottom:0;border-radius:999px;padding:13px 22px;margin-top:6px;display:inline-flex;align-items:center;gap:8px;letter-spacing:.02em}
+.hb-go svg{color:inherit}
+@media (hover:hover) and (pointer:fine){.hostband:hover .hb-go{background:#2f190b}}
+@media (max-width:640px){
+  .hostband{padding-bottom:28px!important;margin-bottom:34px;overflow:visible!important;contain:none!important}
+  .hb-stk{top:auto!important;bottom:-36px!important;right:-4px!important;width:104px!important;transform:rotate(6deg)!important}
+}
