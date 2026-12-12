@@ -3785,6 +3785,7 @@ img.tg-s2{width:136px;right:-90px;bottom:-56px}
 @media (max-width:640px){
   .hostband{padding-bottom:28px!important;margin-bottom:34px;overflow:visible!important;contain:none!important}
   .hb-stk{top:auto!important;bottom:-36px!important;right:-4px!important;width:104px!important;transform:rotate(6deg)!important}
+}
 /* 12 Dec 2026 (Hania): footer stickers on the right of the contact block, phones only */
 .foot-stk{display:none}
 @media (max-width:700px){
