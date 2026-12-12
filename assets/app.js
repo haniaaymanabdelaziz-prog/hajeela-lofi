@@ -2016,8 +2016,20 @@ const OGJPG=['fayoum','siwa','white-desert','ras-mohammed','dahab','hurghada','m
 function setMeta(h,base,arg){const d=pageDesc(h,base,arg).trim(),T=document.title,u='https://www.hajeela.com'+pathOf(h);
   const m=(sel,attr,val)=>{let e=document.head.querySelector(sel);if(!e){e=document.createElement(sel.startsWith('link')?'link':'meta');const k=/\[(\w+)="([^"]+)"\]/.exec(sel);e.setAttribute(k[1],k[2]);document.head.appendChild(e)}e.setAttribute(attr,val)};
   m('meta[name="description"]','content',d);m('meta[property="og:description"]','content',d);m('meta[property="og:title"]','content',h==='home'?'The joy of exploring, together.':T.replace(/ · Hajeela$/,''));m('meta[property="og:url"]','content',u);m('link[rel="canonical"]','href',u);
-  {const t=(base==='trip'||base==='book')&&byId(arg),dd=base==='dest'?arg:t&&t.dest;m('meta[property="og:image"]','content','https://www.hajeela.com/'+(dd&&OGJPG.includes(dd)?dd:'og-image')+'.jpg')}
-  m('meta[name="robots"]','content',state.nf||/^book-|^sent$/.test(h)||INTERNAL.includes(h)?'noindex':'index,follow')}
+  {const t=(base==='trip'||base==='book')&&byId(arg),dd=base==='dest'?arg:t&&t.dest;m('meta[property="og:image"]','content','https://www.hajeela.com/'+(dd&&OGJPG.includes(dd)?dd:'og-logo')+'.jpg')}
+  m('meta[name="robots"]','content',state.nf||/^book-|^sent$/.test(h)||INTERNAL.includes(h)?'noindex':'index,follow');
+  /* 12 Dec 2026 (Hania, Google): labels that tell Google what Hajeela is, and each trip's dates as events with price, place and availability */
+  {const S='https://www.hajeela.com',org={'@type':'TravelAgency','@id':S+'/#hajeela',name:'Hajeela',url:S+'/',logo:S+'/img/brand/icon-512.png',image:S+'/og-logo.jpg',slogan:'The joy of exploring, together',description:DESC0,telephone:'+201277113337',email:'info@hajeela.com',areaServed:{'@type':'Country',name:'Egypt'},sameAs:['https://www.instagram.com/hajeela.egy/','https://www.tiktok.com/@hajeela.egy']};
+   const g=[org,{'@type':'WebSite','@id':S+'/#site',url:S+'/',name:'Hajeela',publisher:{'@id':S+'/#hajeela'}}];
+   const t=base==='trip'&&!state.nf&&byId(arg);
+   if(t){const de=destOf(t.dest)||{},cc={greece:'GR',switzerland:'CH',austria:'AT',lebanon:'LB'}[t.dest]||'EG',img=timg(t.id,'hero')||timg(t.id,'card');
+     t.dates.filter(x=>x.left!==0&&/^\d{4}-\d\d-\d\d$/.test(x.iso||'')).forEach(x=>{const e=new Date(x.iso+'T00:00:00Z');e.setUTCDate(e.getUTCDate()+Math.max(0,(t.dur||1)-1));
+       g.push({'@type':'Event',name:t.t,description:d,startDate:x.iso,endDate:e.toISOString().slice(0,10),eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',
+         location:{'@type':'Place',name:String(de.n||t.dest).split(' · ')[0],address:{'@type':'PostalAddress',addressRegion:String(de.n||t.dest).split(' · ')[0],addressCountry:cc}},
+         image:img?[S+img]:[S+'/og-logo.jpg'],organizer:{'@id':S+'/#hajeela'},
+         offers:t.price==null?undefined:{'@type':'Offer',url:u,price:String(t.price),priceCurrency:'EGP',availability:'https://schema.org/'+(x.few||(x.left!=null&&x.left<=8)?'LimitedAvailability':'InStock'),validFrom:'2026-01-01'}})})}
+   let el=document.getElementById('ldjson');if(!el){el=document.createElement('script');el.type='application/ld+json';el.id='ldjson';document.head.appendChild(el)}
+   el.textContent=JSON.stringify({'@context':'https://schema.org','@graph':g})}}
 /* B9: internal pages (UX flows, states, sitemap, proposal) only with ?dev; in production they are not found */
 const INTERNAL=['flows','states','sitemap','proposal'];
 /* Trip addresses (11 Dec 2026): the public slug matches the title. Internal ids stay as they are; old addresses
@@ -2067,7 +2079,7 @@ function route(){
   else if(V[h]&&h!=='notfound')html=V[h]();
   else if(h==='home')html=V.home();
   else {html=V.notfound();state.nf=true}
-  view.innerHTML=html;cleanDev(view);smartText(view);brandNoTranslate(view);
+  view.innerHTML=html;view.removeAttribute('data-pre');/* 12 Dec 2026: the page file's prewritten copy (for Google) is replaced in this same step */cleanDev(view);smartText(view);brandNoTranslate(view);
   if(!document.documentElement.classList.contains('routed')){document.documentElement.classList.add('routed');/* Speed: the loader goes on the first frame after the first view, no minimum time */requestAnimationFrame(()=>{if(window.hoshiLoad)hoshiLoad.now()});{const l=view.querySelector('img[data-lcp]');if(l&&!l.complete){l.addEventListener('load',phOpen,{once:true});l.addEventListener('error',phOpen,{once:true});setTimeout(phOpen,2500)}else phOpen()}}
   document.title=pageTitle(h,base,arg);setMeta(h,base,arg);
   /* U-NAV1: the header button is 'Upcoming trips', or 'Request to book' on a trip page. Get the app lives in the menu and footer. */
