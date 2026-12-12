@@ -3546,3 +3546,17 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
  .menuov .mo-links{gap:24px!important}
  .menuov .mo-links .mo-sub :is(button,a:where(.bl)){min-height:44px!important}/* 11 Dec 2026 (Hania): 44px for thumbs on phones; desktop keeps 30px */
 }
+
+/* 12 Dec 2026 (Hania): on phones the hero buttons stack, quiz first, both full width */
+@media (max-width:700px){.hero-copy .row{flex-direction:column;align-items:stretch;gap:10px}.hero-copy .row>.btn{width:100%;justify-content:center}}
+
+/* 12 Dec 2026 (Hania): "Win 5% off" sticker on the quiz stamp. Decorative only, the stamp stays the thing you tap */
+.hq-stk{position:absolute;inset:0;pointer-events:none}
+.hq-stk img{position:absolute;height:auto;filter:drop-shadow(0 6px 12px rgba(72,40,19,.2))}
+.hq-win{width:92px;right:calc(max(4vw,24px) + 152px);top:calc(44% + 168px);transform:rotate(-14deg);z-index:5}
+@media (max-width:700px){.hq-win{width:62px;right:108px;top:auto;bottom:226px}}
+@media (max-width:600px){.hq-win{right:100px}}
+@media (max-width:400px){.hq-win{width:58px;right:90px;bottom:228px}}
+@media (max-width:370px){.hq-win{width:54px;right:78px;bottom:222px}}
+/* 12 Dec 2026 (Hania): hero buttons are pills, like the Upcoming trips button */
+.hero-copy .row>.btn{border-radius:999px;padding-left:26px;padding-right:26px}

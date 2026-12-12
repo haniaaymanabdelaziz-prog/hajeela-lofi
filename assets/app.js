@@ -566,7 +566,7 @@ function heroCopy(){
   const i=ORDER.indexOf(w)+1;
   return `<h1>${HEAD[w][1]}</h1>
     <p class="lead">${HEROLINE[w]}</p>
-    <div class="row"><a href="#trips-${w}" class="bl btn solid" data-go="trips-${w}">See ${WORLDS[w].name} trips</a></div>`;/* 11 Dec 2026 (Hania): one quiz entry on the hero, the sticker */
+    <div class="row"><button type="button" class="bl btn solid" data-hqenter="${w}">Play the ${WORLDS[w].name} quiz</button><a href="#trips-${w}" class="bl btn" data-go="trips-${w}">See ${WORLDS[w].name} trips</a></div>`;/* 12 Dec 2026 (Hania): the quiz gets a real button (solid), trips become secondary; the sticker stays clickable as a bonus */
 }
 function heroCap(){return ''}
 function worldPanel(){return '<span id="worldPanel" hidden></span>';
@@ -612,7 +612,7 @@ const ls=featDeps(TRIPS).filter(d=>d.t.id!=='lebanon-cedars').slice(0,4);return 
       <path id="land2" fill="var(--fill-2)" opacity=".7" stroke="none"/>
     </svg>
         <div class="hero-copy" id="heroCopy">${N('S','Seasats: full-bleed horizon morphs between worlds')}${heroCopy()}</div>
-    <button class="hq-enter ens-${state.world||heroW}" id="hqEnter" data-hqenter="${state.world||heroW}" style="--wc:var(--c-${state.world||heroW})"><small class="hq-k"><span id="hqK">${WORLDS[state.world||heroW].name}</span> quiz</small><span class="hq-e1"><span class="ln">Enter</span><span class="ln"><b id="hqName">${WORLDS[state.world||heroW].name}</b></span></span><span class="hq-e2"><span class="ln">and win 5% off</span><span class="ln">your next trip</span></span><span class="hq-ic" id="hqIc">${wicon(state.world||heroW,30)}</span></button>
+    <button class="hq-enter ens-${state.world||heroW}" id="hqEnter" data-hqenter="${state.world||heroW}" style="--wc:var(--c-${state.world||heroW})"><small class="hq-k"><span id="hqK">${WORLDS[state.world||heroW].name}</span> quiz</small><span class="hq-e1"><span class="ln">Enter</span><span class="ln"><b id="hqName">${WORLDS[state.world||heroW].name}</b></span></span><span class="hq-e2"><span class="ln">and win 5% off</span><span class="ln">your next trip</span></span><span class="hq-ic" id="hqIc">${wicon(state.world||heroW,30)}</span></button><span class="hq-stk" aria-hidden="true"><img class="hq-win" src="/img/stickers/win-5-off.webp" alt="" width="348" height="360"></span>
     <span class="hero-lab">Full-bleed film from real trips · short loops, people first · the horizon line stays as our signature</span>
     <button class="scrollcue" data-scroll="upcoming" aria-label="Scroll to explore trips"><span>Scroll to explore trips</span><i></i></button>
     <div class="hero-cap" id="heroCap">${heroCap()}</div>
