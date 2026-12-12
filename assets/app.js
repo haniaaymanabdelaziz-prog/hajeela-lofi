@@ -1649,7 +1649,7 @@ const FAVX=[
 FAVS.forEach((f,i)=>{f.x=FAVX[i]});
 V.favs=()=>{const k=state.favK;return `
 <section class="sec"><div class="stack">${N(4,'Hajeela favs')}<h1 class="pg">What we keep going back for.</h1><p class="muted" style="max-width:56ch">Every fav has two things behind it: the first time we found it, and the local who made it what it is. That is why we keep going back, and why we want you there too.</p></div>
-<div class="dfil" role="group" aria-label="Kind of fav">${['All','Fav moment','Fav taste','Fav corner','Fav people'].map(x=>`<button class="${k===x?'on':''}" data-favk="${x}" aria-pressed="${k===x}">${x==='All'?'All':x+'s'}</button>`).join('')}</div>
+<div class="dfil" role="group" aria-label="Kind of fav">${['All','Fav moment','Fav taste','Fav corner','Fav people'].map(x=>`<button class="${k===x?'on':''}" data-favk="${x}" aria-pressed="${k===x}">${x==='All'?'All':x==='Fav people'?x:x+'s'}</button>`).join('')}</div>
 <div class="favE-list">${FAVS.filter(f=>k==='All'||f.k===k).map(f=>`<article class="favE"><div class="favE-l"><span class="mono">${WORLDS[f.w].name} · ${f.k}</span></div>
   <div class="favE-r"><p class="favE-q">${f.t}</p>
    <div class="favE-imgs"><div>${ph('Photo · '+f.t,380)}</div><div>${ph('Photo · '+f.x[2],380)}<p class="favE-cap"><b>${f.x[2]}.</b> ${f.x[3]}</p></div></div>
