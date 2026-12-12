@@ -3742,3 +3742,5 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
   .ls .ls-img .ph{transition:filter .3s var(--ease-o,ease)}
   .ls:hover .ls-img .ph,.ls:focus-within .ls-img .ph{filter:brightness(.62)}
 }
+/* 12 Dec 2026: a four-photo journal gallery sits two by two */
+@media (min-width:701px){.art-gal:has(>figure:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
