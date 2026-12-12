@@ -3726,3 +3726,10 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
 .ls h3,.ls .ls-t,.ls .ls-av,.ls .ls-meta{text-shadow:0 1px 12px rgba(0,0,0,.35)}
 @media (max-width:700px){.ls::after{background:linear-gradient(to top,rgba(0,0,0,.66) 0%,rgba(0,0,0,.5) 30%,rgba(0,0,0,.22) 52%,rgba(0,0,0,0) 70%)}}
 .ls .tcard-moment{text-shadow:0 1px 12px rgba(0,0,0,.35)}
+
+/* 12 Dec 2026 (Hania: "I want a fast website"): photos settle in quickly instead of a slow 1.8-1.9 s zoom that looked like loading; the floating quiz stamp gets its own layer so its motion costs nothing while scrolling. */
+@keyframes mo-settle{from{transform:scale(1.04)}}
+.mo-img.in .ph,.tcard.mo-tc.in .tcard-img .ph{animation-duration:.6s}
+.ls.mo-card.in .ls-img .ph{animation-duration:.6s}
+.hq-float{will-change:transform}
+
