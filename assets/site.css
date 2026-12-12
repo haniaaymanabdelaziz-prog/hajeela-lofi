@@ -538,7 +538,7 @@ html.tv-lock,html.tv-lock body{overflow:hidden}
 .arrow span{font-family:var(--mono);font-size:.74rem;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
 .swipe{text-align:left}
 @media (max-width:640px){.deck-row{grid-template-columns:1fr 1fr;row-gap:16px}.deck-row .deck{grid-column:1/-1;grid-row:1;justify-self:center}.arrow.no{justify-self:end;margin-right:10px}.arrow.yes{justify-self:start;margin-left:10px}.arrow{grid-auto-flow:column;align-items:center}.arrow.yes span{order:2}.arrow i{width:56px;height:56px}}
-.nores{display:grid;gap:14px;justify-items:start;max-width:46ch;padding:clamp(40px,8vw,96px) 0}
+.nores{display:grid;gap:14px;justify-items:start;max-width:46ch;padding:clamp(16px,2.5vw,28px) 0 clamp(40px,8vw,96px)}
 .nores p{margin:0 0 10px}
 .nores-link{background:none;border:0;padding:0;min-height:44px;color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media (hover:hover) and (pointer:fine){
