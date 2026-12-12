@@ -3673,3 +3673,13 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
   .foot-col.open{padding-bottom:10px}
 }
 @media (max-width:700px){.foot-contact a:not(:where(.bl)).big{padding:4px 0!important}}
+/* 12 Dec 2026 (Hania): smooth but obvious. Three independent eased loops (bob, sway, breathe) on separate properties, so the motion never jumps */
+.hq-float{animation:hqBob 2.4s ease-in-out infinite alternate,hqSway 3.6s ease-in-out infinite alternate,hqBreathe 2.4s ease-in-out infinite!important;transform:none;transform-origin:85% 60%}
+@keyframes hqBob{from{translate:0 2px}to{translate:0 -12px}}
+@keyframes hqSway{from{rotate:-2.5deg}to{rotate:2.5deg}}
+@keyframes hqBreathe{0%,100%{scale:1}50%{scale:1.045}}
+@media (hover:hover) and (pointer:fine){.hq-float:has(#hqEnter:hover){animation-play-state:paused}}
+@media (prefers-reduced-motion:reduce){.hq-float{animation:none!important}}
+/* 12 Dec 2026 (Hania): on phones the two hero buttons sit side by side */
+@media (max-width:700px){.hero-copy .row{flex-direction:row!important;align-items:stretch;gap:8px}.hero-copy .row>.btn{flex:1 1 0;width:auto!important;min-width:0;padding-left:10px!important;padding-right:10px!important;font-size:14px;white-space:nowrap}}
+@media (max-width:360px){.hero-copy .row>.btn{font-size:13px;padding-left:8px!important;padding-right:8px!important}}
