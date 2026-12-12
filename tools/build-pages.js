@@ -3,7 +3,8 @@
    share preview, this script opens each page in a browser, reads the tags the app sets, and writes a copy of
    index.html with those tags at the matching path (cleanUrls: /trips/dahab is served from trips/dahab.html).
    It also writes 404.html and sitemap.xml.
-   Run after ANY change to index.html, assets/app.js or the trips data:   node tools/build-pages.js
+   Run after ANY change to index.html, assets/app.js or the trips data:   node tools/build-pages.js && python3 tools/prerender.py
+   (12 Dec 2026: prerender.py then writes each page's content and Google labels into its file; always run both, in that order)
    Needs: node, playwright, a Chrome at /usr/bin/google-chrome (or set CHROME). */
 const fs=require('fs'),path=require('path'),http=require('http');
 let chromium;try{({chromium}=require('playwright'))}catch(e){({chromium}=require(process.env.PLAYWRIGHT||'/home/claude/tools/node_modules/playwright'))}
@@ -33,7 +34,7 @@ function page(m){let h=shell;
   while(q.length){const u=q.shift();if(seen.has(u))continue;await p.goto(B+u,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>document.documentElement.classList.contains('routed'));const m=await read();seen.set(u,m);
     for(const l of m.links)if(!seen.has(l)&&!q.includes(l))q.push(l);
     if(/^\/trips\/[^/]+$/.test(u)&&!/^\/trips\/(sand|sea|summit|snow|kind-)/.test(u)){const bk=u.replace('/trips/','/book/');if(!seen.has(bk)&&!q.includes(bk))q.push(bk)}}
-  for(const u0 of ['/sent','/play/sand','/play/sea','/play/summit','/play/snow']){if(!seen.has(u0)){await p.goto(B+u0);await p.waitForFunction(()=>document.documentElement.classList.contains('routed'));seen.set(u0,await read())}}
+  for(const u0 of ['/new-years-eve-egypt','/sent','/play/sand','/play/sea','/play/summit','/play/snow']){if(!seen.has(u0)){await p.goto(B+u0);await p.waitForFunction(()=>document.documentElement.classList.contains('routed'));seen.set(u0,await read())}}
   for(const w of ['sand','sea','summit','snow']){const u='/trips/'+w;if(!seen.has(u)){await p.goto(B+u);await p.waitForFunction(()=>document.documentElement.classList.contains('routed'));seen.set(u,await read())}}
   /* not found */
   await p.goto(B+'/this-page-does-not-exist');await p.waitForFunction(()=>document.documentElement.classList.contains('routed'));const nf=await read();

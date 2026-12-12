@@ -28,6 +28,8 @@ def clean(html):
     # photos held back for later loading: give them their real address
     html = re.sub(r' src="' + re.escape(BLANK) + r'" data-dsrc="', ' src="', html)
     html = html.replace(' data-dsrcset="', ' srcset="').replace(' data-dsrc="', ' src="')
+    # dev-only notes (hidden for visitors) are not for Google either
+    html = re.sub(r'<(p|div|section|aside)\b[^>]*class="[^"]*\b(?:tx-ph|hero-lab|bk-proto|proto)\b[^"]*"[^>]*>.*?</\1>', '', html, flags=re.S)
     # embedded quiz frames would load in the background: leave them out
     html = re.sub(r'<iframe\b.*?</iframe>', '', html, flags=re.S)
     return html
