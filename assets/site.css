@@ -3230,9 +3230,9 @@ html:not(.over-hero) .nav{background:rgba(244,244,234,.96)!important;border-bott
 @media (max-width:760px){.tx-gal{grid-template-columns:1fr 1fr!important;grid-auto-rows:auto!important;gap:10px!important}
  .tx-gal figure,.tx-gal .g0,.tx-gal .g1,.tx-gal .g2,.tx-gal .g3,.tx-gal .g4,.tx-gal .g5{grid-column:auto!important;grid-row:auto!important;aspect-ratio:4/5}
  .tx-gal .g0,.tx-gal .g5{grid-column:1/-1!important;aspect-ratio:4/3}}
-svg.hb-stk{width:clamp(150px,16vw,230px)!important}
-@media(max-width:640px){svg.hb-stk{width:120px!important}}
-svg.stk,svg.hb-stk{overflow:visible}
+.hb-stk{width:clamp(150px,16vw,230px)!important}
+@media(max-width:640px){.hb-stk{width:120px!important}}
+svg.stk,.hb-stk{overflow:visible}
 /* 'Let's plan it together' as a real Hajeela sticker: pill, cream die-cut edge, soft shadow (10 Dec 2026) */
 .cv-tag{border:0!important;outline:0!important;border-radius:999px!important;background:#482813!important;color:#ebebdc!important;padding:14px 26px 12px!important;box-shadow:0 0 0 7px #f8f7ef,0 10px 18px -6px rgba(72,40,19,.28)!important;transform:rotate(-3deg)!important;margin:12px 0 10px 10px!important}
 /* header: no bar, just the logo and buttons pinned (10 Dec 2026) */
@@ -3285,10 +3285,10 @@ input[type=checkbox],input[type=radio]{accent-color:#482813}
 html .nav{transition:transform 300ms var(--ease-o),background-color .25s,box-shadow .25s!important}html.nav-hid .nav{transform:translateY(-120%)}html.nav-hid{--navh:0px!important}.tx-nav{transition:transform 300ms var(--ease-o)}
 .cv-tagw{position:relative;display:inline-block;margin:30px 0 56px;padding-right:20px}.cv-tagw .cv-tag{font-size:clamp(22px,2.8vw,32px)!important;padding:18px 34px 15px!important}
 .cv-tagw .cv-tag{position:relative;z-index:1}
-svg.tg-s{position:absolute;z-index:2;height:auto;overflow:visible;filter:drop-shadow(0 6px 10px rgba(72,40,19,.2));pointer-events:none}
+.tg-s{position:absolute;z-index:2;height:auto;overflow:visible;filter:drop-shadow(0 6px 10px rgba(72,40,19,.2));pointer-events:none}
 svg.tg-s1{width:110px;right:-10px;top:-40px;transform:rotate(9deg)}
-svg.tg-s2{width:130px;left:30px;bottom:-62px;transform:rotate(-10deg)}
-@media (max-width:640px){.cv-tagw{padding-right:10px;margin:24px 0 50px}.cv-tagw .cv-tag{font-size:23px!important;padding:17px 28px 14px!important}svg.tg-s2{width:112px;left:16px;bottom:-56px}.cv-tagw{margin-bottom:62px!important}}
+.tg-s2{width:130px;left:30px;bottom:-62px;transform:rotate(-10deg)}
+@media (max-width:640px){.cv-tagw{padding-right:10px;margin:24px 0 50px}.cv-tagw .cv-tag{font-size:23px!important;padding:17px 28px 14px!important}.tg-s2{width:112px;left:16px;bottom:-56px}.cv-tagw{margin-bottom:62px!important}}
 html .nav{transition:transform 300ms var(--ease-o),background-color .25s,box-shadow .25s!important}html.nav-hid .nav{transform:translateY(-120%)}html.nav-hid{--navh:0px}.tx-nav{transition:transform 300ms var(--ease-o)}
 html:not(.over-hero) .nav{background:#ebebdc!important;box-shadow:0 1px 0 rgba(72,40,19,.08),0 8px 20px -12px rgba(72,40,19,.25)!important;pointer-events:auto}
 html body .tc-cta{display:none!important}
@@ -3560,3 +3560,48 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 @media (max-width:370px){.hq-win{width:54px;right:78px;bottom:222px}}
 /* 12 Dec 2026 (Hania): hero buttons are pills, like the Upcoming trips button */
 .hero-copy .row>.btn{border-radius:999px;padding-left:26px;padding-right:26px}
+/* 12 Dec 2026 (Hania): six sticker-sheet stickers in the gallery, in overlapping pairs, no yellows */
+.memed .k-5{left:25.5%;top:3%;--sw:clamp(104px,8.5vw,132px);--sr:-7deg;z-index:4}
+.memed .k-6{left:29.5%;top:12%;--sw:clamp(76px,6vw,94px);--sr:8deg;z-index:5}
+.memed .k-7{right:26.5%;top:2%;--sw:clamp(92px,7.5vw,116px);--sr:7deg;z-index:4}
+.memed .k-8{right:30.5%;top:10%;--sw:clamp(70px,5.5vw,86px);--sr:-6deg;z-index:5}
+.memed .k-9{right:26.5%;top:62%;--sw:clamp(88px,7vw,108px);--sr:-7deg;z-index:4}
+.memed .k-10{right:27.5%;top:77%;--sw:clamp(104px,8.5vw,130px);--sr:5deg;z-index:5}
+@media (max-width:700px){
+  .memed .k-7,.memed .k-8{display:none}
+  .memed .k-5{left:auto;right:1%;top:30%;--sw:104px;--sr:6deg}
+  .memed .k-6{left:auto;right:25%;top:28%;--sw:70px;--sr:-8deg}
+  .memed .k-10{left:1%;right:auto;top:71%;--sw:108px;--sr:-6deg}
+  .memed .k-9{left:28%;right:auto;top:75%;--sw:78px;--sr:9deg}
+}
+img.hb-stk,img.tg-s,img.stk{height:auto}
+img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rotate(8deg)}
+@media (max-width:640px){img.tg-s2{width:86px;right:-6px;left:auto;top:auto;bottom:-58px}}
+/* 12 Dec 2026 (Hania): no picture on the app coming-soon page */
+.as{grid-template-columns:minmax(0,1fr);min-height:56vh}
+/* 12 Dec 2026 (Hania): sheet versions of the first four stickers kept at the old, lighter size */
+.memed .k-1{--sw:clamp(92px,7.5vw,112px)}
+.memed .k-2{--sw:clamp(66px,5.2vw,80px)}
+.memed .k-3{--sw:clamp(60px,4.8vw,74px)}
+.memed .k-4{--sw:clamp(60px,4.8vw,74px)}
+@media (max-width:700px){.memed .k-1{--sw:96px}.memed .k-2{--sw:74px}}
+/* 12 Dec 2026 (Hania): five gallery stickers; on phones every one sits on a photo corner, none floating */
+@media (max-width:700px){
+  .memed{padding-bottom:var(--sp5,64px)!important}
+  .memed .k-5{left:auto!important;right:1%!important;top:318px!important;bottom:auto!important;--sw:100px}
+  .memed .k-2{left:1%!important;right:auto!important;top:322px!important;bottom:auto!important;--sw:76px}
+  .memed .k-9{left:auto!important;right:2%!important;top:556px!important;bottom:auto!important;--sw:82px}
+  .memed .k-1{left:2%!important;right:auto!important;top:748px!important;bottom:auto!important;--sw:100px}
+  .memed .k-7{display:none}
+}
+/* 12 Dec 2026 (Hania): stickers on the far-left photos too (desktop) */
+@media (min-width:701px){
+  .memed .k-2{left:13%;right:auto;top:44%;--sr:-7deg}
+  .memed .k-1{left:1%;right:auto;top:83%;--sr:6deg}
+}
+/* 12 Dec 2026 (Hania): sizes for the shape-mix stickers */
+.memed .k-1{--sw:clamp(86px,7vw,106px)}
+.memed .k-2{--sw:clamp(100px,8vw,124px)}
+.memed .k-5{--sw:clamp(70px,5.6vw,88px)}
+.memed .k-7{--sw:clamp(100px,8vw,124px)}
+@media (max-width:700px){.memed .k-1{--sw:88px}.memed .k-2{--sw:100px}.memed .k-5{--sw:74px}}
