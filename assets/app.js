@@ -587,7 +587,7 @@ function homeFind(){return `<section class="sec" id="findway">
   <a href="#match" class="bl unsure" data-go="match">${N(9,'Discover yourself: the route for people who do not know yet')}<span class="unsure-cards" aria-hidden="true"><i></i><i></i><i></i></span><span class="stack" style="gap:2px"><b>Not sure what you want yet?</b><span class="small muted">Discover yourself. Swipe eight moments and we will match you to a trip.</span></span><span class="btn sm">Discover yourself</span></a>
 </section>`}
 function homeEnvs(){const env=state.env,E=env&&ENVS[env];return `<section class="sec" id="envs">
-  <div class="sec-head"><div class="stack">${N('E','Four environments, each with its own sign from the identity system')}<h2>Four kinds of wild. Which one is calling?</h2></div></div>
+  <div class="sec-head"><div class="stack">${N('E','Four environments, each with its own sign from the identity system')}<h2>Four ways to get outside. Where to first?</h2></div></div>
   <div class="envgrid" role="tablist">${Object.keys(ENVS).map(k=>pcard({cls:env===k?'on':'',attrs:`role="tab" aria-selected="${env===k}" data-env="${k}"`,img:'Film or photo · '+ENVS[k].n,title:ENVS[k].n,pills:[ENVS[k].dests.length+' places',ENVS[k].trips.length+' trips'],desc:ENVS[k].line,cta:env===k?'Open':'See '+ENVS[k].n.toLowerCase()})).join('')}</div>
   ${E?`<div class="envpanel reveal"><div class="row between"><div class="stack" style="gap:4px"><span class="eyebrow">${E.n}</span><h3 style="margin:0">${E.feel}</h3></div><button class="btn ghost sm" data-env="${env}">Close ✕</button></div>
     <div class="row"><span class="small muted">Places</span>${E.dests.map(id=>`<a href="#dest-${id}" class="bl chip" data-go="dest-${id}">${destOf(id).n.replace(' & Mount Sinai','')}</a>`).join('')}</div>
@@ -987,7 +987,7 @@ V.trips=(pre)=>{
   return `
 
 <section class="sec tl-head">
-  <div class="stack">${N('L','Listing template: all trips, upcoming, search results')}<h1 class="pg">${q?`Results for “${esc(f.q)}”`:'Find your next adventure.'}</h1><p class="muted tl-ask">Where do you feel like going?</p></div>
+  <div class="stack">${N('L','Listing template: all trips, upcoming, search results')}<h1 class="pg">${q?`Results for “${esc(f.q)}”`:'There’s always somewhere to go.'}</h1><p class="muted tl-ask">Where do you feel like going?</p></div>
   <div class="dbar tl-bar"><div class="dfil" role="group" aria-label="Environment"><button class="${f.w?'':'on'}" data-fw="all" aria-pressed="${!f.w}">All trips</button>${ORDER.map(w=>`<button class="${f.w===w?'on':''}" data-fw="${w}" aria-pressed="${f.w===w}" style="--wc:var(--c-${w})">${wicon(w,16)}${WORLDS[w].name}</button>`).join('')}</div></div>
   <div class="tl-refine ${state.tlOpen?'open':''}"><button class="tl-rb" data-trefine="1" aria-expanded="${!!state.tlOpen}"><b>Refine your search</b><span class="muted">When · Duration · Activity · Budget</span></button>${state.tlOpen?`<div class="filters tl-filters">${sentence(false)}</div>`:''}</div>
 </section>
@@ -1902,11 +1902,11 @@ const CREATED=[
  {id:'alps',t:'The Alps, in good company.',kicker:'Friends trip · Switzerland & Austria',w:'snow',plan:'friends',occ:null,facts:['Friends','Switzerland & Austria','Winter'],
   desc:'A group of friends and two countries in winter. Old towns lit up at night, still lakes, and long walks with good company.',
   imgs:CR_('alps',6),pos:['50% 70%','50% 60%','50% 50%','50% 60%','50% 50%','50% 60%'],alt:['Friends walking a lit-up old-town street at night','An old town street with a painted red building','The old town on the river','Inside a baroque church','A quiet lake in winter','A lake under a grey winter sky']},
- {id:'greece',t:'A little Greek island magic.',kicker:'Friends trip · Greece',w:'sea',plan:'friends',occ:null,facts:['Friends','Greece','Summer'],
-  desc:'Friends, islands and long golden evenings by the water, with one very loud night out.',
+ {id:'greece',t:'Islands, friends and long golden evenings.',kicker:'Friends trip · Greece',w:'sea',plan:'friends',occ:null,facts:['Friends','Greece','Summer'],
+  desc:'Days by the water, and one very loud night out.',
   imgs:CR_('greece',7),pos:['50% 40%','50% 55%','50% 50%','50% 50%','50% 60%','50% 55%','50% 60%'],alt:['The group together in the sun','Arriving on Ios island','"I love Ios" painted on the street','A big concert in a stadium','Sunset over the harbour','Sunset in a road mirror by the sea','A quiet beach']},
- {id:'fayoum-bachelorette',t:'One for the memories.',kicker:'Bachelorette · Fayoum',w:'sand',plan:'celebration',occ:'Bachelorette',facts:['Bachelorette','Fayoum'],
-  desc:'A bachelorette in Fayoum, planned around the bride and her friends.',
+ {id:'fayoum-bachelorette',t:'Planned around the bride.',kicker:'Bachelorette · Fayoum',w:'sand',plan:'celebration',occ:'Bachelorette',facts:['Bachelorette','Fayoum'],
+  desc:'A bachelorette in Fayoum for the bride and her friends.',
   imgs:['/img/trips/fayoum-getaway/sunset-dinner-path.webp'],pos:['50% 60%'],alt:['A lit path to dinner in the Fayoum desert at sunset'],photosSoon:true},
  {id:'lebanon',t:'Lebanon, discovered together.',kicker:'Friends trip · Lebanon',w:'snow',plan:'friends',occ:null,facts:['Friends','Lebanon','Winter'],
   desc:'Snow in the mountains, long tables of Lebanese food and the sea in Beirut, all in one trip.',
