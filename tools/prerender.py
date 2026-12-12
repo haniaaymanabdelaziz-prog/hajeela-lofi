@@ -79,6 +79,12 @@ def main():
             open(f, 'w', encoding='utf-8').write(s)
         b.close()
     srv.shutdown()
+    # 404.html is copied from index.html by build-pages.js: it gets no prewritten content and no labels
+    f = os.path.join(ROOT, '404.html')
+    if os.path.isfile(f):
+        s = open(f, encoding='utf-8').read()
+        s = LD_RE.sub('', MAIN_RE.sub(lambda m: '<main id="view" tabindex="-1"></main>', s, count=1))
+        open(f, 'w', encoding='utf-8').write(s)
     print(f'prerendered {done} pages, {skipped} left empty (noindex)')
 
 
