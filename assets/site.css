@@ -3683,3 +3683,21 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
 /* 12 Dec 2026 (Hania): on phones the two hero buttons sit side by side */
 @media (max-width:700px){.hero-copy .row{flex-direction:row!important;align-items:stretch;gap:8px}.hero-copy .row>.btn{flex:1 1 0;width:auto!important;min-width:0;padding-left:10px!important;padding-right:10px!important;font-size:14px;white-space:nowrap}}
 @media (max-width:360px){.hero-copy .row>.btn{font-size:13px;padding-left:8px!important;padding-right:8px!important}}
+/* 12 Dec 2026 (Hania): gallery photos are pictures, not links */
+.memed figure.mem{cursor:default}
+.memed figure.mem:hover{transform:none!important;scale:none!important}
+/* 12 Dec 2026 (Hania): gallery stickers a bit smaller on phones */
+@media (max-width:700px){.memed .k-1{--sw:66px!important}.memed .k-2{--sw:76px!important}.memed .k-5{--sw:56px!important}.memed .k-9{--sw:62px!important}}
+/* 12 Dec 2026 (Hania): phones get one sticker per photo, each across a photo corner */
+@media (max-width:700px){
+  .memed .k-11,.memed .k-12{display:block!important}
+  .memed .k-2 {left:0!important;right:auto!important;top:316px!important;bottom:auto!important;--sw:88px!important;--sr:-8deg}
+  .memed .k-12{left:auto!important;right:0!important;top:312px!important;bottom:auto!important;--sw:78px!important;--sr:8deg}
+  .memed .k-1 {left:auto!important;right:0!important;top:552px!important;bottom:auto!important;--sw:76px!important;--sr:-6deg}
+  .memed .k-5 {left:1%!important;right:auto!important;top:722px!important;bottom:auto!important;--sw:64px!important;--sr:6deg}
+  .memed .k-11{left:0!important;right:auto!important;top:792px!important;bottom:auto!important;--sw:74px!important;--sr:-7deg}
+  .memed .k-9 {left:auto!important;right:1%!important;top:968px!important;bottom:auto!important;--sw:74px!important;--sr:7deg}
+}
+/* 12 Dec 2026 (Hania): Snow patrol sits on the right of the snow photo */
+@media (max-width:700px){.memed .k-11{left:calc(48% - 44px)!important;right:auto!important;top:800px!important}}
+.memed .k-12{--sw:clamp(96px,7.6vw,118px)}@media (max-width:700px){.memed .k-12{--sw:96px!important}}
