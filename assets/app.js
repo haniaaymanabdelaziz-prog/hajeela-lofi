@@ -2560,4 +2560,6 @@ document.addEventListener('submit',async e=>{const f=e.target.closest('[data-soo
 (()=>{const fc=document.querySelector('.foot-contact');if(!fc||fc.querySelector('.foot-stk'))return;
   const s=document.createElement('span');s.className='foot-stk';s.setAttribute('aria-hidden','true');
   s.innerHTML=['see-you-out-there','mentally-on-a-trip','go-where-it-goes'].map((n,i)=>`<img class="fs fs-${i+1}" src="/img/stickers/svg/${n}.svg" alt="" loading="lazy" decoding="async">`).join('');
-  fc.appendChild(s)})();
+  fc.appendChild(s);
+  /* desktop (Hania, yes 13:26): the same three stickers beside the footer slogan */
+  const ft=document.querySelector('.foot');if(ft&&!ft.querySelector('.foot-stk-d')){const d=s.cloneNode(true);d.className='foot-stk-d';ft.appendChild(d)}})();

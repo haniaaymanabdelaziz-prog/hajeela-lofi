@@ -3796,3 +3796,14 @@ img.tg-s2{width:136px;right:-90px;bottom:-56px}
   .foot-stk .fs-2{width:80px;right:96px;top:62px;rotate:-9deg}
   .foot-stk .fs-3{width:88px;right:0;top:88px;rotate:5deg}
 }
+
+/* 12 Dec 2026 (Hania, 13:26): footer stickers on desktop too, beside the slogan (wide screens only, where there is room) */
+.foot-stk-d{display:none}
+@media (min-width:1400px){
+  .foot{position:relative}
+  .foot-stk-d{display:block;position:absolute;right:clamp(24px,3vw,56px);top:56px;width:300px;height:230px;pointer-events:none}
+  .foot-stk-d .fs{position:absolute;height:auto;filter:drop-shadow(0 8px 14px rgba(72,40,19,.16))}
+  .foot-stk-d .fs-1{width:150px;right:0;top:0;rotate:7deg}
+  .foot-stk-d .fs-2{width:118px;right:150px;top:70px;rotate:-9deg}
+  .foot-stk-d .fs-3{width:128px;right:6px;top:120px;rotate:5deg}
+}
