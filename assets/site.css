@@ -3673,3 +3673,6 @@ img.tg-s2{width:112px;left:auto;right:-78px;top:auto;bottom:-44px;transform:rota
   .foot-col.open{padding-bottom:10px}
 }
 @media (max-width:700px){.foot-contact a:not(:where(.bl)).big{padding:4px 0!important}}
+/* 12 Dec 2026 (Hania): gallery photos are pictures, not links */
+.memed figure.mem{cursor:default}
+.memed figure.mem:hover{transform:none!important;scale:none!important}
